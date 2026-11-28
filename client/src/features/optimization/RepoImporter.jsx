@@ -1,6 +1,7 @@
-﻿import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { API_BASE } from '@/config';
+import { authHeaders } from '@/services/apiClient';
 
 const RepoImporter = ({ onImportComplete, className = '' }) => {
   const [dragActive, setDragActive] = useState(false);
@@ -51,6 +52,7 @@ const RepoImporter = ({ onImportComplete, className = '' }) => {
       const response = await fetch(`${API_BASE}/intelligence/import-repo/zip`, {
         method: 'POST',
         credentials: 'include',
+        headers: authHeaders({}, { includeContentType: false }),
         body: formData
       });
 

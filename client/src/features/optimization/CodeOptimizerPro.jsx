@@ -1,6 +1,8 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
+import { API_BASE } from '@/config';
+import { authHeaders } from '@/services/apiClient';
 import CodeEditor from '@/components/editor/CodeEditor';
 import AmbientBackground from '@/components/ui/AmbientBackground';
 import { Toast, ProgressBar } from '@/components/ui/ProgressIndicator';
@@ -53,6 +55,7 @@ const CodeOptimizer = () => {
   } = useOptimizer();
 
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = React.useState(false);
+  const [isShareModalOpen, setIsShareModalOpen] = React.useState(false);
 
   const location = useLocation();
 
@@ -321,7 +324,9 @@ const CodeOptimizer = () => {
                     <CodeInputPanel
                       code={code} setCode={setCode} resolvedEditorLanguage={resolvedEditorLanguage}
                       error={error} setError={setError} isOptimizing={isOptimizing}
-                      handleOptimizeCode={handleOptimizeCode} backendHealthy={backendHealthy}
+                      compareMode={compareMode} task={task}
+                      onSubmit={compareMode ? handleCompareModels : handleOptimizeCode}
+                      backendHealthy={backendHealthy}
                       progressStep={progressStep}
                     />
                   </motion.div>
@@ -674,7 +679,7 @@ const CodeOptimizer = () => {
 
                     <DocRefactorReports task={task} docReport={docReport} refactorReport={refactorReport} />
 
-                    <CodeResultPanel task={task} outCode={outCode} copied={copied} handleRunCode={handleRunCode} isRunning={isRunning} handleComparePerformance={handleComparePerformance} isComparing={isComparing} quickMetrics={quickMetrics} runCompare={runCompare} perfHistory={perfHistory} outExplanation={outExplanation} professionalMode={professionalMode} sanitizeProfessional={sanitizeProfessional} cleanExplanationText={cleanExplanationText} runResult={runResult} handleAutoFix={handleAutoFix} isOptimizing={isOptimizing} />
+                    <CodeResultPanel task={task} outCode={outCode} copied={copied} setCopied={setCopied} handleRunCode={handleRunCode} isRunning={isRunning} handleComparePerformance={handleComparePerformance} isComparing={isComparing} quickMetrics={quickMetrics} runCompare={runCompare} perfHistory={perfHistory} outExplanation={outExplanation} professionalMode={professionalMode} setProfessionalMode={setProfessionalMode} sanitizeProfessional={sanitizeProfessional} cleanExplanationText={cleanExplanationText} runResult={runResult} handleAutoFix={handleAutoFix} isOptimizing={isOptimizing} />
                   </>
                 )}
               </div>
@@ -707,7 +712,7 @@ const CodeOptimizer = () => {
                   <span className="text-xs text-gray-400">{sessions.length}</span>
                 </div>
                 <div className="divide-y divide-gray-800/60 max-h-96 overflow-auto">
-                  {sessions.length === 0 ? (
+                  {!Array.isArray(sessions) || sessions.length === 0 ? (
                     <div className="text-sm text-gray-500 py-6 text-center">No sessions yet</div>
                   ) : sessions.map((s) => (
                     <div key={s.id} className="py-3 flex items-center justify-between gap-3">
@@ -723,7 +728,10 @@ const CodeOptimizer = () => {
                   <button
                     onClick={async () => {
                       try {
-                        const res = await fetch(`${API_BASE}/opt-sessions/export`, { credentials: 'include' });
+                        const res = await fetch(`${API_BASE}/opt-sessions/export`, {
+                          credentials: 'include',
+                          headers: authHeaders(),
+                        });
                         const blob = await res.blob();
                         const url = URL.createObjectURL(blob);
                         const a = document.createElement('a');
@@ -819,6 +827,12 @@ const CodeOptimizer = () => {
           />
         )}
       </AnimatePresence>
+      <ShareModal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        sessionId={currentSessionId}
+        snapshotData={{ code, language: resolvedEditorLanguage, optimized_code: outCode || optimizedCode || '' }}
+      />
     </div>
   );
 };

@@ -1,7 +1,8 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Share2, Copy, Check, Clock, Globe, Shield, X } from 'lucide-react';
 import { API_BASE } from '@/config';
+import { authHeaders } from '@/services/apiClient';
 
 export default function ShareModal({ isOpen, onClose, sessionId, snapshotData }) {
   const [loading, setLoading] = useState(false);
@@ -19,7 +20,7 @@ export default function ShareModal({ isOpen, onClose, sessionId, snapshotData })
       if (!sessionId) throw new Error('Nothing to share yet — run code first.');
       const res = await fetch(`${API_BASE}/share/`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         credentials: 'include',
         body: JSON.stringify({
           session_id: sessionId,

@@ -110,8 +110,8 @@ class RefreshTokenRequest(BaseModel):
 # ---------------------------------------------------------------------------
 ACCESS_COOKIE = "aco_access"
 REFRESH_COOKIE = "aco_refresh"
-COOKIE_SECURE = _is_prod_env()
-COOKIE_SAMESITE = "lax"
+COOKIE_SECURE = _is_prod_env() or os.getenv("RENDER", "").lower() == "true"
+COOKIE_SAMESITE = "none" if COOKIE_SECURE else "lax"
 ACCESS_COOKIE_MAX_AGE = 60 * 30  # 30 min
 REFRESH_COOKIE_MAX_AGE = 60 * 60 * 24 * 30  # 30 days
 

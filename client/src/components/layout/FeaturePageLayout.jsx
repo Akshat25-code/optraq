@@ -435,14 +435,29 @@ const FeaturePageLayout = ({
                   <div className="w-1.5 h-4 bg-[var(--accent-cyan)] rounded-full mr-1" />
                   <label className="text-xs font-semibold text-muted uppercase tracking-wider">Language</label>
                   <select
-                    value={language}
+                    value={
+                      supportedLanguages?.find((l) => l.key.toLowerCase() === (language || '').toLowerCase())?.key
+                      || language
+                    }
                     onChange={(e) => setLanguage(e.target.value)}
                     className="select text-sm font-medium bg-[var(--surface-2)]"
                   >
                     <option value="auto">Auto-detect</option>
-                    {supportedLanguages?.map((lang) => (
-                      <option key={lang.key} value={lang.key}>{lang.name}</option>
-                    ))}
+                    {(!supportedLanguages || supportedLanguages.length === 0) ? (
+                      <>
+                        <option value="Python">Python</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="TypeScript">TypeScript</option>
+                        <option value="Java">Java</option>
+                        <option value="C++">C++</option>
+                        <option value="Go">Go</option>
+                        <option value="Rust">Rust</option>
+                      </>
+                    ) : (
+                      supportedLanguages.map((lang) => (
+                        <option key={lang.key} value={lang.key}>{lang.name}</option>
+                      ))
+                    )}
                   </select>
                 </div>
 
@@ -495,9 +510,18 @@ const FeaturePageLayout = ({
                 </div>
               </div>
 
+              {/* Inline Error Alert near Action Buttons */}
+              {error && (
+                <div role="alert" className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
+                  <span className="font-bold">!</span>
+                  <span>{error}</span>
+                </div>
+              )}
+
               {/* Action Buttons */}
               <div className="flex gap-4">
                 <button
+                  type="button"
                   onClick={handleClear}
                   disabled={isOptimizing}
                   className="btn-secondary px-6"
@@ -505,6 +529,7 @@ const FeaturePageLayout = ({
                   Clear
                 </button>
                 <button
+                  type="button"
                   onClick={onExecute}
                   disabled={isOptimizing || !code?.trim()}
                   className="btn-primary flex-1 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed group cursor-pointer"

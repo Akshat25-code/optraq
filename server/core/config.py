@@ -1,4 +1,4 @@
-﻿# settings.py
+# settings.py
 """Application settings with strict secret validation in production."""
 from __future__ import annotations
 
@@ -51,9 +51,12 @@ class Settings(BaseModel):
     refresh_token_ttl_days: int = int(os.getenv("REFRESH_TOKEN_TTL_DAYS", "30"))
 
     # OAuth
-    oauth_allowed_origins: list[str] = [
-        o.strip() for o in os.getenv("OAUTH_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()
-    ]
+    oauth_allowed_origins: list[str] = list(dict.fromkeys([
+        o.strip() for o in (
+            os.getenv("OAUTH_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
+            + "," + os.getenv("CORS_ORIGINS", "")
+        ).split(",") if o.strip() and o.strip() != "*"
+    ]))
     oauth_base_url: str | None = os.getenv("OAUTH_BASE_URL") or None
 
     # Sandbox (single source of truth: USE_DOCKER_SANDBOX + SANDBOX_IMAGE_<LANG>

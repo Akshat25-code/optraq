@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import profileService from '@/services/profileService';
 import authService from '@/services/authService';
+import { authHeaders } from '@/services/apiClient';
 import { API_BASE } from '@/config';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -640,8 +641,9 @@ const ProfilePage = () => {
 
   const loadSessionCount = async () => {
     try {
-      const sessionsRes = await fetch(`${API_BASE}/opt-sessions`, {
-        credentials: 'include'
+      const sessionsRes = await fetch(`${API_BASE}/opt-sessions/`, {
+        credentials: 'include',
+        headers: authHeaders(),
       });
       if (sessionsRes.ok) {
         const sessionsData = await sessionsRes.json();

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * useStreamingResponse â€” consume SSE from POST /analyze-code/stream.
  *
  * EventSource only supports GET, so we use fetch + ReadableStream parsing.
@@ -6,8 +6,8 @@
  * partial markdown as it streams in.
  */
 import { useCallback, useRef, useState } from 'react';
-
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8001';
+import { API_BASE } from '@/config';
+import { authHeaders } from '@/services/apiClient';
 
 /** Extract last complete or partial fenced code block from streaming markdown. */
 export function extractStreamingCode(text) {
@@ -38,7 +38,7 @@ export default function useStreamingResponse() {
     setIsStreaming(false);
   }, []);
 
-  const startStream = useCallback(async ({ code, language, task, provider, userInstructions, optimizationFocus, onDone }) => {
+  const startStream = useCallback(async ({ code, language, task, provider, userInstructions, optimizationFocus, onDone, onError }) => {
     stopStream();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -57,7 +57,7 @@ export default function useStreamingResponse() {
     try {
       const response = await fetch(`${API_BASE}/analyze-code/stream`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         credentials: 'include',
         signal: controller.signal,
         body: JSON.stringify({
@@ -70,12 +70,16 @@ export default function useStreamingResponse() {
         }),
       });
 
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => ({}));
+        throw new Error(errBody.detail || `HTTP ${response.status}`);
+      }
       if (!response.body) throw new Error('Streaming not supported by browser');
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = '';
+      let streamErr = null;
 
       for (;;) {
         const { done, value } = await reader.read();
@@ -122,13 +126,20 @@ export default function useStreamingResponse() {
             setStreamStats(stats);
             if (onDone) onDone({ fullText, optimizedCode: event.optimized_code || extractStreamingCode(fullText), stats });
           } else if (event.type === 'error') {
-            setStreamError(event.detail || 'Stream error');
+            streamErr = event.detail || 'Stream error';
+            setStreamError(streamErr);
+            if (onError) onError(streamErr);
           }
         }
       }
+      if (!fullText && streamErr && onError) {
+        onError(streamErr);
+      }
     } catch (err) {
       if (err.name !== 'AbortError') {
-        setStreamError(err.message || 'Stream failed');
+        const msg = err.message || 'Stream failed';
+        setStreamError(msg);
+        if (onError) onError(msg);
       }
     } finally {
       setIsStreaming(false);

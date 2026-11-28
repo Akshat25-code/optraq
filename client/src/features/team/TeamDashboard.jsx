@@ -1,10 +1,13 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Users, UserPlus, Activity, Shield } from 'lucide-react';
 import { apiClient } from '@/services/apiClient';
+import { useAuth } from '@/contexts/AuthContext';
 import Pager, { usePager } from '@/components/ui/Pager';
 
-export default function TeamDashboard({ user, onTeamChange }) {
+export default function TeamDashboard({ user: propUser, onTeamChange }) {
+  const { user: authUser } = useAuth();
+  const user = propUser !== undefined ? propUser : authUser;
   const [activeTab, setActiveTab] = useState('members');
   const [teams, setTeams] = useState([]);
   const [activeTeam, setActiveTeam] = useState(null);

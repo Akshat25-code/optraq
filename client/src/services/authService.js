@@ -241,13 +241,44 @@ class AuthService {
     return { success: true };
   }
 
-  // Get user profile (uses httpOnly cookie + Authorization: Bearer fallback)
+  // Try refreshing access token using stored refresh_token
+  async refreshAccessToken() {
+    try {
+      const refreshToken = typeof window !== 'undefined' && window.localStorage
+        ? window.localStorage.getItem(this.refreshTokenKey)
+        : null;
+      const resp = await fetch(API_ENDPOINTS.AUTH_REFRESH, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(refreshToken ? { refresh_token: refreshToken } : {}),
+      });
+      if (!resp.ok) return false;
+      const data = await resp.json().catch(() => null);
+      if (data?.access_token) {
+        this.saveSession(data);
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
+  // Get user profile (uses httpOnly cookie + Authorization: Bearer fallback + silent refresh)
   async getUserProfile() {
     try {
-      const response = await fetch(API_ENDPOINTS.AUTH_ME, {
+      let response = await fetch(API_ENDPOINTS.AUTH_ME, {
         credentials: 'include',
         headers: this.getAuthHeaders(),
       });
+
+      if (response.status === 401 && await this.refreshAccessToken()) {
+        response = await fetch(API_ENDPOINTS.AUTH_ME, {
+          credentials: 'include',
+          headers: this.getAuthHeaders(),
+        });
+      }
 
       if (!response.ok) {
         if (response.status === 401) {

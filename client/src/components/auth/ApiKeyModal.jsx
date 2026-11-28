@@ -13,6 +13,7 @@ import {
   Cpu
 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { apiClient } from '@/services/apiClient';
 
 const PROVIDERS = [
   { id: 'gemini', name: 'Google Gemini', defaultModel: 'gemini-2.0-flash', link: 'https://aistudio.google.com/' },
@@ -82,6 +83,10 @@ export default function ApiKeyModal() {
       
       if (apiKey.trim().length < 8) {
         throw new Error('API key appears malformed or too short.');
+      }
+
+      if (user) {
+        await apiClient.saveApiKey(selectedProvider, apiKey.trim());
       }
 
       localStorage.setItem('optraq_api_key', apiKey.trim());

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useFileManager } from '@/hooks/useFileManager';
 import { API_BASE, WS_BASE } from '@/config';
+import { authHeaders } from '@/services/apiClient';
 import useStreamingResponse from '@/features/optimization/useStreamingResponse';
 
 // Lightweight language detection for editor + API when 'Auto' is selected
@@ -295,15 +296,22 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
   }, [prefill]);
 
   // Load sessions when user logs in
+  const userId = user?.id || user?._id || null;
   useEffect(() => {
-    if (!user) { setSessions([]); return; }
+    if (!userId) { setSessions([]); return; }
     (async () => {
       try {
-        const resp = await fetch(`${API_BASE}/opt-sessions`, { credentials: 'include' });
-        if (resp.ok) setSessions(await resp.json());
+        const resp = await fetch(`${API_BASE}/opt-sessions/`, {
+          credentials: 'include',
+          headers: authHeaders(),
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          setSessions(Array.isArray(data) ? data : (Array.isArray(data?.sessions) ? data.sessions : []));
+        }
       } catch (_e) { /* session fetch failed â€” proceed without sessions */ }
     })();
-  }, [user]);
+  }, [userId]);
 
   const fetchLocalInspection = async (sourceCode = code, sourceLanguage = resolvedEditorLanguage, candidateCode = '') => {
     if (!sourceCode || !sourceCode.trim()) return null;
@@ -318,7 +326,8 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
       }
       const resp = await fetch(`${API_BASE}/inspect-code`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: authHeaders(),
         body: JSON.stringify(body),
       });
       if (!resp.ok) return null;
@@ -343,7 +352,8 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
       }
       const resp = await fetch(`${API_BASE}/analysis/complexity`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: authHeaders(),
         body: JSON.stringify(body),
       });
       if (!resp.ok) return null;
@@ -367,7 +377,8 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
     try {
       const resp = await fetch(`${API_BASE}/inspect-code/report`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: authHeaders(),
         body: JSON.stringify({
           project_name: 'AI Code Optimizer Proof Report',
           code,
@@ -422,6 +433,8 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
       if (streamingEnabled && ['optimization', 'explanation', 'debugging'].includes(task)) {
         setProgressStep('streaming');
         await new Promise((resolve, reject) => {
+          let settled = false;
+          const fail = (err) => { if (!settled) { settled = true; reject(err instanceof Error ? err : new Error(err)); } };
           streaming.startStream({
             code,
             language: effectiveLanguage,
@@ -429,6 +442,7 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
             provider: aiProvider,
             userInstructions: task === 'optimization' ? userInstructions : null,
             optimizationFocus: task === 'optimization' ? optimization_focus : null,
+            onError: fail,
             onDone: async ({ fullText, optimizedCode: streamedCode, stats }) => {
               try {
                 setOptimizedCode(fullText || 'No optimization result received');
@@ -449,13 +463,13 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
                     : `Streamed ${stats.tokensOut} tokens at ${stats.tokensPerSec}/sec`,
                 });
                 setTimeout(() => setToast(null), 4000);
-                resolve();
-              } catch (err) { reject(err); }
+                if (!settled) { settled = true; resolve(); }
+              } catch (err) { fail(err); }
             },
           }).then((text) => {
-            // Stream ended without done event (error path) â€” surface it
-            if (!text) reject(new Error(streaming.streamError || 'Stream ended unexpectedly'));
-          }).catch(reject);
+            if (!settled && !text) fail(new Error('Stream ended unexpectedly'));
+            else if (!settled) { settled = true; resolve(); }
+          }).catch(fail);
         });
         return;
       }
@@ -463,16 +477,17 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
       const response = await fetch(`${API_BASE}/analyze-code`, {
         method: 'POST',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: authHeaders(),
         body: JSON.stringify({
           code, language: effectiveLanguage, task, provider: aiProvider === 'auto' ? null : aiProvider,
           user_instructions: task === 'optimization' ? userInstructions : null,
           optimization_focus: task === 'optimization' ? optimization_focus : null,
         }),
       });
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => ({}));
+        throw new Error(errBody.detail || `HTTP error! status: ${response.status}`);
+      }
       setProgressStep('processing');
       const result = await response.json();
       const rawText = result.result_text
@@ -533,9 +548,7 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
       const resp = await fetch(`${API_BASE}/analyze-code/compare`, {
         method: 'POST',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: authHeaders(),
         body: JSON.stringify({
           code, language: effectiveLanguage, task, providers,
           user_instructions: task === 'optimization' ? userInstructions : null,
@@ -563,10 +576,10 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
     setSaving(true);
     try {
       const effectiveLangForTitle = language === 'auto' ? resolvedEditorLanguage : language;
-      const resp = await fetch(`${API_BASE}/opt-sessions`, {
+      const resp = await fetch(`${API_BASE}/opt-sessions/`, {
         method: 'POST',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders(),
         body: JSON.stringify({
           title: `${task} â€¢ ${effectiveLangForTitle}`,
           code,
@@ -616,9 +629,7 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
       const response = await fetch(`${API_BASE}/analyze-code`, {
         method: 'POST',
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: authHeaders(),
         body: JSON.stringify({
           code: toFix, language: lang, task: 'auto_fix', provider: aiProvider === 'auto' ? null : aiProvider,
           user_instructions: runResult.stderr,
@@ -699,7 +710,8 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
     try {
       const resp = await fetch(`${API_BASE}/intelligence/verify-optimization`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: authHeaders(),
         body: JSON.stringify({
           code: original,
           optimized_code: optimized,
@@ -727,7 +739,10 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
 
   const handleLoadSession = async (id) => {
     try {
-      const resp = await fetch(`${API_BASE}/opt-sessions/${id}`, { credentials: 'include' });
+      const resp = await fetch(`${API_BASE}/opt-sessions/${id}`, {
+        credentials: 'include',
+        headers: authHeaders(),
+      });
       if (resp.ok) {
         const d = await resp.json();
         setCode(d.code || ''); setLanguage(d.language || 'auto'); setTask(d.task || 'optimization');
@@ -742,7 +757,11 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
 
   const handleDeleteSession = async (id) => {
     try {
-      const resp = await fetch(`${API_BASE}/opt-sessions/${id}`, { method: 'DELETE', credentials: 'include' });
+      const resp = await fetch(`${API_BASE}/opt-sessions/${id}`, {
+        method: 'DELETE',
+        credentials: 'include',
+        headers: authHeaders(),
+      });
       if (resp.status === 204) setSessions((prev) => prev.filter((s) => s.id !== id));
     } catch (_e) { /* session delete failed */ }
   };
@@ -751,12 +770,26 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
     if (!user) return;
     try {
       const resp = await fetch(`${API_BASE}/opt-sessions/analytics/stats`, {
-        credentials: 'include'
+        credentials: 'include',
+        headers: authHeaders(),
       });
       if (resp.ok) setAnalytics(await resp.json());
     } catch (_e) { /* analytics fetch failed */ }
   };
 
+  const handleClear = () => {
+    setCode('');
+    setOptimizedCode('');
+    setOutCode('');
+    setOutExplanation('');
+    setCompareResults(null);
+    setInspection(null);
+    setComplexityReport(null);
+    setVerificationReport(null);
+    setRunResult(null);
+    setRunCompare(null);
+    setError('');
+  };
 
   return {
     // State
@@ -777,7 +810,7 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
     setOptimizedCode, setOutCode, setOutExplanation,
     user, navigate,
     // Handlers
-    handleOptimizeCode, handleProcess: handleOptimizeCode, handleCompareModels, handleSaveSession,
+    handleOptimizeCode, handleProcess: handleOptimizeCode, handleClear, handleCompareModels, handleSaveSession,
     handleRunCode, handleAutoFix, handleComparePerformance, handleLoadSession, handleDeleteSession,
     handleDownloadInspectionReport, handleVerifyOptimization,
     // File Manager (available when enableFileManager=true)

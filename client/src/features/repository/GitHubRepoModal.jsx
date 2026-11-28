@@ -1,6 +1,8 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Github, Folder, FileCode, ChevronRight, Search, X, Loader2, GitBranch, Eye, Check } from 'lucide-react';
+import { API_BASE } from '@/config';
+import { authHeaders } from '@/services/apiClient';
 
 const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
   const [repos, setRepos] = useState([]);
@@ -23,8 +25,6 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
   const [diffLoading, setDiffLoading] = useState(false);
   const [diffResult, setDiffResult] = useState(null);
 
-  const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8001';
-
   useEffect(() => {
     if (isOpen) {
       fetchRepos();
@@ -44,7 +44,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
     setLoading(true);
     setError(null);
     try {
-      const resp = await fetch(`${API_BASE}/github/repos`, { credentials: 'include' });
+      const resp = await fetch(`${API_BASE}/github/repos`, { credentials: 'include', headers: authHeaders() });
       if (!resp.ok) throw new Error('Failed to fetch repositories. Make sure you logged in with GitHub.');
       const data = await resp.json();
       setRepos(data);
@@ -59,7 +59,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
     setLoadingBranches(true);
     try {
       const [owner, repo] = repoFullName.split('/');
-      const resp = await fetch(`${API_BASE}/github/repos/${owner}/${repo}/branches`, { credentials: 'include' });
+      const resp = await fetch(`${API_BASE}/github/repos/${owner}/${repo}/branches`, { credentials: 'include', headers: authHeaders() });
       if (!resp.ok) throw new Error('Failed to fetch branches');
       const data = await resp.json();
       const branch = data.default_branch || 'main';
@@ -84,7 +84,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
       const refParam = ref ? `&ref=${encodeURIComponent(ref)}` : '';
       const resp = await fetch(
         `${API_BASE}/github/repos/${owner}/${repoName}/contents?path=${path}${refParam}`,
-        { credentials: 'include' }
+        { credentials: 'include', headers: authHeaders() }
       );
       if (!resp.ok) throw new Error('Failed to fetch contents');
       const data = await resp.json();
@@ -130,7 +130,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
       const refParam = selectedBranch ? `&ref=${encodeURIComponent(selectedBranch)}` : '';
       const resp = await fetch(
         `${API_BASE}/github/repos/${owner}/${repoName}/file?path=${item.path}${refParam}`,
-        { credentials: 'include' }
+        { credentials: 'include', headers: authHeaders() }
       );
       if (!resp.ok) throw new Error('Failed to fetch file content');
       const { content } = await resp.json();
@@ -153,7 +153,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
         {
           method: 'POST',
           credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
+          headers: authHeaders(),
           body: JSON.stringify({
             file_path: pendingFile.item.path,
             new_content: pendingFile.content,

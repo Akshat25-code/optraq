@@ -1,4 +1,4 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import JSZip from 'jszip';
 import CodeEditor from '@/components/editor/CodeEditor';
@@ -83,8 +83,16 @@ export default function WorkspacePage() {
   }, []);
 
   useEffect(() => {
-    apiClient.providerStatus().then(setProviderStatus).catch(() => {});
-  }, []);
+    if (user) {
+      apiClient.providerStatus().then(setProviderStatus).catch(() => {});
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (opt.error) {
+      log(`Error: ${opt.error}`);
+    }
+  }, [opt.error, log]);
 
   useEffect(() => {
     if (opt.code?.trim()) {
@@ -469,6 +477,13 @@ export default function WorkspacePage() {
                 <ExportOptions code={opt.code} language={reportLanguage} sessionData={sessionData} />
                 <button type="button" onClick={() => setShareOpen(true)} className="px-3 py-1 text-xs rounded border opacity-80 tour-step-4-share">Share</button>
               </div>
+
+              {opt.error && (
+                <div role="alert" className="shrink-0 px-3 py-2 rounded border border-red-500/40 bg-red-500/10 text-red-300 text-xs flex items-center justify-between gap-2">
+                  <span>{opt.error}</span>
+                  <button type="button" onClick={() => opt.setError('')} className="text-red-300 hover:text-white font-bold">✕</button>
+                </div>
+              )}
 
               {ghRepo && (
                 <div className="shrink-0">

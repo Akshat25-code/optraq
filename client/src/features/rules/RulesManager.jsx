@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, FileCode2, Sparkles, Package, Lightbulb } from 'lucide-react';
 import { API_BASE } from '@/config';
@@ -27,9 +27,7 @@ export default function RulesManager() {
 
   const fetchPacks = async () => {
     try {
-      const res = await fetch(`${API_BASE}/rules/packs`, { credentials: 'include' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      const data = await apiClient.getRulePacks();
       setPacks(data);
       // Restore the user's saved selection; default to all packs on first run.
       try {

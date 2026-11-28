@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CodeEditor from '@/components/editor/CodeEditor';
 import { apiClient } from '@/services/apiClient';
@@ -104,10 +104,9 @@ const TestGenerator = ({ sourceCode, language, aiProvider }) => {
         {/* Editor Area */}
         <div className="flex-1 rounded-xl overflow-hidden border border-[var(--card-border)] bg-[var(--code-bg)] min-h-[300px]">
           <CodeEditor
-            code={testCode}
+            value={testCode}
             onChange={setTestCode}
             language={language}
-            placeholder={isGenerating ? "AI is writing tests..." : "Test code will appear here. You can edit it directly."}
             readOnly={isGenerating || isRunning}
           />
         </div>

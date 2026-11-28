@@ -23,10 +23,10 @@ const AnalysisPage = lazy(() => import("@/features/analysis/AnalysisPage"));
 const BugDetectionPage = lazy(() => import("@/features/analysis/BugDetectionPage"));
 const RefactoringPage = lazy(() => import("@/features/optimization/RefactoringPage"));
 const DebuggingPage = lazy(() => import("@/features/analysis/DebuggingPage"));
-const PipelineView = lazy(() => import("@/features/review/PipelineView"));
+const PipelineView = lazy(() => import("@/features/review/ReviewPanel"));
 const RulesManager = lazy(() => import("@/features/rules/RulesManager"));
 const TeamDashboard = lazy(() => import("@/features/team/TeamDashboard"));
-const AlgorithmVisualizer = lazy(() => import("@/features/visualization/AlgorithmVisualizer"));
+const AlgorithmVisualizer = lazy(() => import("@/features/visualization/TraceRunner"));
 const SettingsPage = lazy(() => import("@/features/settings/SettingsPage"));
 const AdminDashboard = lazy(() => import("@/features/admin/AdminDashboard"));
 const PrivacyPage = lazy(() => import("@/features/legal/PrivacyPage"));
@@ -98,6 +98,47 @@ function OceanPageShell({ title, subtitle, children }) {
   );
 }
 
+const DEFAULT_LAB_CODE = `def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+
+print(bubble_sort([5, 1, 4, 2, 8]))`;
+
+function StandaloneCodeLab({ Component, defaultLang = 'python' }) {
+  const [code, setCode] = useState(DEFAULT_LAB_CODE);
+  const [language, setLanguage] = useState(defaultLang);
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between">
+          <label className="text-xs font-mono text-cyan-300/80 uppercase tracking-wider">Source Code Input</label>
+          <select
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+            className="text-xs px-2 py-1 rounded border border-cyan-500/30 bg-[#020b1c] text-white"
+          >
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+          </select>
+        </div>
+        <textarea
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+          rows={7}
+          className="w-full font-mono text-xs p-3 rounded-xl border border-cyan-500/20 bg-[#020b1c]/90 text-slate-100 focus:outline-none focus:border-cyan-400"
+          placeholder="Paste code here..."
+        />
+      </div>
+      <Component code={code} language={language} />
+    </div>
+  );
+}
+
 function GuardedRoutes() {
   const gate = (el) => <ProtectedRoute>{el}</ProtectedRoute>;
   return (
@@ -116,10 +157,10 @@ function GuardedRoutes() {
           <Route path="/bug-detection" element={gate(<BugDetectionPage />)} />
           <Route path="/debugging" element={gate(<DebuggingPage />)} />
           <Route path="/refactoring" element={gate(<RefactoringPage />)} />
-          <Route path="/review" element={gate(<OceanPageShell title="Review Pipeline" subtitle="Multi-stage pull request audits & AST verification"><PipelineView /></OceanPageShell>)} />
+          <Route path="/review" element={gate(<OceanPageShell title="Review Pipeline" subtitle="Multi-stage pull request audits & AST verification"><StandaloneCodeLab Component={PipelineView} /></OceanPageShell>)} />
           <Route path="/rules" element={gate(<OceanPageShell title="Rules Engine" subtitle="Custom enterprise AST invariants & compliance policies"><RulesManager /></OceanPageShell>)} />
           <Route path="/team" element={gate(<OceanPageShell title="Team Dashboard" subtitle="Shared telemetry metrics & workspace quotas"><TeamDashboard /></OceanPageShell>)} />
-          <Route path="/visualize" element={gate(<OceanPageShell title="Algorithm Visualizer" subtitle="Step-by-step logic graph and execution visualizer"><AlgorithmVisualizer /></OceanPageShell>)} />
+          <Route path="/visualize" element={gate(<OceanPageShell title="Algorithm Visualizer" subtitle="Step-by-step logic graph and execution visualizer"><StandaloneCodeLab Component={AlgorithmVisualizer} /></OceanPageShell>)} />
           {/* Admin Cockpit (Hardcoded Access Only) */}
           <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
           {/* Auth Pages */}

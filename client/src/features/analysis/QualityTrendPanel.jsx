@@ -1,12 +1,12 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell
 } from 'recharts';
 import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown, Minus, Clock, ShieldAlert, Code, FileWarning } from 'lucide-react';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8001';
+import { API_BASE } from '@/config';
+import { authHeaders } from '@/services/apiClient';
 
 const DEBT_COLORS = {
   complexity: '#6366f1',
@@ -42,10 +42,10 @@ export default function QualityTrendPanel() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const headers = { 'Content-Type': 'application/json' };
+      const headers = authHeaders();
       const [trendRes, debtRes] = await Promise.all([
-        fetch(`${API_URL}/analytics/trends?range=${range}`, { headers, credentials: 'include' }),
-        fetch(`${API_URL}/analytics/debt`, { headers, credentials: 'include' }),
+        fetch(`${API_BASE}/analytics/trends?range=${range}`, { headers, credentials: 'include' }),
+        fetch(`${API_BASE}/analytics/debt`, { headers, credentials: 'include' }),
       ]);
 
       if (trendRes.ok) setTrendData(await trendRes.json());

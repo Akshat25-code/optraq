@@ -9,13 +9,12 @@ function getCookie(name) {
   return match ? decodeURIComponent(match[2]) : null;
 }
 
-function authHeaders(extra = {}) {
+export function authHeaders(extra = {}, { includeContentType = true } = {}) {
   const token = typeof window !== 'undefined' && window.localStorage ? window.localStorage.getItem('access_token') : null;
   const csrfToken = getCookie('aco_csrf');
-  const headers = {
-    'Content-Type': 'application/json',
-    ...extra,
-  };
+  const headers = includeContentType
+    ? { 'Content-Type': 'application/json', ...extra }
+    : { ...extra };
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
@@ -27,6 +26,8 @@ function authHeaders(extra = {}) {
 
 async function request(path, options = {}) {
   options.credentials = 'include';
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
+  options.headers = authHeaders(options.headers || {}, { includeContentType: !isFormData });
   const resp = await fetch(`${API_BASE}${path}`, options);
   const contentType = resp.headers.get('content-type') || '';
   if (!resp.ok) {
@@ -37,6 +38,7 @@ async function request(path, options = {}) {
     } catch (_e) { /* noop */ }
     throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
   }
+  if (resp.status === 204) return null;
   if (contentType.includes('text/html')) return resp.text();
   if (contentType.includes('application/json')) return resp.json();
   return resp.text();
