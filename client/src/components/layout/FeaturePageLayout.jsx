@@ -211,14 +211,16 @@ const AmbientBackground = () => (
   </>
 );
 
-// Sanitize AI explanation
+// Sanitize explanation without corrupting identifiers or comments
 const sanitizeProfessional = (text) => {
   if (!text) return '';
-  return Array.from(text)
-    .filter((char) => char.charCodeAt(0) <= 127)
-    .join('')
-    .replace(/\*\*/g, '')
-    .replace(/[#*_~`]/g, '')
+  return String(text)
+    .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+    .replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,;:!?]|$)/g, '$1$2')
+    .replace(/~~([^~\n]+)~~/g, '$1')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .replace(/`{1,3}/g, '')
+    .replace(/[ \t]+$/gm, '')
     .trim();
 };
 
@@ -583,7 +585,7 @@ const FeaturePageLayout = ({
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[var(--accent-gold)] via-[var(--accent-cyan)] to-[var(--accent-gold)] opacity-80" />
 
               <div className="w-16 h-16 rounded-full mx-auto mb-5 bg-white/[0.04] flex items-center justify-center border border-[var(--accent-cyan)] text-2xl shadow-[0_0_20px_rgba(255,255,255,0.08)]">
-                ðŸ’Ž
+                <Sparkles className="w-7 h-7 text-[var(--accent-cyan)]" />
               </div>
               <h2 className="text-2xl font-bold mb-3 text-[var(--fg-color)]">Unlock Unlimited Access</h2>
               <p className="text-muted mb-8 leading-relaxed">

@@ -234,7 +234,7 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
     let spaceComplexityAfter = null;
 
     if (outExplanation) {
-      const timeMatch = outExplanation.match(/time\s*complexity[:\s]*\[?O\(([^)]+)\)\]?\s*[â†’âž”\->]+\s*\[?O\(([^)]+)\)/i);
+      const timeMatch = outExplanation.match(/time\s*complexity[:\s]*\[?O\(([^)]+)\)\]?\s*[\u2192\u2794\->]+\s*\[?O\(([^)]+)\)/i);
       if (timeMatch) {
         timeComplexityBefore = `O(${timeMatch[1]})`;
         timeComplexityAfter = `O(${timeMatch[2]})`;
@@ -246,7 +246,7 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
         }
       }
 
-      const spaceMatch = outExplanation.match(/space\s*complexity[:\s]*\[?O\(([^)]+)\)\]?\s*[â†’âž”\->]+\s*\[?O\(([^)]+)\)/i);
+      const spaceMatch = outExplanation.match(/space\s*complexity[:\s]*\[?O\(([^)]+)\)\]?\s*[\u2192\u2794\->]+\s*\[?O\(([^)]+)\)/i);
       if (spaceMatch) {
         spaceComplexityBefore = `O(${spaceMatch[1]})`;
         spaceComplexityAfter = `O(${spaceMatch[2]})`;
@@ -581,7 +581,7 @@ export default function useOptimizer({ defaultTask, enableFileManager } = {}) {
         credentials: 'include',
         headers: authHeaders(),
         body: JSON.stringify({
-          title: `${task} â€¢ ${effectiveLangForTitle}`,
+          title: `${task} \u00b7 ${effectiveLangForTitle}`,
           code,
           language: effectiveLangForTitle,
           task,

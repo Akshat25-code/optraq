@@ -1,4 +1,4 @@
-﻿# ai_service.py
+# ai_service.py
 from __future__ import annotations
 import httpx, json
 import os
@@ -72,76 +72,72 @@ def _build_prompt_base(
     """
 
     if task == "debugging":
-        return f"""You are an expert {language} debugger. Find and FIX the bugs in the code.
+        return f"""You are OPTRAQ's deterministic-assisted {language} debugger. Reference exact function/class names and line numbers from the source and telemetry below.
 
 **Code Analysis Task:**
-1. **Syntax Errors**: Check for compilation/interpretation issues
-2. **Logic Bugs**: Identify flawed reasoning or incorrect implementations
-3. **Runtime Errors**: Find potential crashes, exceptions, or failures
-4. **Edge Cases**: Spot scenarios that might break the code
-5. **Performance Issues**: Identify inefficient patterns that could cause problems
-6. **Security Vulnerabilities**: Look for potential security risks
-7. **Best Practice Violations**: Find deviations from {language} conventions
+1. **Syntax & Type Errors**: Check compilation/interpretation issues
+2. **Logic Bugs**: Identify flawed reasoning, off-by-one errors, or state mutations
+3. **Runtime Errors**: Find potential crashes, unhandled exceptions, or None/null dereferences
+4. **Edge Cases & Security Risks**: Spot boundary conditions and unsafe APIs
 
 **Code to Analyze:**
 ```{language}
 {code}
 ```
 
-**Required Output Format:**
-ðŸ› **Issues Found:**
-[List each issue with severity level]
+**Required Output Format (follow headings cleanly):**
+### OPTRAQ Engineering Verdict
+[Root cause summary referencing exact symbols and static diagnostics]
 
-ðŸ”§ **Fixed Code:**
+### Issues Found
+[List each bug with severity level and line reference]
+
+### Fixed Code
 ```{language}
-[Provide the corrected version]
+[Complete corrected implementation]
 ```
 
-ðŸ’¡ **Explanation:**
-[Explain what was wrong and why the fixes work]
-
-âš ï¸ **Prevention Tips:**
-[How to avoid similar issues in the future]"""
+### Prevention & Edge-Case Checklist
+[How to verify and guard against regressions]"""
 
     elif task == "optimization":
         focus = ", ".join(optimization_focus or [])
         if not user_instructions:
-            user_instructions = "Minimize code length while maintaining readability and performance."
-        return f"""You are an expert {language} performance engineer. Optimize this code comprehensively. You MUST follow the EXACT required output format. Do not skip any sections.
+            user_instructions = "Maximize algorithmic efficiency, memory locality, and maintainability without breaking interfaces."
+        return f"""You are OPTRAQ's compiler-grade {language} performance engineer. Ground every transformation in the AST/complexity telemetry attached below. Do NOT give generic boilerplate; name actual symbols, loops, and invariants.
 
 **User Instructions:**
 {user_instructions}
 
 **Optimization Focus Areas (if any):**
-{focus or "(none selected)"}
-
-**Optimization Analysis Required:**
-1. **Algorithm Efficiency**: Improve time/space complexity
-2. **Data Structures**: Use optimal data structures for the use case
-3. **Memory Management**: Reduce allocations and improve garbage collection
-4. **I/O Operations**: Optimize database calls, file operations, network requests
-5. **Concurrency**: Add parallel processing where beneficial
+{focus or "(general performance & clarity)"}
 
 **Code to Optimize:**
 ```{language}
 {code}
 ```
 
-**CRITICAL: REQUIRED OUTPUT FORMAT:**
-You MUST use these exact headings. Do not skip the explanation or analysis.
+**CRITICAL: REQUIRED OPTRAQ OUTPUT FORMAT:**
+Use these exact markdown headings (no filler, no emojis):
 
-âš¡ **Performance Analysis:**
-[Explain the current performance characteristics, bottlenecks, and why your changes improve them. Be detailed!]
+### OPTRAQ Engineering Verdict
+[Identify the dominant bottleneck, worst-case hotspot function/method, and architectural strategy in 2-4 crisp bullets]
 
-ðŸš€ **Optimized Code:**
+### Optimized Code
 ```{language}
-[Fully optimized version with comments explaining improvements. Do not skip this block!]
+[Complete, runnable optimized implementation with concise why-comments]
 ```
 
-ðŸ“Š **Improvements Made:**
-- **Time Complexity**: [Old] â†’ [New]
-- **Space Complexity**: [Old] â†’ [New]
-- **Key Optimizations**: [List major improvements mathematically or logically]"""
+### Applied Transformations
+[Bulleted list mapping exact symbol/line changes to concrete performance or safety gains]
+
+### Improvements Made
+- **Time Complexity**: [Old O(...)] -> [New O(...)]
+- **Space Complexity**: [Old O(...)] -> [New O(...)]
+- **Key Optimizations**: [Quantified algorithmic, allocation, or I/O improvements]
+
+### Verification Checklist
+[2-3 concrete test inputs / edge cases that prove semantic equivalence]"""
 
     elif task == "auto_fix":
         return f"""You are an expert {language} developer responding to a critical runtime error. Your job is to FIX the following code based ONLY on the error traceback provided. Output ONLY the fully corrected code. DO NOT wrap the code in markdown formatting or include any conversational explanation.
@@ -153,7 +149,7 @@ You MUST use these exact headings. Do not skip the explanation or analysis.
 {user_instructions}
 """
     elif task == "explanation":
-        return f"""You are an expert {language} teacher. Provide a comprehensive, educational explanation of this code:
+        return f"""You are OPTRAQ's technical architecture explainer for {language}. Reference actual function signatures, state transitions, and complexity telemetry rather than generic narration.
 
 **Code to Explain:**
 ```{language}
@@ -161,26 +157,17 @@ You MUST use these exact headings. Do not skip the explanation or analysis.
 ```
 
 **Required Explanation Format:**
-ðŸŽ¯ **Purpose & Overview:**
-[What this code does and why it exists]
+### OPTRAQ Engineering Verdict
+[High-level architectural role, asymptotic profile, and design pattern summary]
 
-ðŸ” **Step-by-Step Breakdown:**
-[Line-by-line or section-by-section explanation]
+### Control Flow & State Transitions
+[Section-by-section walkthrough naming exact classes, functions, and data structures]
 
-ðŸ§© **Key Concepts Used:**
-[Important programming concepts demonstrated]
+### Complexity & Bottlenecks
+[Time/space profile per hotspot and scaling assumptions]
 
-ðŸ“ **Code Structure:**
-[How the code is organized and why]
-
-ðŸ’¡ **Learning Points:**
-[What someone can learn from this code]
-
-âœ¨ **Improvements Suggested:**
-[How this code could be made better]
-
-ðŸŽ“ **Related Concepts:**
-[Additional topics someone should learn]"""
+### Recommended Improvements
+[Actionable engineering refinements backed by static evidence]"""
 
     elif task == "analysis":
                 return f"""You are a senior code reviewer. Analyze the following {language} code and return ONLY valid JSON.
@@ -291,22 +278,19 @@ Required JSON structure:
 Provide ONLY the JSON object with no surrounding text."""
 
     # Default comprehensive analysis
-    return f"""You are an expert {language} developer. Provide a comprehensive analysis of this code:
+    return f"""You are OPTRAQ's senior {language} code reviewer. Provide an evidence-backed engineering review referencing concrete symbols and static telemetry:
 
 **Code for Analysis:**
 ```{language}
 {code}
 ```
 
-**Comprehensive Review:**
-ðŸ” **Bug Analysis**: [Check for errors and issues]
-âš¡ **Optimization Opportunities**: [Performance improvements]
-ðŸ“š **Code Explanation**: [What the code does and how]
-ðŸ—ï¸ **Structural Improvements**: [Better organization and design]
-ðŸ“– **Documentation**: [How to improve code documentation]
-ðŸŽ¯ **Best Practices**: [Apply {language} conventions and patterns]
+### Comprehensive Review
+- **Bug & Risk Analysis**: Concrete defects, edge cases, and failure modes
+- **Optimization Opportunities**: Algorithmic and allocation improvements
+- **Structural & Design Improvements**: Modularity, interfaces, and testability
+- **Security & Best Practices**: Convention alignment and defensive checks"""
 
-Provide detailed, actionable insights for each area."""
 
 def build_prompt(
     task: str,
@@ -316,12 +300,40 @@ def build_prompt(
     optimization_focus: list[str] | None = None,
 ) -> str:
     base = _build_prompt_base(task, language, code, user_instructions, optimization_focus)
-    ast_context = ""
+    context_sections: list[str] = []
     if analyze_python_ast and language.lower() == "python":
         ast_json = analyze_python_ast(code)
         if ast_json:
-            ast_context = "\n\n=== AST METADATA (System Context Only) ===\n" + ast_json + "\n"
-    return base + ast_context
+            context_sections.append("=== AST METADATA (System Context Only) ===\n" + ast_json)
+    try:
+        from services.analysis.complexity_engine import analyze_complexity
+        from services.analysis.code_intelligence import inspect_code_quality
+        cx = analyze_complexity(code, language)
+        quality = inspect_code_quality(code, language)
+        agg = cx.get("aggregate") or {}
+        hotspots = [
+            f"{fn.get('name')} (line {fn.get('line')}: cyc={fn.get('cyclomatic_complexity')}, cog={fn.get('cognitive_complexity')}, time={fn.get('time_complexity')})"
+            for fn in sorted(cx.get("functions") or [], key=lambda x: x.get("cognitive_complexity") or 0, reverse=True)[:4]
+        ]
+        findings_summary = [
+            f"[{f.get('severity')}] {f.get('title')} (line {f.get('line') or 'global'})"
+            for f in (quality.get("findings") or [])[:4]
+        ]
+        telemetry = {
+            "optraq_score": quality.get("score"),
+            "grade": cx.get("grade"),
+            "max_cyclomatic": agg.get("max_cyclomatic"),
+            "time_complexity": agg.get("time_complexity"),
+            "space_complexity": agg.get("space_complexity"),
+            "hotspots": hotspots,
+            "static_findings": findings_summary,
+        }
+        context_sections.append("=== OPTRAQ STATIC TELEMETRY (Reference In Output) ===\n" + json.dumps(telemetry, indent=2))
+    except Exception:
+        pass
+    if context_sections:
+        return base + "\n\n" + "\n\n".join(context_sections) + "\n"
+    return base
 
 class TransientAIError(Exception): ...
 class ProviderConfigError(Exception): ...
@@ -584,12 +596,14 @@ def pick_provider(task: str, code: str, language: str = "") -> str:
     return "openai"
 
 def count_tokens(text: str) -> int:
+    if not text:
+        return 0
     try:
         import tiktoken
         enc = tiktoken.get_encoding("cl100k_base")
         return len(enc.encode(text))
     except Exception:
-        return 0
+        return max(1, (len(text) + 3) // 4)
 
 async def ask_ai(
     task: str,

@@ -1,4 +1,4 @@
-﻿"""Execution API routes: /run-code, /run-code/compare, /optimize-code-enhanced, /evaluate-optimization."""
+"""Execution API routes: /run-code, /run-code/compare, /optimize-code-enhanced, /evaluate-optimization."""
 from __future__ import annotations
 
 import asyncio
@@ -244,18 +244,32 @@ async def evaluate_optimization_endpoint(req: EvaluateOptimizationReq, request: 
         optimized = extract_code_block(ai_text) or ai_text
     except ProviderConfigError:
         if os.getenv("ALLOW_FAKE_AI", "0") == "1":
-            fake = build_fake_response("optimization", req.language, req.code, "keys-missing")
+            fake = build_fake_response(
+                "optimization",
+                req.language,
+                req.code,
+                "keys-missing",
+                user_instructions=req.user_instructions,
+                optimization_focus=req.optimization_focus,
+            )
             provider_used = fake["provider_used"]
-            ai_text = fake["result"]
-            optimized = req.code
+            ai_text = fake.get("result_text") or str(fake["result"])
+            optimized = fake.get("optimized_code") or req.code
         else:
             raise HTTPException(status_code=400, detail="AI provider not configured")
     except asyncio.TimeoutError:
         if os.getenv("ALLOW_FAKE_AI", "0") == "1":
-            fake = build_fake_response("optimization", req.language, req.code, "timeout")
+            fake = build_fake_response(
+                "optimization",
+                req.language,
+                req.code,
+                "timeout",
+                user_instructions=req.user_instructions,
+                optimization_focus=req.optimization_focus,
+            )
             provider_used = fake["provider_used"]
-            ai_text = fake["result"]
-            optimized = req.code
+            ai_text = fake.get("result_text") or str(fake["result"])
+            optimized = fake.get("optimized_code") or req.code
         else:
             raise HTTPException(status_code=504, detail="AI provider timed out")
 

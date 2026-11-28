@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FolderOpen, Folder } from 'lucide-react';
 
@@ -565,7 +565,7 @@ const FileExplorer = ({
               onClick={(e) => e.stopPropagation()}
             >
               <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--fg-color)' }}>
-                ðŸ“„ Create New File
+                Create New File
               </h3>
 
               <div className="space-y-4">
@@ -640,7 +640,7 @@ const FileExplorer = ({
               onClick={(e) => e.stopPropagation()}
             >
               <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--fg-color)' }}>
-                ðŸ“ Create New Folder
+                Create New Folder
               </h3>
 
               <div>

@@ -1,4 +1,4 @@
-﻿"""End-to-end verified optimization: differential fuzzing + median timing.
+"""End-to-end verified optimization: differential fuzzing + median timing.
 
 Method (see RESEARCH.md §4 — this engine is the product half of the study):
 1. Build an input corpus: caller stdin + caller test_inputs + Hypothesis
@@ -215,7 +215,7 @@ def verify_optimization(
         {"label": "Secrets clean", "status": "passed" if not secrets["has_secrets"] else "warning"},
         {
             "label": "AI provider",
-            "status": "warning" if provider_used.startswith("dev-fake") else "passed",
+            "status": "warning" if provider_used.startswith(("dev-fake", "optraq-")) else "passed",
             "detail": provider_used,
         },
     ]
@@ -308,7 +308,7 @@ def _inconclusive(secrets: dict, inspection_original: dict,
             {"label": "Secrets clean",
              "status": "passed" if not secrets.get("has_secrets") else "warning"},
             {"label": "AI provider",
-             "status": "warning" if provider_used.startswith("dev-fake") else "passed",
+             "status": "warning" if provider_used.startswith(("dev-fake", "optraq-")) else "passed",
              "detail": provider_used},
         ],
         "secrets_scan": secrets,

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="OPTRAQ Full-Stack Engineering Architecture Blueprint">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030917"/>
+      <stop offset="100%" stop-color="#08142B"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3ECF8E"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8B84B"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="560" rx="18" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">OPTRAQ SYSTEM ARCHITECTURE BLUEPRINT</text>
+  <text x="36" y="64" font-family="ui-monospace, monospace" font-size="12" fill="#94A3B8">Deterministic Program Analysis  +  Hybrid Multi-LLM Synthesis  +  Sandboxed Differential Execution</text>
+
+  <!-- LAYER 1: CLIENT (Left Column) -->
+  <rect x="32" y="88" width="236" height="436" rx="14" fill="#0A162E" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.4"/>
+  <text x="50" y="114" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">1. PRESENTATION (VERCEL)</text>
+  <text x="50" y="132" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">React 18 · Vite 8 · Monaco · Pyodide</text>
+
+  <g transform="translate(48, 148)" font-family="-apple-system, sans-serif" font-size="12" fill="#E2E8F0">
+    <rect width="204" height="44" rx="8" fill="#0F2142" stroke="#1E3A5F"/>
+    <text x="12" y="19" font-weight="600">Optimization Studio</text>
+    <text x="12" y="35" font-size="10.5" fill="#94A3B8">SSE Streaming · Compare · Proof</text>
+
+    <rect y="56" width="204" height="44" rx="8" fill="#0F2142" stroke="#1E3A5F"/>
+    <text x="12" y="75" font-weight="600">Analysis &amp; Bug Scanner</text>
+    <text x="12" y="91" font-size="10.5" fill="#94A3B8">7-Axis Matrix · AST Diagnostics</text>
+
+    <rect y="112" width="204" height="44" rx="8" fill="#0F2142" stroke="#1E3A5F"/>
+    <text x="12" y="131" font-weight="600">Review &amp; Rules Engine</text>
+    <text x="12" y="147" font-size="10.5" fill="#94A3B8">6-Stage Pipeline · YAML Policies</text>
+
+    <rect y="168" width="204" height="44" rx="8" fill="#0F2142" stroke="#1E3A5F"/>
+    <text x="12" y="187" font-weight="600">Visualizer &amp; Trace Runner</text>
+    <text x="12" y="203" font-size="10.5" fill="#94A3B8">sys.settrace · Step Timeline</text>
+
+    <rect y="224" width="204" height="44" rx="8" fill="#0F2142" stroke="#1E3A5F"/>
+    <text x="12" y="243" font-weight="600">Workspace &amp; Teams</text>
+    <text x="12" y="259" font-size="10.5" fill="#94A3B8">Multi-File · GitHub PR · WS Sync</text>
+
+    <rect y="280" width="204" height="62" rx="8" fill="#0D2B24" stroke="#3ECF8E" stroke-opacity="0.4"/>
+    <text x="12" y="302" font-weight="600" fill="#3ECF8E">Zero-Secret Browser Guard</text>
+    <text x="12" y="320" font-size="10.5" fill="#A7F3D0">Client Secret Redaction</text>
+    <text x="12" y="334" font-size="10.5" fill="#A7F3D0">Dual Bearer + CSRF Auth</text>
+  </g>
+
+  <!-- LAYER 2: API EDGE (Middle-Left Column) -->
+  <rect x="308" y="88" width="246" height="436" rx="14" fill="#0A162E" stroke="#E8B84B" stroke-opacity="0.45" stroke-width="1.4"/>
+  <text x="326" y="114" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#E8B84B">2. API &amp; SECURITY GATEWAY</text>
+  <text x="326" y="132" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">FastAPI · Uvicorn · Render Cloud</text>
+
+  <g transform="translate(324, 148)" font-family="-apple-system, sans-serif" font-size="12" fill="#E2E8F0">
+    <rect width="214" height="54" rx="8" fill="#171E38" stroke="#334155"/>
+    <text x="12" y="21" font-weight="600">Auth &amp; Security Boundary</text>
+    <text x="12" y="37" font-size="10.5" fill="#94A3B8">PyJWT + OAuth (Google/GitHub)</text>
+    <text x="12" y="49" font-size="10.5" fill="#94A3B8">Cookie + Bearer + Trusted Proxy</text>
+
+    <rect y="66" width="214" height="48" rx="8" fill="#171E38" stroke="#334155"/>
+    <text x="12" y="87" font-weight="600">Rate Limit &amp; Quota</text>
+    <text x="12" y="103" font-size="10.5" fill="#94A3B8">Redis / In-Memory Token Bucket</text>
+
+    <rect y="126" width="214" height="54" rx="8" fill="#171E38" stroke="#334155"/>
+    <text x="12" y="147" font-weight="600">BYOK Secret Vault</text>
+    <text x="12" y="163" font-size="10.5" fill="#94A3B8">Fernet AES-128 + HMAC</text>
+    <text x="12" y="175" font-size="10.5" fill="#94A3B8">Encrypted Key Storage</text>
+
+    <rect y="192" width="214" height="54" rx="8" fill="#171E38" stroke="#334155"/>
+    <text x="12" y="213" font-weight="600">Response Cache Layer</text>
+    <text x="12" y="229" font-size="10.5" fill="#94A3B8">In-Memory Hot + MongoDB TTL</text>
+    <text x="12" y="241" font-size="10.5" fill="#94A3B8">Zero-Cost Replay on Cache Hit</text>
+
+    <rect y="258" width="214" height="84" rx="8" fill="#1E1B2E" stroke="#E8B84B" stroke-opacity="0.4"/>
+    <text x="12" y="280" font-weight="600" fill="#FDE68A">Router Dispatch</text>
+    <text x="12" y="298" font-size="10.5" fill="#CBD5E1">/analyze-code (+ /stream /compare)</text>
+    <text x="12" y="314" font-size="10.5" fill="#CBD5E1">/inspect-code · /analysis/complexity</text>
+    <text x="12" y="330" font-size="10.5" fill="#CBD5E1">/intelligence/* · /execution/*</text>
+  </g>
+
+  <!-- LAYER 3: SYNTHESIS CORE (Middle-Right Column) -->
+  <rect x="594" y="88" width="290" height="436" rx="14" fill="#0A162E" stroke="#3ECF8E" stroke-opacity="0.48" stroke-width="1.4"/>
+  <text x="612" y="114" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#3ECF8E">3. OPTRAQ SYNTHESIS CORE</text>
+  <text x="612" y="132" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">Deterministic CS Engines + LLM Hybrid</text>
+
+  <g transform="translate(610, 148)" font-family="-apple-system, sans-serif" font-size="12" fill="#E2E8F0">
+    <rect width="258" height="196" rx="10" fill="#0B2326" stroke="#3ECF8E" stroke-opacity="0.45"/>
+    <text x="14" y="22" font-weight="700" fill="#3ECF8E">Deterministic CS Engine (Zero AI)</text>
+    <text x="14" y="44" font-size="11">• ast_analyzer + complexity_engine</text>
+    <text x="24" y="60" font-size="10" fill="#94A3B8">Cyclomatic, Sonar Cognitive, Halstead, MI</text>
+    <text x="14" y="80" font-size="11">• bug_scanner + code_intelligence</text>
+    <text x="24" y="96" font-size="10" fill="#94A3B8">Syntax/runtime faults, 0-100 score, gates</text>
+    <text x="14" y="116" font-size="11">• rules_engine + secret_scanner</text>
+    <text x="24" y="132" font-size="10" fill="#94A3B8">YAML AST/regex packs + key redaction</text>
+    <text x="14" y="152" font-size="11">• optraq_synthesizer</text>
+    <text x="24" y="168" font-size="10" fill="#94A3B8">AST import pruning, token hygiene, deltas</text>
+    <text x="14" y="186" font-size="10" font-family="ui-monospace, monospace" fill="#3ECF8E">-> Computes optraq_verdict + hotspots</text>
+
+    <rect y="210" width="258" height="132" rx="10" fill="#131B36" stroke="#818CF8" stroke-opacity="0.45"/>
+    <text x="14" y="232" font-weight="700" fill="#A5B4FC">Hybrid AI Orchestrator</text>
+    <text x="14" y="253" font-size="11">• AST + Telemetry Prompt Scaffolding</text>
+    <text x="14" y="272" font-size="11">• Smart Task/Language Router</text>
+    <text x="14" y="291" font-size="11">• Providers: OpenAI · Claude · Gemini</text>
+    <text x="24" y="306" font-size="10" fill="#94A3B8">(+ Experimental DeepSeek / Grok)</text>
+    <text x="14" y="328" font-size="10.5" fill="#A5B4FC">Seamless deterministic AST fallback</text>
+  </g>
+
+  <!-- LAYER 4: SANDBOX & DATA (Right Column) -->
+  <rect x="924" y="88" width="244" height="436" rx="14" fill="#0A162E" stroke="#C084FC" stroke-opacity="0.45" stroke-width="1.4"/>
+  <text x="942" y="114" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#C084FC">4. PROOF &amp; PERSISTENCE</text>
+  <text x="942" y="132" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">Sandbox Runtime + Atlas DB</text>
+
+  <g transform="translate(940, 148)" font-family="-apple-system, sans-serif" font-size="12" fill="#E2E8F0">
+    <rect width="212" height="156" rx="10" fill="#1E1432" stroke="#C084FC" stroke-opacity="0.4"/>
+    <text x="12" y="22" font-weight="700" fill="#E9D5FF">Hardened Proof Sandbox</text>
+    <text x="12" y="44" font-size="10.5" fill="#CBD5E1">• verification_engine (diff test)</text>
+    <text x="12" y="62" font-size="10.5" fill="#CBD5E1">• Docker: --read-only</text>
+    <text x="12" y="78" font-size="10.5" fill="#CBD5E1">• --network none --pids-limit=64</text>
+    <text x="12" y="94" font-size="10.5" fill="#CBD5E1">• --user nobody no-new-privs</text>
+    <text x="12" y="112" font-size="10.5" fill="#CBD5E1">• performance_profiler (ms/KB)</text>
+    <text x="12" y="130" font-size="10.5" fill="#CBD5E1">• trace_runner (sys.settrace)</text>
+    <text x="12" y="146" font-size="10" fill="#3ECF8E">12/12 Escape Payloads Blocked</text>
+
+    <rect y="172" width="212" height="170" rx="10" fill="#0F213A" stroke="#38BDF8" stroke-opacity="0.35"/>
+    <text x="12" y="194" font-weight="700" fill="#7DD3FC">MongoDB Atlas &amp; Exports</text>
+    <text x="12" y="216" font-size="10.5" fill="#CBD5E1">• users &amp; refresh_sessions</text>
+    <text x="12" y="234" font-size="10.5" fill="#CBD5E1">• opt_sessions &amp; snippets</text>
+    <text x="12" y="252" font-size="10.5" fill="#CBD5E1">• encrypted_api_keys</text>
+    <text x="12" y="270" font-size="10.5" fill="#CBD5E1">• custom_rules &amp; teams</text>
+    <text x="12" y="288" font-size="10.5" fill="#CBD5E1">• analytics &amp; ai_cache</text>
+    <text x="12" y="310" font-size="10.5" fill="#CBD5E1">• PDF / HTML / MD Proof Export</text>
+    <text x="12" y="328" font-size="10.5" fill="#CBD5E1">• GitHub PR Diff Publishing</text>
+  </g>
+
+  <!-- Connecting Arrows -->
+  <path d="M 268 250 L 304 250" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+  <path d="M 554 250 L 590 250" stroke="#E8B84B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+  <path d="M 884 225 L 920 225" stroke="#3ECF8E" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <path d="M 884 395 L 920 395" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+</svg>
+

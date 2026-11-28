@@ -62,8 +62,8 @@ const DebuggingPage = () => {
             <div className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xl font-bold" style={{ color: 'var(--fg-color)' }}>ðŸ”§ Debugging Results</h2>
-                  <p className="text-sm text-muted mt-1">AI-powered bug fixes and explanations</p>
+                  <h2 className="text-xl font-bold" style={{ color: 'var(--fg-color)' }}>Debugging Results</h2>
+                  <p className="text-sm text-muted mt-1">OPTRAQ root-cause diagnostics & deterministic fixes</p>
                 </div>
                 <button
                   onClick={() => handleCopy(optimizer.outCode)}
@@ -71,7 +71,7 @@ const DebuggingPage = () => {
                   className="px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
                   style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--fg-color)' }}
                 >
-                  {copied ? 'âœ“ Copied' : 'ðŸ“‹ Copy Fixed Code'}
+                  {copied ? '\u2713 Copied' : 'Copy Fixed Code'}
                 </button>
               </div>
             </div>
@@ -96,7 +96,7 @@ const DebuggingPage = () => {
                     disabled={optimizer.isRunning}
                     className="text-xs px-3 py-1.5 rounded-md bg-green-600 text-white disabled:opacity-50"
                   >
-                    {optimizer.isRunning ? 'Runningâ€¦' : 'â–¶ï¸ Run'}
+                    {optimizer.isRunning ? 'Running...' : 'Run'}
                   </button>
                 </div>
               </div>

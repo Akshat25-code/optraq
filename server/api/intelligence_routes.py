@@ -1,4 +1,4 @@
-﻿"""Intelligence API routes: verify, repo scan, secrets, tests, reports."""
+"""Intelligence API routes: verify, repo scan, secrets, tests, reports."""
 from __future__ import annotations
 
 import zipfile
@@ -144,18 +144,32 @@ async def verify_optimization_endpoint(req: VerifyReq, request: Request):
             optimized = extract_code_block(ai_text) or ai_text
         except ProviderConfigError:
             if os.getenv("ALLOW_FAKE_AI", "0") == "1":
-                fake = build_fake_response("optimization", req.language, req.code, "keys-missing")
+                fake = build_fake_response(
+                    "optimization",
+                    req.language,
+                    req.code,
+                    "keys-missing",
+                    user_instructions=req.user_instructions,
+                    optimization_focus=req.optimization_focus,
+                )
                 provider_used = fake["provider_used"]
-                ai_text = fake["result"]
-                optimized = req.code
+                ai_text = fake.get("result_text") or str(fake["result"])
+                optimized = fake.get("optimized_code") or req.code
             else:
                 raise HTTPException(status_code=400, detail="AI provider not configured")
         except asyncio.TimeoutError:
             if os.getenv("ALLOW_FAKE_AI", "0") == "1":
-                fake = build_fake_response("optimization", req.language, req.code, "timeout")
+                fake = build_fake_response(
+                    "optimization",
+                    req.language,
+                    req.code,
+                    "timeout",
+                    user_instructions=req.user_instructions,
+                    optimization_focus=req.optimization_focus,
+                )
                 provider_used = fake["provider_used"]
-                ai_text = fake["result"]
-                optimized = req.code
+                ai_text = fake.get("result_text") or str(fake["result"])
+                optimized = fake.get("optimized_code") or req.code
             else:
                 raise HTTPException(status_code=504, detail="AI provider timed out")
 
@@ -210,8 +224,21 @@ CODE:
         }
     except ProviderConfigError as e:
         if os.getenv("ALLOW_FAKE_AI", "0") == "1":
-            stub = '''import pytest\nfrom target import *\n\ndef test_basic():\n    assert True\n'''
-            return {"provider_used": "dev-fake", "test_code": stub, "tokens_in": 0, "tokens_out": 0}
+            from services.analysis.complexity_engine import analyze_complexity
+            cx = analyze_complexity(req.code, req.language)
+            fn_names = [fn.get("name") for fn in (cx.get("functions") or []) if fn.get("name") and not str(fn.get("name")).startswith("_")]
+            lines = ["import pytest", "from target import *", ""]
+            if fn_names:
+                for fn in fn_names[:5]:
+                    args = next((f.get("args") or [] for f in (cx.get("functions") or []) if f.get("name") == fn), [])
+                    lines.append(f"def test_{fn}_exists():")
+                    lines.append(f"    assert callable({fn})")
+                    if args:
+                        lines.append(f"    # Expected parameters: {', '.join(args)}")
+                    lines.append("")
+            else:
+                lines.extend(["def test_module_imports():", "    assert True", ""])
+            return {"provider_used": "optraq-ast-tests", "test_code": "\n".join(lines), "tokens_in": 0, "tokens_out": 0}
         raise HTTPException(status_code=400, detail=str(e))
 
 

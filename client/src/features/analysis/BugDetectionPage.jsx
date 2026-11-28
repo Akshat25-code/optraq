@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import FeaturePageLayout from '@/components/layout/FeaturePageLayout';
 import useOptimizer from '@/features/optimization/useOptimizer';
@@ -111,7 +111,7 @@ const BugDetectionPage = () => {
               className="glass-frame p-10 text-center relative overflow-hidden group"
             >
               <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-              <div className="text-5xl mb-4 animate-bounce">ðŸŽ‰</div>
+              <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto mb-4 text-emerald-400 text-xl font-bold">{'\u2713'}</div>
               <h3 className="text-2xl font-bold text-emerald-400 mb-2">Clean Code!</h3>
               <p className="text-muted">The scanner found zero critical issues. Your code is looking solid.</p>
             </motion.div>

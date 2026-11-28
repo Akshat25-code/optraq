@@ -359,8 +359,8 @@ const SecurityTab = () => {
     <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="glass-frame p-6 max-w-xl">
       <h3 className="text-xl font-bold text-[var(--fg-color)] mb-6 flex items-center gap-2">Security Configuration</h3>
       <div className="space-y-5">
-        <InputField label="Current Password" type="password" value={current} onChange={e=>setCurrent(e.target.value)} placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" />
-        <InputField label="New Password" type="password" value={next} onChange={e=>setNext(e.target.value)} placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" />
+        <InputField label="Current Password" type="password" value={current} onChange={e=>setCurrent(e.target.value)} placeholder="••••••••" />
+        <InputField label="New Password" type="password" value={next} onChange={e=>setNext(e.target.value)} placeholder="••••••••" />
       </div>
       <div className="flex items-center justify-between mt-8 pt-6 border-t border-[var(--card-border)]">
         <span className={`text-sm font-medium ${msg.includes('securely') ? 'text-emerald-400' : 'text-red-400'}`}>{msg}</span>
@@ -481,11 +481,11 @@ const AnalyticsTab = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="glass-frame p-6 flex flex-col items-center justify-center text-center min-h-[200px]">
-           <h4 className="text-sm font-bold text-[var(--accent-cyan)] uppercase tracking-wider mb-2">ðŸ“ˆ Activity Matrix</h4>
+           <h4 className="text-sm font-bold text-[var(--accent-cyan)] uppercase tracking-wider mb-2">Activity Matrix</h4>
            <p className="text-muted text-sm italic">Analytics backend integration is currently in progress.</p>
         </div>
         <div className="glass-frame p-6 flex flex-col items-center justify-center text-center min-h-[200px]">
-           <h4 className="text-sm font-bold text-blue-400 uppercase tracking-wider mb-2">âŒ¨ï¸ Syntax Distribution</h4>
+           <h4 className="text-sm font-bold text-blue-400 uppercase tracking-wider mb-2">Syntax Distribution</h4>
            <p className="text-muted text-sm italic">Analytics backend integration is currently in progress.</p>
         </div>
       </div>
@@ -614,7 +614,7 @@ const PrivacyTab = () => {
           </div>
 
           <div className="bg-[#0a0a0c] p-5 rounded-xl border border-[var(--card-border)] hover:border-emerald-500 transition-colors group cursor-pointer" onClick={!isExporting ? downloadPDF : undefined}>
-            <div className="text-2xl mb-3 group-hover:scale-110 transition-transform origin-left">ðŸ“„</div>
+            <div className="text-xs font-mono uppercase tracking-wider mb-3 text-emerald-400 group-hover:scale-110 transition-transform origin-left">PDF Report</div>
             <h4 className="font-bold text-[var(--fg-color)] mb-1">Printable Report</h4>
             <p className="text-xs text-muted mb-4">A structured PDF document containing your profile summary.</p>
             <span className="text-xs font-bold text-emerald-500 uppercase tracking-wider" aria-hidden="true" />
@@ -624,7 +624,7 @@ const PrivacyTab = () => {
 
       <div className="glass-frame p-6 border-red-500/30 overflow-hidden relative">
         <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-2xl -mr-16 -mt-16 pointer-events-none" />
-        <h3 className="text-xl font-bold text-red-500 mb-2 flex items-center gap-2">âš ï¸ Danger Zone</h3>
+        <h3 className="text-xl font-bold text-red-500 mb-2 flex items-center gap-2">Danger Zone</h3>
         <p className="text-sm text-gray-400 mb-6">Deleting your account is permanent. All associated data will be removed from our servers immediately.</p>
         <ActionButton onClick={del} danger>PERMANENTLY DELETE ACCOUNT</ActionButton>
       </div>
@@ -685,7 +685,7 @@ const ProfilePage = () => {
     <div className="min-h-screen flex items-center justify-center relative bg-[var(--bg-color)]">
       <div className="glass-frame p-12 text-center max-w-md w-full mx-4 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-2xl -mr-16 -mt-16 pointer-events-none" />
-        <div className="text-5xl mb-6 shadow-[0_0_30px_rgba(255,255,255,0.1)] inline-block rounded-full bg-[var(--surface-2)] border border-[var(--card-border)] p-4">ðŸ”’</div>
+        <div className="text-xs font-mono uppercase tracking-widest mb-6 shadow-[0_0_30px_rgba(255,255,255,0.1)] inline-block rounded-full bg-[var(--surface-2)] border border-[var(--card-border)] px-4 py-2 text-[var(--accent-cyan)]">Protected</div>
         <h2 className="text-2xl font-bold text-[var(--fg-color)] mb-3 tracking-tight">Access Restricted</h2>
         <p className="text-muted leading-relaxed font-medium">Please authenticate to access your personal dashboard and telemetry data.</p>
       </div>

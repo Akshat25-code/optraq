@@ -1,4 +1,4 @@
-﻿"""Analysis API routes: /analyze-code, /analyze-code/compare, /inspect-code, /supported-languages."""
+"""Analysis API routes: /analyze-code, /analyze-code/compare, /inspect-code, /supported-languages."""
 from __future__ import annotations
 
 import asyncio
@@ -90,7 +90,15 @@ async def analyze_code(req: AnalyzeReq, current_user: dict = Depends(get_current
                     ),
                     timeout=ai_timeout,
                 )
-                response = format_analyze_response(provider_used, result, tokens_in, tokens_out)
+                response = format_analyze_response(
+                    provider_used,
+                    result,
+                    tokens_in,
+                    tokens_out,
+                    code=req.code,
+                    language=req.language,
+                    task=req.task,
+                )
                 await store_cached_response(cache_key, response)
                 return response
             except asyncio.TimeoutError as te:
@@ -106,17 +114,38 @@ async def analyze_code(req: AnalyzeReq, current_user: dict = Depends(get_current
         raise HTTPException(status_code=400, detail=str(e))
     except ProviderConfigError as e:
         if allow_fake_ai():
-            return build_fake_response(req.task, req.language, req.code, "keys-missing")
+            return build_fake_response(
+                req.task,
+                req.language,
+                req.code,
+                "keys-missing",
+                user_instructions=req.user_instructions,
+                optimization_focus=req.optimization_focus,
+            )
         raise HTTPException(status_code=400, detail=str(e))
     except asyncio.TimeoutError:
         if allow_fake_ai():
-            return build_fake_response(req.task, req.language, req.code, "timeout")
+            return build_fake_response(
+                req.task,
+                req.language,
+                req.code,
+                "timeout",
+                user_instructions=req.user_instructions,
+                optimization_focus=req.optimization_focus,
+            )
         raise HTTPException(status_code=504, detail="AI provider timed out")
     except HTTPException:
         raise
     except Exception as e:
         if allow_fake_ai():
-            return build_fake_response(req.task, req.language, req.code, f"error: {e}")
+            return build_fake_response(
+                req.task,
+                req.language,
+                req.code,
+                f"error: {e}",
+                user_instructions=req.user_instructions,
+                optimization_focus=req.optimization_focus,
+            )
         raise_ai_http_error(e, "AI error")
 
 
@@ -165,11 +194,18 @@ async def compare_models(req: CompareReq, current_user: dict = Depends(get_curre
                 except ProviderConfigError as ce:
                     dur = int((time.perf_counter() - start) * 1000)
                     if allow_fake_ai():
-                        fake = build_fake_response(req.task, req.language, req.code, "keys-missing")
+                        fake = build_fake_response(
+                            req.task,
+                            req.language,
+                            req.code,
+                            "keys-missing",
+                            user_instructions=req.user_instructions,
+                            optimization_focus=req.optimization_focus,
+                        )
                         return pname, CompareResItem(
                             status="config",
-                            provider_used=f"{pname}-dev-fake",
-                            result=fake["result"],
+                            provider_used=f"{pname}-optraq-ast",
+                            result=fake.get("result_text") or str(fake["result"]),
                             duration_ms=dur,
                         )
                     return pname, CompareResItem(status="config", error=str(ce), duration_ms=dur)
@@ -180,11 +216,18 @@ async def compare_models(req: CompareReq, current_user: dict = Depends(get_curre
                         continue
                     dur = int((time.perf_counter() - start) * 1000)
                     if allow_fake_ai():
-                        fake = build_fake_response(req.task, req.language, req.code, "timeout")
+                        fake = build_fake_response(
+                            req.task,
+                            req.language,
+                            req.code,
+                            "timeout",
+                            user_instructions=req.user_instructions,
+                            optimization_focus=req.optimization_focus,
+                        )
                         return pname, CompareResItem(
                             status="timeout",
-                            provider_used=f"{pname}-dev-fake-timeout",
-                            result=fake["result"],
+                            provider_used=f"{pname}-optraq-ast-timeout",
+                            result=fake.get("result_text") or str(fake["result"]),
                             duration_ms=dur,
                         )
                     return pname, CompareResItem(status="timeout", error="timeout", duration_ms=dur)

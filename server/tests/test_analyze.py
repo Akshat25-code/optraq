@@ -12,9 +12,10 @@ def test_analyze_code_optimization(authed_client, sample_python_code):
     assert resp.status_code == 200
     data = resp.json()
     assert "result" in data or "optimized_code" in data
-    # With ALLOW_FAKE_AI=1, we get a dev-fake response
+    # With ALLOW_FAKE_AI=1, OPTRAQ deterministic AST engine responds cleanly without dev-fake banner
     provider = data.get("provider_used", "")
-    assert "dev-fake" in provider or len(data.get("result", "")) > 0
+    assert "optraq-ast" in provider or len(data.get("result", "")) > 0
+    assert "[DEV FAKE]" not in (data.get("result_text") or "")
 
 
 def test_analyze_code_bug_detection(authed_client, sample_python_code):

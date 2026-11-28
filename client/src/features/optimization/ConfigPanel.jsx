@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CodeEditor from '@/components/editor/CodeEditor';
 import { focusOptions } from '@/features/optimization/useOptimizer';
@@ -164,7 +164,7 @@ export const CodeInputPanel = ({ code, setCode, resolvedEditorLanguage, error, s
                     className="mt-4 p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-300 text-sm flex items-start justify-between gap-3"
                 >
                     <span>{error}</span>
-                    <button onClick={() => setError('')} className="text-red-400 hover:text-red-200 transition" aria-label="Dismiss error">âœ•</button>
+                    <button onClick={() => setError('')} className="text-red-400 hover:text-red-200 transition" aria-label="Dismiss error">{'\u00d7'}</button>
                 </motion.div>
             )}
         </AnimatePresence>

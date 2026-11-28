@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import ExportReportPanel from './ExportReportPanel';
 import GitHubPRPanel from '@/features/github/GitHubPRPanel';
 
@@ -90,7 +90,7 @@ export default function ProofPanel({
             {inspection.findings.slice(0, 5).map((f, i) => (
               <li key={i} className="opacity-90">
                 <span className="font-semibold" style={{ color: f.severity === 'Critical' ? '#ef4444' : '#f59e0b' }}>{f.severity}</span>
-                {' â€” '}{f.title}
+                {' \u2014 '}{f.title}
               </li>
             ))}
           </ul>

@@ -1,4 +1,4 @@
-﻿"""Streaming API routes: /analyze-code/stream (SSE)."""
+"""Streaming API routes: /analyze-code/stream (SSE)."""
 from __future__ import annotations
 
 import json
@@ -100,19 +100,31 @@ async def analyze_code_stream(req: AnalyzeReq, current_user: dict = Depends(get_
                 elif event["type"] == "done":
                     full_text = event["full_text"]
                     response = format_analyze_response(
-                        provider_used, full_text, tokens_in, event["tokens_out"]
+                        provider_used,
+                        full_text,
+                        tokens_in,
+                        event["tokens_out"],
+                        code=req.code,
+                        language=req.language,
+                        task=req.task,
                     )
                     await store_cached_response(cache_key, response)
                     yield _sse({
                         "type": "done",
                         "tokens_out": event["tokens_out"],
                         "optimized_code": response.get("optimized_code", ""),
+                        "optraq_verdict": response.get("optraq_verdict"),
                         "from_cache": False,
                     })
                 elif event["type"] == "error":
                     if allow_fake_ai():
                         fake = build_fake_response(
-                            req.task, req.language, req.code, "stream-error"
+                            req.task,
+                            req.language,
+                            req.code,
+                            "stream-error",
+                            user_instructions=req.user_instructions,
+                            optimization_focus=req.optimization_focus,
                         )
                         yield _sse({
                             "type": "start",
@@ -120,11 +132,12 @@ async def analyze_code_stream(req: AnalyzeReq, current_user: dict = Depends(get_
                             "tokens_in": 0,
                             "cached": False,
                         })
-                        yield _sse({"type": "chunk", "text": fake["result"]})
+                        yield _sse({"type": "chunk", "text": fake.get("result_text") or str(fake["result"])})
                         yield _sse({
                             "type": "done",
                             "tokens_out": 0,
-                            "optimized_code": "",
+                            "optimized_code": fake.get("optimized_code", ""),
+                            "optraq_verdict": fake.get("optraq_verdict"),
                             "from_cache": False,
                         })
                     else:

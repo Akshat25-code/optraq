@@ -221,7 +221,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
               <h3 className="font-bold">Import from GitHub</h3>
               <p className="text-xs text-slate-400">
                 {selectedRepo
-                  ? `${selectedRepo} Â· ${selectedBranch || defaultBranch}`
+                  ? `${selectedRepo} \u00b7 ${selectedBranch || defaultBranch}`
                   : 'Select a repository'}
               </p>
             </div>
@@ -312,7 +312,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
                       <Folder className="text-indigo-400" size={20} />
                       <div>
                         <div className="font-medium text-sm">{repo.name}</div>
-                        <div className="text-xs text-slate-500">{repo.full_name} Â· {repo.default_branch || 'main'}</div>
+                        <div className="text-xs text-slate-500">{repo.full_name} · {repo.default_branch || 'main'}</div>
                       </div>
                     </div>
                     <ChevronRight size={16} className="text-slate-500 group-hover:text-white transition" />
@@ -325,7 +325,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
           {!loading && selectedRepo && !pendingFile && (
             <div className="space-y-1">
               <button onClick={goBack} className="flex items-center gap-2 text-xs text-indigo-400 mb-4 hover:underline">
-                â† Back to {currentPath.length > 0 ? currentPath[currentPath.length - 1] : 'Repositories'}
+                ← Back to {currentPath.length > 0 ? currentPath[currentPath.length - 1] : 'Repositories'}
               </button>
               {contents.map(item => (
                 <button
@@ -352,7 +352,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
           {pendingFile && (
             <div className="space-y-4">
               <button onClick={goBack} className="flex items-center gap-2 text-xs text-indigo-400 hover:underline">
-                â† Back to file browser
+                ← Back to file browser
               </button>
 
               {/* File info card */}
@@ -361,7 +361,7 @@ const GitHubRepoModal = ({ isOpen, onClose, onFileSelect, onImport }) => {
                   <FileCode className="text-indigo-400" size={20} />
                   <div>
                     <div className="font-semibold text-sm">{pendingFile.item.name}</div>
-                    <div className="text-xs text-slate-400">{pendingFile.item.path} Â· {selectedBranch || defaultBranch}</div>
+                    <div className="text-xs text-slate-400">{pendingFile.item.path} · {selectedBranch || defaultBranch}</div>
                   </div>
                 </div>
                 <pre className="text-[11px] font-mono bg-slate-950 rounded-lg p-3 max-h-40 overflow-auto text-slate-300 whitespace-pre-wrap">

@@ -72,12 +72,22 @@ def test_rate_limit_detection_and_mapping():
 
 
 def test_fake_and_format_responses():
-    fake = build_fake_response("optimization", "python", "x = 1\n" * 20, "keys-missing")
-    assert fake["provider_used"] == "dev-fake-keys-missing"
-    assert "..." in fake["result"]  # long input truncated with marker
-    out = format_analyze_response("openai", "```python\nprint(1)\n```", 10, 5)
+    sample = "import math\nimport random\n\ndef add_one(x):\n    if x == None:\n        return 0\n    return x + random.randint(0, 1)\n"
+    fake = build_fake_response("optimization", "python", sample, "keys-missing")
+    assert fake["provider_used"] == "optraq-ast-keys-missing"
+    assert "[DEV FAKE]" not in fake["result_text"]
+    assert "OPTRAQ Engineering Verdict" in fake["result_text"]
+    assert "import math" not in fake["optimized_code"]  # unused import pruned by AST
+    assert "is None" in fake["optimized_code"]  # safe token rewrite
+    assert fake["optraq_verdict"]["mode"] == "deterministic-ast"
+
+    out = format_analyze_response(
+        "openai", "```python\nprint(1)\n```", 10, 5, code="print(1)", language="Python", task="optimization"
+    )
     assert out["optimized_code"] == "print(1)"
     assert out["tokens_in"] == 10 and out["tokens_out"] == 5
+    assert out["optraq_verdict"]["mode"] == "hybrid-ast-ai"
+
     out = format_analyze_response("openai", 12345)
     assert out["result_text"] == "12345"
 

@@ -32,8 +32,8 @@ const RefactoringPage = () => {
             <div className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-xl font-bold" style={{ color: 'var(--fg-color)' }}>ðŸ—ï¸ Refactoring Results</h2>
-                  <p className="text-sm text-muted mt-1">Improved code structure and design patterns</p>
+                  <h2 className="text-xl font-bold" style={{ color: 'var(--fg-color)' }}>Refactoring Results</h2>
+                  <p className="text-sm text-muted mt-1">OPTRAQ structural refactoring and design patterns</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -41,7 +41,7 @@ const RefactoringPage = () => {
                     className="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
                     style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--fg-color)' }}
                   >
-                    {copied ? 'âœ“ Copied' : 'ðŸ“‹ Copy Code'}
+                    {copied ? '✓ Copied' : 'Copy Code'}
                   </button>
                 </div>
               </div>
@@ -209,13 +209,13 @@ const RefactoringPage = () => {
           {optimizer.outCode && (
             <div className="rounded-xl overflow-hidden" style={{ background: 'var(--card-bg)', border: `1px solid var(--card-border)` }}>
               <div className="px-4 py-3 flex items-center justify-between" style={{ borderBottom: `1px solid var(--card-border)` }}>
-                <h3 className="font-semibold" style={{ color: 'var(--fg-color)' }}>âœ¨ Refactored Code</h3>
+                <h3 className="font-semibold" style={{ color: 'var(--fg-color)' }}>Refactored Code</h3>
                 <button
                   onClick={() => handleCopy(optimizer.outCode)}
                   className="text-xs px-3 py-1.5 rounded-md transition-colors"
                   style={{ background: 'var(--card-bg)', border: `1px solid var(--card-border)`, color: 'var(--fg-color)' }}
                 >
-                  {copied ? 'âœ“ Copied' : 'ðŸ“‹ Copy'}
+                  {copied ? '\u2713 Copied' : 'Copy'}
                 </button>
               </div>
               <div className="h-64">
@@ -230,7 +230,7 @@ const RefactoringPage = () => {
           {optimizer.outExplanation && (
             <div className="rounded-xl overflow-hidden" style={{ background: 'var(--card-bg)', border: `1px solid var(--card-border)` }}>
               <div className="px-4 py-3" style={{ borderBottom: `1px solid var(--card-border)` }}>
-                <h3 className="font-semibold" style={{ color: 'var(--fg-color)' }}>ðŸ’¡ Explanation</h3>
+                <h3 className="font-semibold" style={{ color: 'var(--fg-color)' }}>OPTRAQ Engineering Brief</h3>
               </div>
               <div className="p-4 max-h-48 overflow-auto">
                 <pre className="text-sm whitespace-pre-wrap" style={{ color: 'var(--fg-color)' }}>{optimizer.outExplanation}</pre>

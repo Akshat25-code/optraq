@@ -11,8 +11,8 @@ export default function AnalysisReportCard({ task, analysisReport }) {
                                 <div className="p-6">
                                   <div className="flex items-center justify-between mb-4">
                                     <div>
-                                      <h2 className="text-xl font-bold" style={{ color: 'var(--fg-color)' }}>ðŸ“Š Code Analysis Report Card</h2>
-                                      <p className="text-sm text-muted mt-1">Comprehensive assessment across 7 quality dimensions</p>
+                                      <h2 className="text-xl font-bold" style={{ color: 'var(--fg-color)' }}>Code Analysis Report Card</h2>
+                                      <p className="text-sm text-muted mt-1">OPTRAQ assessment across 7 engineering dimensions</p>
                                     </div>
                                     <div className="text-right">
                                       <div className="text-4xl font-bold" style={{
@@ -20,7 +20,7 @@ export default function AnalysisReportCard({ task, analysisReport }) {
                                                (analysisReport?.overall_score ?? 0) >= 6 ? '#f59e0b' :
                                                (analysisReport?.overall_score ?? 0) >= 4 ? '#f97316' : '#ef4444'
                                       }}>
-                                        {analysisReport?.overall_score ?? 'â€”'}
+                                        {analysisReport?.overall_score ?? '\u2014'}
                                         <span className="text-lg text-muted">/10</span>
                                       </div>
                                       <div className="text-xs text-muted mt-1">Overall Score</div>
@@ -49,13 +49,13 @@ export default function AnalysisReportCard({ task, analysisReport }) {
                                   {/* Category Score Cards Grid */}
                                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                                     {[
-                                      ['code_structure', 'Structure', 'ðŸ—ï¸'],
-                                      ['performance', 'Performance', 'âš¡'],
-                                      ['security', 'Security', 'ðŸ”’'],
-                                      ['maintainability', 'Maintainability', 'ðŸ”§'],
-                                      ['readability', 'Readability', 'ðŸ“–'],
-                                      ['best_practices', 'Best Practices', 'âœ¨'],
-                                      ['complexity', 'Complexity', 'ðŸ§©'],
+                                      ['code_structure', 'Structure', '01'],
+                                      ['performance', 'Performance', '02'],
+                                      ['security', 'Security', '03'],
+                                      ['maintainability', 'Maintainability', '04'],
+                                      ['readability', 'Readability', '05'],
+                                      ['best_practices', 'Best Practices', '06'],
+                                      ['complexity', 'Complexity', '07'],
                                     ].map(([key, label, icon]) => {
                                       const item = analysisReport.detailed_scores?.[key];
                                       if (!item) return null;
@@ -104,13 +104,13 @@ export default function AnalysisReportCard({ task, analysisReport }) {
                                     </div>
                                     <div className="p-4 space-y-4 max-h-80 overflow-auto">
                                       {[
-                                        ['code_structure', 'Structure', 'ðŸ—ï¸'],
-                                        ['performance', 'Performance', 'âš¡'],
-                                        ['security', 'Security', 'ðŸ”’'],
-                                        ['maintainability', 'Maintainability', 'ðŸ”§'],
-                                        ['readability', 'Readability', 'ðŸ“–'],
-                                        ['best_practices', 'Best Practices', 'âœ¨'],
-                                        ['complexity', 'Complexity', 'ðŸ§©'],
+                                        ['code_structure', 'Structure', '01'],
+                                        ['performance', 'Performance', '02'],
+                                        ['security', 'Security', '03'],
+                                        ['maintainability', 'Maintainability', '04'],
+                                        ['readability', 'Readability', '05'],
+                                        ['best_practices', 'Best Practices', '06'],
+                                        ['complexity', 'Complexity', '07'],
                                       ].map(([key, label, icon]) => {
                                         const item = analysisReport.detailed_scores?.[key];
                                         if (!item || (!item.issues?.length && !item.recommendations?.length)) return null;

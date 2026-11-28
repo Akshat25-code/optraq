@@ -1,4 +1,4 @@
-﻿"""
+"""
 Language Validation System for AI Code Optimizer
 Ensures only programming languages are accepted for code analysis
 """
@@ -244,15 +244,15 @@ class LanguageValidationError(ValueError):
 
         if language in NON_PROGRAMMING_LANGUAGES:
             return (
-                f"âŒ Invalid Language: '{language}' is not a programming language.\n"
-                f"âœ… Supported programming languages: {', '.join(popular_languages)}\n"
-                f"ðŸ’¡ Tip: Select from the dropdown or choose a programming language like Python, JavaScript, Java, etc."  # nosec B608
+                f"Invalid Language: '{language}' is not a programming language.\n"
+                f"Supported programming languages: {', '.join(popular_languages)}\n"
+                f"Tip: Select from the dropdown or choose a programming language like Python, JavaScript, Java, etc."  # nosec B608
             )
         else:
             return (
-                f"âŒ Unsupported Language: '{language}' is not currently supported.\n"
-                f"âœ… Supported languages: {', '.join(SUPPORTED_LANGUAGES.keys())}\n"
-                f"ðŸ”¥ Popular choices: {', '.join(popular_languages)}"
+                f"Unsupported Language: '{language}' is not currently supported.\n"
+                f"Supported languages: {', '.join(SUPPORTED_LANGUAGES.keys())}\n"
+                f"Popular choices: {', '.join(popular_languages)}"
             )
 
 def validate_programming_language(language: str) -> LanguageInfo:

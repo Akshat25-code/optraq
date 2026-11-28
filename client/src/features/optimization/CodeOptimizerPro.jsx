@@ -81,11 +81,11 @@ const CodeOptimizer = () => {
     { key: 's', ctrl: true, global: false, action: (e) => { handleSaveSession(); } },
   ]);
 
-  // Sanitize AI explanation: remove emojis/markdown; leave code parsing separate
+  // Sanitize explanation: remove decorative markdown without stripping underscores in identifiers
   const sanitizeProfessional = (text) => {
     if (!text) return text;
     try {
-      const codeRegex = /```([a-zA-Z]*)?\n([\s\S]*?)```/g;
+      const codeRegex = /```([a-zA-Z0-9_+-]*)?\n([\s\S]*?)```/g;
       const parts = [];
       let last = 0;
       let m;
@@ -99,15 +99,15 @@ const CodeOptimizer = () => {
       if (last < text.length) parts.push({ type: 'text', value: text.slice(last) });
 
       // eslint-disable-next-line no-control-regex
-      const emojiRe = /([\u2700-\u27BF]|[\u2190-\u21FF]|[\u2600-\u26FF]|[\uFE00-\uFE0F]|\u24C2|[\uD83C-\uDBFF][\uDC00-\uDFFF])/g;
+      const emojiRe = /([\u2700-\u27BF]|[\u2600-\u26FF]|[\uFE00-\uFE0F]|\u24C2|[\uD83C-\uDBFF][\uDC00-\uDFFF])/g;
       const cleanText = (s) => {
         s = s.replace(emojiRe, '');
         s = s.replace(/^\s*[#>]+\s*/gm, '');
-        s = s.replace(/^\s*[-*â€¢]\s+/gm, '- ');
-        s = s.replace(/\*\*(.*?)\*\*/g, '$1').replace(/__(.*?)__/g, '$1');
-        s = s.replace(/\*(.*?)\*/g, '$1').replace(/_(.*?)_/g, '$1');
+        s = s.replace(/^\s*[-*\u2022]\s+/gm, '- ');
+        s = s.replace(/\*\*([^*\n]+)\*\*/g, '$1');
+        s = s.replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,;:!?]|$)/g, '$1$2');
         s = s.replace(/`{1,3}/g, '');
-        s = s.replace(/^```[a-zA-Z]*\s*$/gm, '');
+        s = s.replace(/^```[a-zA-Z0-9_+-]*\s*$/gm, '');
         s = s.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n');
         return s.trim();
       };
@@ -121,10 +121,9 @@ const CodeOptimizer = () => {
   const cleanExplanationText = (text) => {
     if (!text) return '';
     return String(text)
-      .replace(/\*\*(.*?)\*\*/g, '$1')
-      .replace(/__(.*?)__/g, '$1')
-      .replace(/\*(.*?)\*/g, '$1')
-      .replace(/_(.*?)_/g, '$1')
+      .replace(/\*\*([^*\n]+)\*\*/g, '$1')
+      .replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,;:!?]|$)/g, '$1$2')
+      .replace(/`([^`\n]+)`/g, '$1')
       .replace(/[ \t]+$/gm, '')
       .trim();
   };
@@ -390,7 +389,7 @@ const CodeOptimizer = () => {
                         style={{ background: 'var(--card-bg)', borderColor: 'var(--card-border)' }}
                         title={user ? '' : 'Sign in to save sessions'}
                       >
-                        {saving ? 'Savingâ€¦' : 'Save Session'}
+                        {saving ? 'Saving\u2026' : 'Save Session'}
                       </button>
                     )}
                   </div>
@@ -419,7 +418,7 @@ const CodeOptimizer = () => {
                       </motion.div>
                     ) : (
                       <div>
-                        <div className="text-6xl mb-4 opacity-50">ðŸ’¡</div>
+                        <div className="text-3xl mb-3 opacity-60 font-mono tracking-tight">{'{ OPTRAQ }'}</div>
                         <p className="text-sm">Enter your code and click the button to get started</p>
                       </div>
                     )}
@@ -428,7 +427,7 @@ const CodeOptimizer = () => {
 
                 {compareResults && (
                   <div className="space-y-4">
-                    <div className="text-xs text-muted">Compared: {(compareResults.providers || []).join(', ')} â€¢ Took: {compareResults.took_ms}ms</div>
+                    <div className="text-xs text-muted">Compared: {(compareResults.providers || []).join(', ')} {'\u00b7'} Took: {compareResults.took_ms}ms</div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {(() => {
                         const order = ['openai', 'claude', 'gemini'];
@@ -455,7 +454,7 @@ const CodeOptimizer = () => {
                                 <div className="font-semibold">{p}</div>
                                 <div className="text-xs text-muted">{item?.provider_used || ''}</div>
                               </div>
-                              <div className="text-xs text-muted">{item?.status}{item?.duration_ms != null ? ` â€¢ ${item.duration_ms}ms` : ''}</div>
+                              <div className="text-xs text-muted">{item?.status}{item?.duration_ms != null ? ` \u00b7 ${item.duration_ms}ms` : ''}</div>
                             </div>
                             <div className="p-4">
                               {!isOk && (
@@ -679,7 +678,30 @@ const CodeOptimizer = () => {
 
                     <DocRefactorReports task={task} docReport={docReport} refactorReport={refactorReport} />
 
-                    <CodeResultPanel task={task} outCode={outCode} copied={copied} setCopied={setCopied} handleRunCode={handleRunCode} isRunning={isRunning} handleComparePerformance={handleComparePerformance} isComparing={isComparing} quickMetrics={quickMetrics} runCompare={runCompare} perfHistory={perfHistory} outExplanation={outExplanation} professionalMode={professionalMode} setProfessionalMode={setProfessionalMode} sanitizeProfessional={sanitizeProfessional} cleanExplanationText={cleanExplanationText} runResult={runResult} handleAutoFix={handleAutoFix} isOptimizing={isOptimizing} />
+                    <CodeResultPanel
+                      task={task}
+                      outCode={outCode}
+                      copied={copied}
+                      setCopied={setCopied}
+                      handleRunCode={handleRunCode}
+                      isRunning={isRunning}
+                      handleComparePerformance={handleComparePerformance}
+                      isComparing={isComparing}
+                      quickMetrics={quickMetrics}
+                      runCompare={runCompare}
+                      perfHistory={perfHistory}
+                      outExplanation={outExplanation}
+                      professionalMode={professionalMode}
+                      setProfessionalMode={setProfessionalMode}
+                      sanitizeProfessional={sanitizeProfessional}
+                      cleanExplanationText={cleanExplanationText}
+                      runResult={runResult}
+                      handleAutoFix={handleAutoFix}
+                      isOptimizing={isOptimizing}
+                      inspection={inspection}
+                      complexityReport={complexityReport}
+                      lastTokens={lastTokens}
+                    />
                   </>
                 )}
               </div>
@@ -717,7 +739,7 @@ const CodeOptimizer = () => {
                   ) : sessions.map((s) => (
                     <div key={s.id} className="py-3 flex items-center justify-between gap-3">
                       <button onClick={() => handleLoadSession(s.id)} className="text-left">
-                        <div className="text-sm text-gray-200 line-clamp-1">{s.title || `${s.task} â€¢ ${s.language}`}</div>
+                        <div className="text-sm text-gray-200 line-clamp-1">{s.title || `${s.task} \u00b7 ${s.language}`}</div>
                         <div className="text-xs text-gray-500">{new Date(s.created_at).toLocaleString()}</div>
                       </button>
                       <button onClick={() => handleDeleteSession(s.id)} className="text-xs text-red-400 hover:text-red-300">Delete</button>

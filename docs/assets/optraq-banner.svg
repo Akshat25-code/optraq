@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="OPTRAQ — Deterministic AST Compiler Reasoning, Hybrid AI Synthesis, and Sandboxed Proof">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020817"/>
+      <stop offset="55%" stop-color="#06142A"/>
+      <stop offset="100%" stop-color="#040D1C"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="72%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="22%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#3ECF8E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#3ECF8E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8B84B"/>
+      <stop offset="50%" stop-color="#3ECF8E"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glowCyan)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glowEmerald)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1200" height="3" rx="1.5" fill="url(#accentBar)"/>
+
+  <!-- Left: Official Prism Geometry -->
+  <g transform="translate(68, 74)">
+    <rect x="0" y="0" width="164" height="164" rx="28" fill="#04101F" stroke="#1E3A5F" stroke-width="2"/>
+    <line x1="16" y1="82" x2="62" y2="82" stroke="#C7D2E0" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="62,48 62,116 108,82" fill="#0B1D36" stroke="#E2E8F0" stroke-width="5" stroke-linejoin="round"/>
+    <line x1="108" y1="82" x2="148" y2="54" stroke="#E8B84B" stroke-width="6" stroke-linecap="round"/>
+    <line x1="108" y1="82" x2="148" y2="82" stroke="#3ECF8E" stroke-width="6" stroke-linecap="round"/>
+    <line x1="108" y1="82" x2="148" y2="110" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Center Copy -->
+  <g transform="translate(274, 72)">
+    <rect x="0" y="0" width="286" height="28" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4" fill="#3ECF8E"/>
+    <text x="28" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.2" fill="#94A3B8">VERIFIED CODE INTELLIGENCE</text>
+
+    <text x="0" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="2" fill="#F8FAFC">OPTRAQ</text>
+
+    <text x="2" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#CBD5E1">Deterministic AST Reasoning  ·  Hybrid AI Synthesis  ·  Execution Proof</text>
+
+    <!-- Telemetry Badges Row -->
+    <g transform="translate(0, 148)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="176" height="32" rx="8" fill="#0B172A" stroke="#3ECF8E" stroke-opacity="0.45"/>
+      <text x="14" y="20" fill="#3ECF8E">AST + Complexity Engine</text>
+
+      <rect x="190" y="0" width="172" height="32" rx="8" fill="#0B172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+      <text x="204" y="20" fill="#38BDF8">12/12 Sandbox Escapes</text>
+
+      <rect x="376" y="0" width="166" height="32" rx="8" fill="#0B172A" stroke="#E8B84B" stroke-opacity="0.45"/>
+      <text x="390" y="20" fill="#E8B84B">5-Provider Multi-LLM</text>
+
+      <rect x="556" y="0" width="154" height="32" rx="8" fill="#0B172A" stroke="#A78BFA" stroke-opacity="0.45"/>
+      <text x="570" y="20" fill="#C4B5FD">Differential Proof</text>
+    </g>
+  </g>
+
+  <!-- Right Metric Panel -->
+  <g transform="translate(996, 56)">
+    <rect x="0" y="0" width="146" height="208" rx="14" fill="#071326" fill-opacity="0.88" stroke="#1E3A5F" stroke-width="1.2"/>
+    <text x="16" y="26" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#64748B">PROOF TELEMETRY</text>
+    <line x1="16" y1="36" x2="130" y2="36" stroke="#1E293B"/>
+
+    <text x="16" y="64" font-family="-apple-system, sans-serif" font-size="24" font-weight="800" fill="#3ECF8E">Pure CS</text>
+    <text x="16" y="81" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">Zero-AI Local Scans</text>
+
+    <text x="16" y="122" font-family="-apple-system, sans-serif" font-size="24" font-weight="800" fill="#E8B84B">Grade A-F</text>
+    <text x="16" y="139" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">Halstead &amp; Cognitive</text>
+
+    <text x="16" y="180" font-family="-apple-system, sans-serif" font-size="24" font-weight="800" fill="#38BDF8">Fernet</text>
+    <text x="16" y="197" font-family="-apple-system, sans-serif" font-size="11" fill="#94A3B8">BYOK Vault + CSRF</text>
+  </g>
+</svg>
+

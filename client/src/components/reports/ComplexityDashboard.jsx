@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import {
   Activity, AlertTriangle, BookOpen, GitBranch,
   Trash2, TrendingDown, TrendingUp, Zap, ChevronDown, ChevronRight,
@@ -206,9 +206,9 @@ export default function ComplexityDashboard({ data, comparison }) {
             </div>
             <div style={{ fontSize: 13, color: '#94a3b8' }}>
               Score: <strong style={{ color: '#e2e8f0' }}>{data.score}/100</strong>
-              {' Â· '}
+              {' \u00b7 '}
               {agg.total_functions} functions
-              {' Â· '}
+              {' \u00b7 '}
               {agg.non_empty_loc || data.non_empty_lines} lines
             </div>
           </div>
@@ -222,8 +222,8 @@ export default function ComplexityDashboard({ data, comparison }) {
           }}>
             {comparison.score_delta > 0 ? <TrendingUp size={16} color="#3ECF8E" /> : <TrendingDown size={16} color="#ef4444" />}
             <span style={{ fontSize: 12, color: '#e2e8f0' }}>
-              {comparison.grade_before} â†’ {comparison.grade_after}
-              {' Â· '}
+              {comparison.grade_before} {'\u2192'} {comparison.grade_after}
+              {' \u00b7 '}
               {comparison.score_delta > 0 ? '+' : ''}{comparison.score_delta} pts
             </span>
           </div>
@@ -329,7 +329,7 @@ export default function ComplexityDashboard({ data, comparison }) {
           <div style={{ padding: '0 20px' }}>
             {deadCode.length === 0 ? (
               <div style={{ padding: 20, textAlign: 'center', color: '#3ECF8E', fontSize: 13 }}>
-                No dead code detected â€” clean!
+                No dead code detected {'\u2014'} clean!
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

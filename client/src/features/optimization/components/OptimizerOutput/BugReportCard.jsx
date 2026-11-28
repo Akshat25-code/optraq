@@ -27,7 +27,7 @@ export default function BugReportCard({ task, bugReport }) {
                                 <div className="p-6">
                                   <div className="flex items-center justify-between mb-4">
                                     <div>
-                                      <h2 className="text-xl font-bold" style={{ color: 'var(--fg-color)' }}>ðŸ› Advanced Bug Scanner Report</h2>
+                                      <h2 className="text-xl font-bold" style={{ color: 'var(--fg-color)' }}>Advanced Bug Scanner Report</h2>
                                       <p className="text-sm text-muted mt-1">Static analysis for compile-time, runtime, and logic errors</p>
                                     </div>
                                     <div className="text-right">
@@ -149,7 +149,7 @@ export default function BugReportCard({ task, bugReport }) {
                                                 {/* Code Snippet */}
                                                 {it.code_snippet && (
                                                   <div className="mb-3">
-                                                    <div className="text-xs text-muted mb-1">ðŸ“ Problematic Code:</div>
+                                                    <div className="text-xs text-muted mb-1">Problematic Code:</div>
                                                     <pre className="themed-code font-mono text-xs whitespace-pre p-3 rounded-lg overflow-auto" style={{ background: 'rgba(0,0,0,0.3)' }}>{it.code_snippet}</pre>
                                                   </div>
                                                 )}
@@ -192,7 +192,7 @@ export default function BugReportCard({ task, bugReport }) {
                                               </div>
                                               <div className="text-sm" style={{ color: 'var(--fg-color)' }}>{priority.message}</div>
                                               {priority.suggested_fix && (
-                                                <div className="text-xs text-emerald-400 mt-1">ðŸ’¡ {priority.suggested_fix}</div>
+                                                <div className="text-xs text-emerald-400 mt-1">Fix: {priority.suggested_fix}</div>
                                               )}
                                             </div>
                                           </div>

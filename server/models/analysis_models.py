@@ -1,4 +1,4 @@
-﻿"""Pydantic request/response models for analysis and execution endpoints."""
+"""Pydantic request/response models for analysis and execution endpoints."""
 from __future__ import annotations
 
 import os
@@ -38,6 +38,7 @@ class AnalyzeRes(BaseModel):
     optimized_code: str | None = None
     provider_metadata: dict | None = None
     result_text: str | None = None
+    optraq_verdict: dict | None = None
     tokens_in: int | None = 0
     tokens_out: int | None = 0
     from_cache: bool = False
