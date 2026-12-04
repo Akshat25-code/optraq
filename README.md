@@ -58,14 +58,14 @@ Most code assistants act as thin pass-throughs to an external chat model — ret
       <sub><b>Peak Performance Studio</b> — Telemetry-first interface highlighting latency and throughput gains</sub>
     </td>
     <td align="center" width="50%">
-      <img src="landing_pipeline_clean.png" alt="OPTRAQ Four-Stage Proof Pipeline" width="100%"/>
+      <img src="docs/assets/landing_pipeline_clean.png" alt="OPTRAQ Four-Stage Proof Pipeline" width="100%"/>
       <br/>
       <sub><b>Four Stages, One Proof</b> — Sequential Analyze → Optimize → Verify → Trace workflow</sub>
     </td>
   </tr>
   <tr>
     <td align="center" colspan="2">
-      <img src="landing_proof_clean.png" alt="OPTRAQ Empirical Evidence Panel" width="82%"/>
+      <img src="docs/assets/landing_proof_clean.png" alt="OPTRAQ Empirical Evidence Panel" width="82%"/>
       <br/>
       <sub><b>Measured, Not Promised</b> — Surface test evidence grounded in repository security, suite, and research runs</sub>
     </td>

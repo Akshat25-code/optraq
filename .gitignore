@@ -55,8 +55,15 @@ client/.env.*
 coverage.xml
 *.sqlite3
 
-# Local assistant / scratch planning files
+# Local assistant / scratch & tool caches
 .claude/
+.playwright-mcp/
+.hypothesis/
+server/.hypothesis/
+server/.mypy_cache/
+server/mypy.log
+graphify-out/20*/
+graphify-out/cache/
 CLAUDE.md
 plan.md
 ROADMAP.md

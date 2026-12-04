@@ -1,23 +1,23 @@
-# Graph Report - ai-code-optimizer  (2026-11-28)
+# Graph Report - ai-code-optimizer  (2026-11-29)
 
 ## Corpus Check
-- 774 files · ~2,045,640 words
+- 768 files · ~931,481 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 129 file(s) not represented in the graph (top: .ttf 54, .csv 53, (none) 11)
+- Unclassified: 125 file(s) not represented in the graph (top: .ttf 54, .csv 53, (none) 11)
 
 ## Summary
-- 7793 nodes · 12780 edges · 619 communities (438 shown, 181 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 232 edges (avg confidence: 0.91)
+- 7778 nodes · 12755 edges · 636 communities (439 shown, 197 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 238 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9430b021`
+- Built from commit: `e8d39a39`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - language_runners.py
-- code_intelligence.py
+- typing
 - main.py
 - test_code_utils.py
 - citations.mjs
@@ -25,57 +25,57 @@
 - get_database
 - useOptimizer.js
 - requests.py
-- auth_routes.py
+- login
 - CodeOptimizerPro.jsx
 - CollaborationManager
-- apikeys_routes.py
+- auth_routes.py
 - scripts/core.py
 - AuthPage.jsx
-- optraq_synthesizer.py
+- analyze_complexity
 - argparse
 - test_rules_engine.py
 - validate_data.py
-- test_exec_extras.py
-- json
+- profile_routes.py
+- ask_ai
 - oauth_routes.py
 - ProfilePage.jsx
 - project_models.py
-- rules_routes.py
+- WorkspacePage.jsx
 - PDFExportService
 - client/package.json
 - App.jsx
 - verification_engine.py
-- test_security_units.py
-- StepExecutor
-- _get_project_or_404
+- models/database.py
+- os
+- project_routes.py
 - security.py
 - devDependencies
-- os
+- intelligence_routes.py
 - GitHubService
-- DesignSystemGenerator
+- read_rows
 - tests/test_analyze.py
-- repo_scanner.py
+- get_current_user
 - team_routes.py
 - generate_benchmark.py
 - brandkit/SKILL.md
 - workspace-resolver.mjs
-- test_cip_generate.py
-- index_files
-- APPFLOW.md — complete application flow (start to end)
+- test_more_units.py
+- project_analyzer.py
+- TeamDashboard.jsx
 - test_sandbox_manager.py
-- BM25
+- refresh_token
 - CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE
 - main.jsx
 - test_analytics_engine.py
 - design_system.py
 - CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION
-- project_analyzer.py
+- _detect_cycles
 - prepare-investigation-brief.mjs
 - High-Agency Frontend Skill
 - gray
 - lib/render-report.mjs
-- conftest.py
-- worker.py
+- pytest
+- TailwindConfigGenerator
 - analyze_music_cues.py
 - scanners/index.mjs
 - package.json
@@ -91,7 +91,7 @@
 - Design Audit
 - test_intelligence.py
 - Analysis & Synthesis Instructions
-- get_current_user
+- DesignSystemGenerator
 - Tailwind CSS Utility Reference
 - object
 - analytics.js
@@ -99,19 +99,19 @@
 - verify-and-regen.mjs
 - test_code_intelligence.py
 - §3. Masterplan (shown for approval — no code until approved)
-- tempfile
+- APPFLOW.md — complete application flow (start to end)
 - SKILL: Industrial Brutalism & Tactical Telemetry UI
 - test_sync_brand_to_tokens.py
 - Brand Guidelines v1.0
 - TestStyleTaxonomy
-- _AstMatcher
+- .generate
 - verify-claim.mjs
 - test_sandbox_escape.py
-- test_analyzer_properties.py
+- _palette_is_dark
 - Strix Cloud (managed, no local infra)
 - sw.js
 - logo/generate.py
-- review_pipeline.py
+- dependencies
 - tasteskill: Anti-Slop Frontend Skill
 - Multi-Container Docker Environment
 - Type Safety & Mypy Baseline Specification
@@ -124,7 +124,7 @@
 - DESIGN.md — OPTRAQ website redesign ("NEURAL Program")
 - Step 2: Write the brag plan
 - /brag
-- trend
+- test_language_validation.py
 - Design
 - /brag-slim
 - /brag-slim
@@ -168,7 +168,7 @@
 - Flagship demos (4)
 - gates/index.mjs
 - vercel.mjs
-- RulesEngine
+- TestSearchDomains
 - Security-test an API
 - Application security testing
 - Music Cues: happy-beats-business-moves-vol-10-by-ende-dot-app
@@ -182,14 +182,14 @@
 - 5. IMAGE COUNT & PAGE SLICING
 - Test against the OWASP Top 10
 - Pentest a web application
-- analyze_complexity
+- root
 - Typography Specifications
-- TailwindConfigGenerator
+- TestTailwindConfigGenerator
 - 12. THE BLOCK LIBRARY (Contract - Implementations Land Here Iteratively)
 - 5. CONTEXT-AWARE PROACTIVITY
 - 8. DARK MODE PROTOCOL
 - 21. MOBILE ANTI-AI-TELLS RULE
-- lib/budget-summary.mjs
+- .generate_config_string
 - ai-application.md
 - React View Transitions
 - html-token-validator.py
@@ -211,9 +211,10 @@
 - NEEDS.md
 - GEMINI.md
 - reproduce.sh
-- BM25
-- manual_checks/README.md
-- tools/README.md
+- email_service.py
+- get_client_ip
+- ._base_config
+- _contrast_ratio
 - brag
 - warnings
 - Component Specifications
@@ -238,18 +239,18 @@
 - select-candidates.mjs
 - investigation-brief.mjs
 - Tailwind CSS Customization
-- get_tech_debt
+- verifyNextCacheLifetimeFreshnessSupported
 - display-labels.mjs
-- ref_node_path
+- large-static-asset.mjs
 - generate-slide.py
 - spacing
-- scripts/deep-dive.mjs
+- ref_node_fs
 - route-normalize.mjs
 - collect-signals.mjs
 - scripts/render-report.mjs
 - Step 2: Choose a Deploy Method
 - Routing by Task Type
-- re
+- fetch-background.py
 - shadcn/ui Theming & Customization
 - Rules
 - Asset Organization Guide
@@ -286,7 +287,7 @@
 - TestShadcnInstaller
 - CatalogRefreshTest
 - vercel-optimize
-- diff_snapshots
+- dotenv
 - grade-recommendation.mjs
 - Recommendations
 - 7. JavaScript Performance
@@ -317,8 +318,8 @@
 - ShadcnInstaller
 - Pre-Delivery Checklist (canonical — the only one)
 - Quick Reference
-- test_core.py
-- run_code
+- TestDomainDetection
+- BM25
 - cip/generate.py
 - Primitive Tokens
 - validate-tokens.cjs
@@ -327,8 +328,8 @@
 - Streamdown Security Reference
 - Streamdown
 - .check_shadcn_config
-- test_project_analyzer.py
-- pytest
+- impact_of
+- TestGeneratedConfigIsValidJs
 - hard-gates.mjs
 - Data collection
 - Doctrine
@@ -357,22 +358,21 @@
 - vercel-optimize/SKILL.md
 - usage-spike-triage.mjs
 - count-correct.mjs
-- undeclared-dep.mjs
-- test_https_enforcement.py
+- _select_palette_for_mode
+- Common Patterns
 - scoring.md
 - Pipeline
 - React Best Practices
 - Sections
 - 9. User Interface
 - .__init__
-- datetime
+- TestTokenizer
 - patch
-- test_relevance_evaluator.py
+- TestThresholdGate
 - scanner-driven.mjs
-- _stack_row_filter
+- split_values
 - 2. List Performance
-- vercel-react-view-transitions/AGENTS.md
-- logo/core.py
+- BM25
 - input
 - Streamdown Styling Reference
 - queries.mjs
@@ -384,8 +384,8 @@
 - .test_add_components_already_installed
 - Slides Reference
 - HTML Slide Template
-- get_compliance_score
-- run_pipeline
+- TestGeneratedCatalogContract
+- ref_node_path
 - HTML Slide Template
 - Slides
 - sys
@@ -402,12 +402,12 @@
 - detect_framework
 - detect_framework
 - platform-bot-protection.mjs
-- isr-overrevalidation.mjs
-- .temp_project
+- TestBm25CoreBehavior
+- ref_node_url
 - Sections
-- .test_add_components_no_config
+- _SafeStaticFiles
 - unoptimized-image.mjs
-- .test_add_components_dry_run
+- create_project
 - API service
 - Content site
 - E-commerce
@@ -425,9 +425,9 @@
 - sm
 - PluginConfig
 - middleware-heavy.mjs
-- .test_list_installed_with_components
-- .test_init_default_project_root
-- .test_check_shadcn_config_exists
+- .test_add_components_with_overwrite
+- .test_add_all_components_no_config
+- .test_add_all_components_dry_run
 - platform-fluid-compute.mjs
 - astro-edge-middleware-scope.md
 - astro-output-mode-and-isr.md
@@ -470,14 +470,14 @@
 - 8. Advanced Patterns
 - Web Interface Guidelines
 - Writing Guidelines
-- engine
+- .test_list_installed_empty
 - padding-y
 - xl
 - none
-- test_regex_rules_apply_to_all_languages
+- .test_get_installed_components_no_config
 - cold-start.mjs
-- test_packs_loaded
-- test_global_variable_flagged
+- .test_add_color_palette
+- .test_add_breakpoints
 - cost-coverage.mjs
 - Support Topics
 - async-cheap-condition-before-await.md
@@ -485,7 +485,8 @@
 - server-hoist-static-io.md
 - 3. Animation
 - 6. React State
-- Transition Types
+- .test_add_plugins_no_duplicates
+- .test_recommend_plugins_nextjs
 - 16
 - 1
 - 3
@@ -496,13 +497,29 @@
 - primary-foreground
 - ring
 - secondary-foreground
+- .test_generate_javascript_config
 - 11. Monorepo
 - 1. Core Rendering
 - 8. React Compiler
 - slides-create.md
 - create.md
+- .test_generate_config_with_plugins
+- .test_validate_config_valid
+- .test_validate_config_empty_theme
+- .test_write_config
+- .test_write_config_creates_content
+- .test_write_config_refuses_to_overwrite_existing_file
+- .test_write_config_force_overwrites_existing_file
 - .test_add_components_no_components
-- observability-events-attribution.mjs
+- .test_init_framework
+- .test_write_config_invalid_path
+- .test_full_configuration_typescript
+- .test_default_output_path_javascript
+- .test_full_configuration_javascript
+- .test_custom_output_path
+- .test_base_config_structure
+- .test_default_content_paths_react
+- .test_default_content_paths_nextjs
 - vercel.json
 - architecture-avoid-boolean-props.md
 - architecture-compound-components.md
@@ -619,7 +636,7 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `react` - 101 edges
-2. `get_database()` - 92 edges
+2. `get_database()` - 90 edges
 3. `TailwindConfigGenerator` - 60 edges
 4. `verifyClaim()` - 42 edges
 5. `TestTailwindConfigGenerator` - 41 edges
@@ -634,12 +651,12 @@
   docs/UI_AUDIT.md → client/src/app/App.jsx
 - `F10 — Reports & export — MISSING UI (G8, backend DONE)` --references--> `ExportOptions()`  [INFERRED]
   APPFLOW.md → client/src/features/reports/ExportOptions.jsx
-- `16. Gap register (the complete-it backlog)` --references--> `PipelineView()`  [INFERRED]
-  APPFLOW.md → client/src/features/review/PipelineView.jsx
-- `F6 — Rules loop — MISSING UI (G4, backend DONE)` --references--> `RulesManager()`  [INFERRED]
-  APPFLOW.md → client/src/features/rules/RulesManager.jsx
-- `F7 — Team loop — MISSING UI (G5, backend DONE)` --references--> `CollaborativeEditor()`  [INFERRED]
-  APPFLOW.md → client/src/features/team/CollaborativeEditor.jsx
+- `16. Gap register (the complete-it backlog)` --references--> `GitHubPRPanel()`  [INFERRED]
+  APPFLOW.md → client/src/features/github/GitHubPRPanel.jsx
+- `F8 — GitHub loop — MISSING UI (G6, backend DONE)` --references--> `GitHubRepoModal()`  [INFERRED]
+  APPFLOW.md → client/src/features/repository/GitHubRepoModal.jsx
+- `F4 — Analysis loop (inspect, bugs, docs, refactor, debug) — DONE (UI thin in places)` --references--> `FindingsPanel()`  [INFERRED]
+  APPFLOW.md → client/src/features/review/FindingsPanel.jsx
 
 ## Import Cycles
 - None detected.
@@ -648,167 +665,167 @@
 - **Declarative YAML Rule Packs** — server_data_rules_clean_code_clean_code_rules, server_data_rules_security_owasp_owasp_security_rules, server_data_rules_performance_performance_rules, server_data_rules_python_style_python_style_rules, server_data_rules_javascript_modern_javascript_modern_rules [EXTRACTED 1.00]
 - **Review Pipeline Multi-Stage Architecture** — server_services_analysis_review_pipeline_reviewpipeline, server_services_analysis_review_pipeline_staticanalysisstage, server_services_analysis_review_pipeline_aireviewstage, server_services_analysis_review_pipeline_aggregationstage [EXTRACTED 1.00]
 
-## Communities (619 total, 181 thin omitted)
+## Communities (636 total, 197 thin omitted)
 
 ### Community 0 - "language_runners.py"
-Cohesion: 0.16
-Nodes (37): Docker Sandbox Isolation Guard, locale, get_image(), is_production(), CompletedProcess, Docker container runner with resource limits and security isolation., Run subprocess with robust, platform-friendly decoding., Check if Docker sandbox is enabled and available. (+29 more)
+Cohesion: 0.06
+Nodes (82): Docker Sandbox Isolation Guard, locale, Profile code execution: memory + cProfile hotspots., sandbox_profile(), get_image(), is_production(), CompletedProcess, Docker container runner with resource limits and security isolation. (+74 more)
 
-### Community 1 - "code_intelligence.py"
-Cohesion: 0.29
-Nodes (18): _base_metrics(), _find_nested_loop_depth(), visit(), _finding(), format_code_quality_markdown(), _generic_findings(), _inspect_single(), _javascript_static_findings() (+10 more)
+### Community 1 - "typing"
+Cohesion: 0.09
+Nodes (43): ast, dataclasses, given, hypothesis, WebSocket collaboration manager with OT-based concurrent editing., analyze_python_ast(), calculate_complexity(), Parses Python code and extracts structural metadata as JSON string. (+35 more)
 
 ### Community 2 - "main.py"
 Cohesion: 0.04
-Nodes (70): Request Flow & Architecture Boundary, bson, certifi, contextlib, fastapi_staticfiles, logging, middleware, pymongo (+62 more)
+Nodes (85): Request Flow & Architecture Boundary, certifi, contextlib, datetime, FastAPI, fastapi_middleware_cors, fastapi_responses, fastapi_staticfiles (+77 more)
 
 ### Community 3 - "test_code_utils.py"
-Cohesion: 0.14
-Nodes (33): AsyncFunctionDef, FunctionDef, _fn(), Unit tests for utils/code_utils.py (pure complexity helpers)., # NOTE: the regex heuristic flags the repeated `for (` as recursion-like;, test_analyze_function_deep_nesting_and_comps(), test_estimate_module_level_direct(), test_estimate_nested_loops_and_growth() (+25 more)
+Cohesion: 0.06
+Nodes (58): Static vs AI Decoupling Principle, AsyncFunctionDef, FunctionDef, AI Code Optimizer Platform Core, Hybrid Static + LLM Review Hypothesis, PipelineReq, BaseModel, post (+50 more)
 
 ### Community 4 - "citations.mjs"
-Cohesion: 0.14
-Nodes (23): compareVersion(), HERE, isKnownUrl(), LIBRARY_PATH, libraryForStack(), loadLibrary(), lookupSkillRule(), lookupUrl() (+15 more)
+Cohesion: 0.18
+Nodes (17): compareVersion(), HERE, LIBRARY_PATH, libraryForStack(), loadLibrary(), lookupSkillRule(), lookupUrl(), matchesFrameworkVersion() (+9 more)
 
 ### Community 5 - "analysis_routes.py"
 Cohesion: 0.06
-Nodes (62): field_validator, analyze_code(), cache_stats_endpoint(), compare_models(), run_provider(), complexity_analysis_endpoint(), get_supported_languages_endpoint(), inspect_code_endpoint() (+54 more)
+Nodes (66): analyze_code(), cache_stats_endpoint(), compare_models(), run_provider(), complexity_analysis_endpoint(), get_supported_languages_endpoint(), inspect_code_endpoint(), inspect_code_report_endpoint() (+58 more)
 
 ### Community 6 - "get_database"
-Cohesion: 0.06
-Nodes (64): _avatars_dir(), _calculate_account_age_days(), change_password(), ChangePasswordReq, delete_account(), export_demo_pdf(), export_profile(), export_profile_pdf() (+56 more)
+Cohesion: 0.05
+Nodes (48): list_api_keys(), get, List which providers the user has keys configured for (masked)., _calculate_account_age_days(), delete_account(), export_demo_pdf(), export_profile(), export_profile_pdf() (+40 more)
 
 ### Community 7 - "useOptimizer.js"
-Cohesion: 0.11
-Nodes (27): F9 — Visualize loop — MISSING UI (G7, backend DONE), AlgorithmVisualizer, AmbientBackground(), FeaturePageLayout(), FileDropZone(), renderActionIcon(), AnalysisPage(), BugDetectionPage() (+19 more)
+Cohesion: 0.10
+Nodes (31): F9 — Visualize loop — MISSING UI (G7, backend DONE), AlgorithmVisualizer, CodeEditor(), languageMap, AmbientBackground(), FeaturePageLayout(), FileDropZone(), renderActionIcon() (+23 more)
 
 ### Community 8 - "requests.py"
-Cohesion: 0.08
-Nodes (31): Enum, get_languages_by_category(), get_popular_languages(), get_supported_languages(), is_valid_programming_language(), LanguageCategory, LanguageInfo, programming_language_validator() (+23 more)
+Cohesion: 0.11
+Nodes (21): Enum, field_validator, get_languages_by_category(), get_supported_languages(), is_valid_programming_language(), LanguageCategory, LanguageInfo, normalize_programming_language() (+13 more)
 
-### Community 9 - "auth_routes.py"
-Cohesion: 0.05
-Nodes (85): email_mime_multipart, email_mime_text, EmailStr, fastapi_security, HTTPAuthorizationCredentials, ObjectId, auth_health(), Config (+77 more)
+### Community 9 - "login"
+Cohesion: 0.10
+Nodes (29): EmailStr, ObjectId, forgot_password(), login(), post, Response, register(), reset_password() (+21 more)
 
 ### Community 10 - "CodeOptimizerPro.jsx"
-Cohesion: 0.06
-Nodes (61): 16. Gap register (the complete-it backlog), F8 — GitHub loop — MISSING UI (G6, backend DONE), PROVIDERS, CodeEditor(), languageMap, CallGraph(), ComplexityDashboard(), FunctionRow() (+53 more)
+Cohesion: 0.10
+Nodes (29): 16. Gap register (the complete-it backlog), AmbientBackground(), ProgressBar(), Toast(), API_BASE, AnalyticsDashboard(), COLORS, DEBT_COLORS (+21 more)
 
 ### Community 11 - "CollaborationManager"
 Cohesion: 0.09
 Nodes (16): CollaborationManager, EditOperation, WebSocket, A single text edit operation for Operational Transform., Broadcast a line comment to all users in the room. comment_data keys: line,…, Transform op_a against op_b (both applied to the same document state). Returns…, Apply an edit operation with OT conflict resolution. Parameters ----------…, transform_operation() (+8 more)
 
-### Community 12 - "apikeys_routes.py"
-Cohesion: 0.07
-Nodes (34): base64, hashlib, delete_api_key(), fetch_user_api_keys(), list_api_keys(), BaseModel, delete, get (+26 more)
+### Community 12 - "auth_routes.py"
+Cohesion: 0.09
+Nodes (31): fastapi_security, hashlib, hmac, secrets, auth_health(), Config, get_current_user_info(), BaseModel (+23 more)
 
 ### Community 13 - "scripts/core.py"
-Cohesion: 0.08
-Nodes (50): _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _exact_stack_identifier(), _file_signature(), _get_bm25() (+42 more)
+Cohesion: 0.06
+Nodes (59): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _exact_stack_identifier(), _file_signature() (+51 more)
 
 ### Community 14 - "AuthPage.jsx"
 Cohesion: 0.30
 Nodes (15): HoneypotField(), AuthPage(), ForgotPasswordPage(), ResetPasswordPage(), createSubmitThrottle(), HONEYPOT_FIELD, isHoneypotFilled(), isTooFast() (+7 more)
 
-### Community 15 - "optraq_synthesizer.py"
-Cohesion: 0.12
-Nodes (33): inspect_code_quality(), apply_deterministic_optimizations(), _build_analysis_payload(), _build_bug_report_payload(), _build_documentation_payload(), _build_engineering_markdown(), _build_refactoring_payload(), _collect_ast_references() (+25 more)
+### Community 15 - "analyze_complexity"
+Cohesion: 0.06
+Nodes (63): inspect_code_quality(), analyze_complexity(), _analyze_non_python(), _build_call_graph(), _cognitive_complexity(), walk(), ComplexityReport, _cyclomatic_complexity() (+55 more)
 
 ### Community 16 - "argparse"
-Cohesion: 0.07
-Nodes (28): generate_html(), get_deliverable_info(), get_image_base64(), main(), Convert image to base64 for embedding in HTML, Extract deliverable type from filename and get info, Generate HTML presentation from CIP images, CIP HTML Presentation Renderer Generates a professional HTML presentation from… (+20 more)
+Cohesion: 0.09
+Nodes (23): generate_html(), get_deliverable_info(), get_image_base64(), main(), Convert image to base64 for embedding in HTML, Extract deliverable type from filename and get info, Generate HTML presentation from CIP images, CIP HTML Presentation Renderer Generates a professional HTML presentation from… (+15 more)
 
 ### Community 17 - "test_rules_engine.py"
-Cohesion: 0.10
-Nodes (20): RulePattern, Tests for the Custom Rules Engine., Empty code should return no violations., Malformed Python should not crash the engine (AST parse fails gracefully)., OWASP pack should flag eval()., OWASP pack should flag exec()., Clean code should not trip OWASP ast_call rules., Regex rule should catch hardcoded API keys. (+12 more)
+Cohesion: 0.04
+Nodes (61): evaluate_rules(), EvaluateReq, get_rule_packs(), get_user_rules(), BaseModel, get, post, put (+53 more)
 
 ### Community 18 - "validate_data.py"
 Cohesion: 0.07
-Nodes (51): Semantic quality contracts for the core UI/UX datasets., read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract() (+43 more)
+Nodes (50): Semantic quality contracts for the core UI/UX datasets., read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract() (+42 more)
 
-### Community 19 - "test_exec_extras.py"
+### Community 19 - "profile_routes.py"
 Cohesion: 0.13
-Nodes (22): Any, Convert scan_secrets() output to SARIF 2.1.0 JSON., to_sarif(), _find_python_exe(), profile_code(), profile_javascript(), profile_python(), Performance profiler â€” wraps user code with instrumentation to capture… (+14 more)
+Nodes (32): normalize_phone(), request_phone_otp(), verify_phone_otp(), _avatars_dir(), ChangePasswordReq, LocationUpdate, PhoneSetRequest, PhoneVerifyRequest (+24 more)
 
-### Community 20 - "json"
-Cohesion: 0.05
-Nodes (73): fnmatch, httpx, json, retry, _mask_key(), Return masked version: first 4 + ... + last 4., generate_tests_endpoint(), ask_ai() (+65 more)
+### Community 20 - "ask_ai"
+Cohesion: 0.06
+Nodes (64): httpx, retry, delete_api_key(), _mask_key(), BaseModel, delete, put, Remove a stored API key. (+56 more)
 
 ### Community 21 - "oauth_routes.py"
 Cohesion: 0.14
-Nodes (32): get_gh_service(), _build_redirect_uri(), _decode_state(), _encode_state(), _ensure_user(), facebook_callback(), facebook_start(), _finish_oauth_response() (+24 more)
+Nodes (31): get_gh_service(), _build_redirect_uri(), _decode_state(), _encode_state(), facebook_callback(), facebook_start(), _finish_oauth_response(), github_callback() (+23 more)
 
 ### Community 22 - "ProfilePage.jsx"
-Cohesion: 0.21
+Cohesion: 0.24
 Nodes (17): API_BASE_URL, API_ENDPOINTS, ActionButton(), AnalyticsTab(), ConnectedAccountsTab(), InputField(), OverviewTab(), PreferencesTab() (+9 more)
 
 ### Community 23 - "project_models.py"
 Cohesion: 0.16
 Nodes (16): DependencyGraphRes, FileItem, ProjectAnalysisRes, ProjectCreateReq, ProjectSummaryRes, ProjectUpdateFileReq, BaseModel, Pydantic request/response models for the Multi-File Project Workspace. (+8 more)
 
-### Community 24 - "rules_routes.py"
-Cohesion: 0.16
-Nodes (15): evaluate_rules(), EvaluateReq, get_rule_packs(), get_user_rules(), BaseModel, get, post, put (+7 more)
+### Community 24 - "WorkspacePage.jsx"
+Cohesion: 0.12
+Nodes (21): F8 — GitHub loop — MISSING UI (G6, backend DONE), CallGraph(), ComplexityDashboard(), FunctionRow(), GRADE_COLORS, GradeBadge(), MetricCard(), computeDiff() (+13 more)
 
 ### Community 25 - "PDFExportService"
-Cohesion: 0.13
-Nodes (13): BytesIO, PDFExportService, Build the profile information section, Service for generating comprehensive PDF exports of user data, Build the analytics section, Setup custom styles for the PDF, Build the sessions summary section, Build the detailed sessions section (+5 more)
+Cohesion: 0.09
+Nodes (21): BytesIO, reportlab_lib, reportlab_lib_enums, reportlab_lib_pagesizes, reportlab_lib_styles, reportlab_lib_units, reportlab_platypus, reportlab_platypus_flowables (+13 more)
 
 ### Community 26 - "client/package.json"
-Cohesion: 0.04
-Nodes (39): name, private, scripts, build, dev, lint, preview, test (+31 more)
+Cohesion: 0.05
+Nodes (36): name, private, scripts, build, dev, lint, preview, test (+28 more)
 
 ### Community 27 - "App.jsx"
-Cohesion: 0.06
-Nodes (51): AdminDashboard, AnalysisPage, App(), AuthPage, BugDetectionPage, CodeOptimizer, CommandPalette, DebuggingPage (+43 more)
+Cohesion: 0.07
+Nodes (52): AdminDashboard, AnalysisPage, App(), AuthPage, BugDetectionPage, CodeOptimizer, CommandPalette, DebuggingPage (+44 more)
 
 ### Community 28 - "verification_engine.py"
 Cohesion: 0.14
 Nodes (20): fuzz_stdin_inputs(), _inconclusive(), _median_ms(), Any, End-to-end verified optimization: differential fuzzing + median timing. Method…, Fail-closed report shape when execution cannot run (no Docker / no code)., Deterministic differential-fuzz corpus (stdin payloads). Uses Hypothesis…, verify_optimization() (+12 more)
 
-### Community 29 - "test_security_units.py"
-Cohesion: 0.10
-Nodes (31): cryptography_fernet, cryptography_hazmat_primitives, cryptography_hazmat_primitives_kdf_hkdf, hmac, secrets, is_rate_limited_error(), Exception, raise_ai_http_error() (+23 more)
+### Community 29 - "models/database.py"
+Cohesion: 0.09
+Nodes (23): base64, cryptography_fernet, cryptography_hazmat_primitives, cryptography_hazmat_primitives_kdf_hkdf, encrypt_value(), _get_fernet(), Fernet, Fernet symmetric encryption for user API keys at rest. (+15 more)
 
-### Community 30 - "StepExecutor"
-Cohesion: 0.16
-Nodes (15): BaseModel, post, Request, Trace code execution step-by-step for visualization., trace_algorithm(), TraceReq, Step-by-step algorithm tracer and pattern detector., Heuristics to detect algorithm patterns based on variable usage. (+7 more)
-
-### Community 31 - "_get_project_or_404"
+### Community 30 - "os"
 Cohesion: 0.14
-Nodes (20): delete_project(), _files_from_doc(), get_file_impact(), get_project(), get_project_analysis(), get_project_dependencies(), get_project_file(), _get_project_or_404() (+12 more)
+Nodes (18): os, Step-by-step algorithm tracer and pattern detector., Heuristics to detect algorithm patterns based on variable usage., Add operations tags to steps based on state changes., Trace python code, apply heuristics, and return the visualization payload., StepExecutor, Any, Run generated unit tests in an isolated temp directory. (+10 more)
+
+### Community 31 - "project_routes.py"
+Cohesion: 0.14
+Nodes (24): delete_project(), _files_from_doc(), get_file_impact(), get_project(), get_project_analysis(), get_project_dependencies(), get_project_file(), _get_project_or_404() (+16 more)
 
 ### Community 32 - "security.py"
 Cohesion: 0.22
 Nodes (10): jwt, passlib_context, extract_user_from_token(), get_token_expiry(), is_token_valid(), JWTManager, Any, datetime (+2 more)
 
 ### Community 33 - "devDependencies"
-Cohesion: 0.06
-Nodes (33): dependencies, chart.js, gsap, @gsap/react, jszip, @monaco-editor/react, react, react-chartjs-2 (+25 more)
+Cohesion: 0.11
+Nodes (19): devDependencies, autoprefixer, eslint, eslint-plugin-react, eslint-plugin-react-hooks, eslint-plugin-react-refresh, framer-motion, jsdom (+11 more)
 
-### Community 34 - "os"
-Cohesion: 0.04
-Nodes (97): asyncio, dotenv, FastAPI, fastapi_responses, motor_motor_asyncio, os, pydantic, evaluate_optimization_endpoint() (+89 more)
+### Community 34 - "intelligence_routes.py"
+Cohesion: 0.06
+Nodes (59): asyncio, evaluate_optimization_endpoint(), _is_code_execution_allowed(), optimize_code_enhanced(), BaseModel, get, post, Request (+51 more)
 
 ### Community 35 - "GitHubService"
-Cohesion: 0.12
-Nodes (11): get_contents(), get_file(), list_branches(), list_repos(), get, List branches for a repository., GitHubService, Any (+3 more)
+Cohesion: 0.09
+Nodes (21): difflib, apply_patch_and_open_pr(), ApplyPatchReq, create_pr(), diff_preview(), DiffPreviewReq, get_contents(), get_file() (+13 more)
 
-### Community 36 - "DesignSystemGenerator"
-Cohesion: 0.05
-Nodes (29): DesignSystemGenerator, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Execute searches across multiple domains., Find matching reasoning rule for a category., Apply reasoning rules to search results., Select best matching result based on priority keywords., Extract results list from search result dict. (+21 more)
+### Community 36 - "read_rows"
+Cohesion: 0.14
+Nodes (3): read_rows(), TestLandingAndStackContract, TestReasoningContract
 
 ### Community 37 - "tests/test_analyze.py"
 Cohesion: 0.11
 Nodes (17): Tests for the /analyze-code endpoint with fake AI mode., Test analyze-code with bug_detection task., Test analyze-code with explanation task., Test that empty code returns appropriate error., Test specifying a specific provider., Test analyze-code with optimization task returns a fake response., Test optimization with focus areas., Test that code exceeding MAX_CODE_LENGTH is rejected. (+9 more)
 
-### Community 38 - "repo_scanner.py"
-Cohesion: 0.10
-Nodes (23): create_project(), post, Create a new project, run initial analysis, and store in MongoDB., _chunk_hash(), _detect_language(), Any, Repository-level static analysis from uploaded file trees., Scan a list of {path, content} dicts. (+15 more)
+### Community 38 - "get_current_user"
+Cohesion: 0.09
+Nodes (27): get_current_user(), _chunk_hash(), _detect_language(), Any, Repository-level static analysis from uploaded file trees., Scan a list of {path, content} dicts., _recommendations(), scan_repository() (+19 more)
 
 ### Community 39 - "team_routes.py"
-Cohesion: 0.17
-Nodes (17): create_share_link(), create_team(), CreateTeamReq, get_shared_session(), get_team_analytics(), invite_to_team(), InviteUserReq, list_my_teams() (+9 more)
+Cohesion: 0.13
+Nodes (19): bson, create_share_link(), create_team(), CreateTeamReq, invite_to_team(), InviteUserReq, BaseModel, post (+11 more)
 
 ### Community 40 - "generate_benchmark.py"
 Cohesion: 0.06
@@ -822,25 +839,25 @@ Nodes (43): 1. Logo Cover, 1. Monogram + Meaning, 2 × 3 REFERENCE-STYLE LAYOUT,
 Cohesion: 0.07
 Nodes (54): buildPackageLookup(), buildResolver(), DEFAULT_RESOLVE_OPTIONS, detectMonorepoRoot(), escapeRegExp(), expandParts(), expandResolvedSpecifier(), expandPureBarrel() (+46 more)
 
-### Community 43 - "test_cip_generate.py"
-Cohesion: 0.16
-Nodes (16): cip(), _Config, _image_response(), load_cip(), fixture, parametrize, Offline regression tests for cip/generate.py (no network, stubbed genai)., Return a loader for a fresh cip/generate.py with google.genai stubbed.… (+8 more)
+### Community 43 - "test_more_units.py"
+Cohesion: 0.12
+Nodes (22): fnmatch, compress_file_context(), compress_js_ts(), compress_python(), _parse_gitignore(), process_imported_repo(), Any, PythonSignatureExtractor (+14 more)
 
-### Community 44 - "index_files"
+### Community 44 - "project_analyzer.py"
 Cohesion: 0.19
-Nodes (9): put, Update a file's content in a project (e.g., after optimization)., update_project_file(), index_files(), Any, Convert children-dict tree into sorted children-list tree., Build a nested tree structure from a flat file list. Args: files: list of…, _tree_to_list() (+1 more)
+Nodes (9): get_language_icon(), index_files(), Any, Multi-file project analysis engine. YOUR code â€” no AI. Parses file trees,…, Convert children-dict tree into sorted children-list tree., Return an icon hint for a language., Build a nested tree structure from a flat file list. Args: files: list of…, _tree_to_list() (+1 more)
 
-### Community 45 - "APPFLOW.md — complete application flow (start to end)"
-Cohesion: 0.08
-Nodes (33): 17. Flow-state matrix (happy / loading / empty / error per flow), Actors & entry points, APPFLOW.md — complete application flow (start to end), F10 — Reports & export — MISSING UI (G8, backend DONE), F11 — Session history — MISSING UI (G9, backend DONE), F12 — Settings & API keys — DONE, F13 — Profile — DONE, F14 — Legal, consent, support — DONE (+25 more)
+### Community 45 - "TeamDashboard.jsx"
+Cohesion: 0.13
+Nodes (20): F5 — Review pipeline loop — MISSING UI (G3, backend DONE), PipelineView, Pager(), pageWindow(), usePager(), WS_BASE, AnalysisPage(), FindingsPanel() (+12 more)
 
 ### Community 46 - "test_sandbox_manager.py"
-Cohesion: 0.14
-Nodes (20): compare(), _parse_floats(), Output comparator â€” compare two execution outputs with different matching…, Compare two outputs. Modes ----- exact : str Byte-for-byte comparison (after…, Extract all floats from a string., Tests for Docker sandbox, output comparator, and performance profiler., Trailing whitespace per line should be stripped., All expected languages should have Docker images configured. (+12 more)
+Cohesion: 0.12
+Nodes (22): compare(), _parse_floats(), Output comparator â€” compare two execution outputs with different matching…, Compare two outputs. Modes ----- exact : str Byte-for-byte comparison (after…, Extract all floats from a string., test_comparator_order_independent_diff_and_linecount(), Tests for Docker sandbox, output comparator, and performance profiler., Trailing whitespace per line should be stripped. (+14 more)
 
-### Community 47 - "BM25"
-Cohesion: 0.22
-Nodes (6): BM25, BM25 ranking algorithm for text search, Lowercase, normalize synonyms, split, remove punctuation, filter stopwords, Build BM25 index from documents, Score all documents against query, All indexed terms, for suggestion/typo-recovery purposes.
+### Community 47 - "refresh_token"
+Cohesion: 0.14
+Nodes (21): HTTPAuthorizationCredentials, _extract_token(), get_optional_user(), get_user_sessions(), logout(), Request, Accept token via Authorization header OR httpOnly cookie., Like get_current_user but returns None for anonymous requests. (+13 more)
 
 ### Community 48 - "CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE"
 Cohesion: 0.06
@@ -851,20 +868,20 @@ Cohesion: 0.16
 Nodes (6): AppErrorBoundary, applyTheme(), ThemeContext, ThemeProvider(), client_src_styles_index, react-dom
 
 ### Community 51 - "test_analytics_engine.py"
-Cohesion: 0.14
-Nodes (24): build_snapshot(), compute_quality_score(), estimate_tech_debt(), Historical Analytics & Quality Tracking Engine. Weighted quality scoring, tech-…, Build a quality snapshot document ready for MongoDB insertion., Compute a weighted 0â€“100 quality score from an inspection report. Parameters…, Estimate tech debt in hours using a documented model. Returns ------- dict…, _make_report() (+16 more)
+Cohesion: 0.06
+Nodes (52): compare_snapshots(), get_history(), get_leaderboard(), get_tech_debt(), get_trends(), get, Analytics & Quality Tracking API Routes., Get recent quality snapshots for the user. (+44 more)
 
 ### Community 52 - "design_system.py"
 Cohesion: 0.04
-Nodes (63): ansi_ljust(), _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _detect_page_type(), _filter_anti_patterns_for_mode(), format_ascii_box(), add_wrapped() (+55 more)
+Nodes (57): ansi_ljust(), _detect_page_type(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), format_page_override_md(), generate_design_system() (+49 more)
 
 ### Community 53 - "CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION"
 Cohesion: 0.06
 Nodes (34): 10. DEVICE MOCKUP FRAME RULE, 11. ONBOARDING FLOW RULE, 12. FIRST SCREEN CLEANLINESS RULE, 13. SAFE AREA AND SYSTEM REGION RULE, 14. NAVIGATION RULE, 15. CLEAN LAYOUT RULE, 16. CREATIVE IMAGE DIRECTION RULE, 17. BACKGROUND TEXTURE AND SURFACE RULE (+26 more)
 
-### Community 54 - "project_analyzer.py"
-Cohesion: 0.18
-Nodes (10): _detect_cycles(), dfs(), get_language_icon(), _parse_imports(), Multi-file project analysis engine. YOUR code â€” no AI. Parses file trees,…, Extract import targets from source code for a given language., Try to resolve an import string to an internal project file path., Detect cycles in the dependency graph using DFS. (+2 more)
+### Community 54 - "_detect_cycles"
+Cohesion: 0.67
+Nodes (3): _detect_cycles(), dfs(), Detect cycles in the dependency graph using DFS.
 
 ### Community 55 - "prepare-investigation-brief.mjs"
 Cohesion: 0.24
@@ -880,15 +897,15 @@ Nodes (53): $type, $value, $type, $value, $type, $value, $type, $value (+45 more
 
 ### Community 58 - "lib/render-report.mjs"
 Cohesion: 0.10
-Nodes (51): formatCandidateLabel(), formatKind(), formatRoute(), asArray(), assertValidObservations(), candidateForDisplay(), canonicalRefOf(), compactFinalText() (+43 more)
+Nodes (50): formatCandidateLabel(), formatKind(), formatPublicText(), formatRoute(), asArray(), assertValidObservations(), candidateForDisplay(), compactFinalText() (+42 more)
 
-### Community 59 - "conftest.py"
-Cohesion: 0.17
-Nodes (15): fastapi_testclient, authed_client(), client(), fixture, Shared test fixtures for the AI Code Optimizer backend. Uses ALLOW_FAKE_AI=1…, Single TestClient for the whole session (app lifespan runs once)., Plain client (no auth override). Function-scoped facade., Client acting as a signed-in user. The auth override is installed per-test and… (+7 more)
+### Community 59 - "pytest"
+Cohesion: 0.05
+Nodes (31): CompletedProcess, Path, Regression tests for validate-tokens.cjs. The validator used to skip any line…, A hardcoded hex on the same line as a var() token is still a violation., A line that references only tokens produces no false positives., _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation() (+23 more)
 
-### Community 60 - "worker.py"
-Cohesion: 0.29
-Nodes (10): execute(), ExecuteReq, health(), profile(), ProfileReq, BaseModel, get, post (+2 more)
+### Community 60 - "TailwindConfigGenerator"
+Cohesion: 0.09
+Nodes (13): main(), Add full color palette (50-950 shades) for a base color. Args: name: Color name…, Add custom font families. Args: fonts: Dict of font_type: [font_names] e.g.,…, Add custom spacing values. Args: spacing: Dict of name: value e.g., {'18':…, Add custom breakpoints. Args: breakpoints: Dict of name: width e.g., {'3xl':…, Add plugin requirements. Args: plugins: List of plugin names e.g.,…, Get plugin recommendations based on configuration. Returns: List of recommended…, Generate Tailwind CSS configuration files. (+5 more)
 
 ### Community 61 - "analyze_music_cues.py"
 Cohesion: 0.23
@@ -903,15 +920,15 @@ Cohesion: 0.20
 Nodes (9): dependencies, mongodb, react-simple-typewriter, scripts, dev, start:client, start:server, mongodb (+1 more)
 
 ### Community 64 - "run_real.py"
-Cohesion: 0.14
-Nodes (19): ask(), build_prompt(), est_tokens(), _external_baselines(), fingerprint(), main(), main_async(), norm_cat() (+11 more)
+Cohesion: 0.13
+Nodes (21): ask(), build_prompt(), est_tokens(), _external_baselines(), fingerprint(), main(), main_async(), norm_cat() (+13 more)
 
 ### Community 65 - "test_health.py"
 Cohesion: 0.20
 Nodes (9): Tests for health and config endpoints., Test the supported languages endpoint returns expected structure., Debug endpoints should be blocked in production., Test that CORS headers are set properly (not wildcard)., Test the health endpoint., test_cors_headers(), test_debug_db_not_available_in_production(), test_health_endpoint() (+1 more)
 
 ### Community 66 - "react"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (39): AuthLayout(), TABS, Animate(), ApogeeHero(), BAR_HEIGHTS, OptimizationTelemetryCard(), client_src_features_workspace_neural_hero, FEATURE_LINKS (+31 more)
 
 ### Community 67 - "run_benchmark.py"
@@ -919,20 +936,20 @@ Cohesion: 0.12
 Nodes (25): main(), Summarize research/results/benchmark_*.json (Priority 5 stats). Reports per…, _speedups(), cpp_o0_vs_o2(), java_jit_vs_interp(), Non-LLM baselines (Priority 7): conventional optimization per language. - C++:…, Compile once at -O0 and -O2, run both. Returns dict with wall times., Same bytecode, JIT default vs -Xint. Returns wall times or skip. (+17 more)
 
 ### Community 68 - "cip/core.py"
-Cohesion: 0.11
-Nodes (19): BM25, detect_domain(), get_cip_brief(), _load_csv(), Load CSV and return list of dicts, Core search function using BM25, Auto-detect the most relevant domain from query, Main search function with auto-domain detection (+11 more)
+Cohesion: 0.10
+Nodes (26): detect_domain(), get_cip_brief(), _load_csv(), Load CSV and return list of dicts, Core search function using BM25, Auto-detect the most relevant domain from query, Main search function with auto-domain detection, Search across all domains and combine results (+18 more)
 
 ### Community 69 - "MongoDB"
 Cohesion: 0.22
 Nodes (5): MongoDB, Close MongoDB connection, Get database instance, MongoDB connection manager for AI Code Optimizer, Connect to MongoDB Atlas with retries and clearer diagnostics
 
 ### Community 70 - "test_icon_generate.py"
-Cohesion: 0.13
-Nodes (20): _Config, gen(), fixture, parametrize, Offline regression tests for icon/generate.py (no network, mocked genai)., _response(), _run_main(), test_generate_batch_handles_empty_response() (+12 more)
+Cohesion: 0.07
+Nodes (37): cip(), _Config, _image_response(), load_cip(), fixture, parametrize, Offline regression tests for cip/generate.py (no network, stubbed genai)., Return a loader for a fresh cip/generate.py with google.genai stubbed.… (+29 more)
 
 ### Community 71 - "slide_search_core.py"
-Cohesion: 0.11
-Nodes (33): format_context(), format_result(), main(), Format a single search result for display, Slide Search CLI - Search slide design databases for strategies, layouts, copy,…, Format contextual recommendations for display., calculate_pattern_break(), detect_domain() (+25 more)
+Cohesion: 0.08
+Nodes (38): format_context(), format_result(), main(), Format a single search result for display, Slide Search CLI - Search slide design databases for strategies, layouts, copy,…, Format contextual recommendations for display., BM25, calculate_pattern_break() (+30 more)
 
 ### Community 72 - "manifest.json"
 Cohesion: 0.25
@@ -946,9 +963,9 @@ Nodes (19): Code Quality, Color and Surfaces, Component Patterns, Content, Desig
 Cohesion: 0.11
 Nodes (18): 1. Define the Atmosphere, 2. Map the Color Palette, 3. Establish Typography Rules, 4. Define the Hero Section, 5. Describe Component Stylings, 6. Define Layout Principles, 7. Define Responsive Rules, 8. Encode Motion Philosophy (+10 more)
 
-### Community 76 - "get_current_user"
-Cohesion: 0.09
-Nodes (22): get_current_user(), apply_patch_and_open_pr(), ApplyPatchReq, create_pr(), diff_preview(), DiffPreviewReq, BaseModel, post (+14 more)
+### Community 76 - "DesignSystemGenerator"
+Cohesion: 0.13
+Nodes (9): DesignSystemGenerator, Generates design system recommendations from aggregated searches., Load reasoning rules from CSV., Find matching reasoning rule for a category., Apply reasoning rules to search results., Select best matching result based on priority keywords., TestReasoningMatch, A light result that avoids dark mode must not also call dark "supported". (+1 more)
 
 ### Community 77 - "Tailwind CSS Utility Reference"
 Cohesion: 0.05
@@ -967,16 +984,16 @@ Cohesion: 0.11
 Nodes (17): 1. Meta Information & Core Directive, 2. THE "ABSOLUTE ZERO" DIRECTIVE (STRICT ANTI-PATTERNS), 3. THE CREATIVE VARIANCE ENGINE, 4. HAPTIC MICRO-AESTHETICS (COMPONENT MASTERY), 5. MOTION CHOREOGRAPHY (FLUID DYNAMICS), 6. PERFORMANCE GUARDRAILS, 7. EXECUTION PROTOCOL, 8. PRE-OUTPUT CHECKLIST (+9 more)
 
 ### Community 81 - "verify-and-regen.mjs"
-Cohesion: 0.27
-Nodes (12): summarizeClaimResults(), applyQualityFloor(), deriveProjectFacts(), deriveRootFromSignals(), detectRepoRoot(), fileResolvesAt(), pickProbeFile(), resolveRepoRoot() (+4 more)
+Cohesion: 0.22
+Nodes (14): summarizeClaimResults(), applyQualityFloor(), deriveProjectFacts(), findRecContradictions(), deriveRootFromSignals(), detectRepoRoot(), fileResolvesAt(), pickProbeFile() (+6 more)
 
 ### Community 83 - "§3. Masterplan (shown for approval — no code until approved)"
 Cohesion: 0.11
 Nodes (17): §1. How to report (copy-paste friendly), §2. Issue log, §3. Masterplan (shown for approval — no code until approved), A. Hero: original composition, everything clickable (issues #1, #12), B. Cinematic continuity below the fold (issue #2), Build order, C. Dead-code deletion (issue #3 — inventory first, delete proven-dead only), D. Remove Documentation feature (issue #4) (+9 more)
 
-### Community 84 - "tempfile"
-Cohesion: 0.24
-Nodes (6): CatalogSummaryLineEndingsTest, _load_generator(), The catalog snapshot must not depend on the checkout's line endings. Regression…, Simulate a Windows checkout: the recorded hashes must still validate., shutil, tempfile
+### Community 84 - "APPFLOW.md — complete application flow (start to end)"
+Cohesion: 0.11
+Nodes (20): 17. Flow-state matrix (happy / loading / empty / error per flow), Actors & entry points, APPFLOW.md — complete application flow (start to end), F10 — Reports & export — MISSING UI (G8, backend DONE), F11 — Session history — MISSING UI (G9, backend DONE), F12 — Settings & API keys — DONE, F13 — Profile — DONE, F14 — Legal, consent, support — DONE (+12 more)
 
 ### Community 85 - "SKILL: Industrial Brutalism & Tactical Telemetry UI"
 Cohesion: 0.12
@@ -990,17 +1007,21 @@ Nodes (38): CompletedProcess, parametrize, Path, Regression test for sync-brand-
 Cohesion: 0.05
 Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. Imagery Guidelines, 6. Design Components, Accessibility, AI Image Generation (+29 more)
 
+### Community 89 - ".generate"
+Cohesion: 0.16
+Nodes (8): _filter_anti_patterns_for_mode(), Drop "avoid dark mode" advice once dark mode is the resolved answer., Execute searches across multiple domains., Extract results list from search result dict., Generate complete design system recommendation. variance/motion/density are…, Bucket a 1-10 dial value into its tier config. Returns None if value is None., _resolve_dial(), TestAntiPatternGating
+
 ### Community 90 - "verify-claim.mjs"
-Cohesion: 0.06
-Nodes (85): findRecContradictions(), asArray(), buildScriptHasMigrationSideEffect(), cacheInvalidationFileCache, cacheLifeNeedsContentFreshnessProof(), cleanHeaderValue(), compilePattern(), configContainsTag() (+77 more)
+Cohesion: 0.07
+Nodes (73): asArray(), buildScriptHasMigrationSideEffect(), cacheInvalidationFileCache, cleanHeaderValue(), compilePattern(), execFileP, extractHeaderValues(), firstAccessiblePath() (+65 more)
 
 ### Community 91 - "test_sandbox_escape.py"
 Cohesion: 0.19
 Nodes (15): _assert_blocked(), Sandbox escape tests — must all FAIL CLOSED. The restricted-builtins wrapper in…, Payload must NOT produce attacker marker in stdout, and must fail., _run(), test_allowed_import_still_works(), test_direct_import_os_blocked(), test_docker_hardening_flags(), test_dunder_import_os_blocked() (+7 more)
 
-### Community 92 - "test_analyzer_properties.py"
-Cohesion: 0.23
-Nodes (13): ast, given, hypothesis, analyze_python_ast(), calculate_complexity(), Parses Python code and extracts structural metadata as JSON string., Simple cyclomatic complexity: 1 + number of branching points., Property-based tests for ast_analyzer + complexity_engine (hypothesis).… (+5 more)
+### Community 92 - "_palette_is_dark"
+Cohesion: 0.18
+Nodes (7): _palette_is_dark(), WCAG relative luminance of a #RRGGBB string, or None if unparseable., True when a colors.csv row's Background is a dark surface., _relative_luminance(), The exact reproduction from issue #428., TestEndToEndCoherence, TestLuminance
 
 ### Community 93 - "Strix Cloud (managed, no local infra)"
 Cohesion: 0.12
@@ -1010,9 +1031,9 @@ Nodes (15): 0. Credits & top-ups, 1. Register the target as an asset, 2. Launch 
 Cohesion: 0.10
 Nodes (35): _atlas_prediction_data(), _download_atlas_image(), _download_image(), _download_muapi_image(), enhance_prompt(), generate_batch(), generate_logo(), _generate_with_atlas() (+27 more)
 
-### Community 97 - "review_pipeline.py"
-Cohesion: 0.09
-Nodes (32): Static vs AI Decoupling Principle, dataclasses, AI Code Optimizer Platform Core, Hybrid Static + LLM Review Hypothesis, Collectors return [(line, category|None, source)] + context text.…, static_findings(), _build_report(), _get_line() (+24 more)
+### Community 97 - "dependencies"
+Cohesion: 0.14
+Nodes (14): dependencies, chart.js, gsap, @gsap/react, jszip, @monaco-editor/react, react, react-chartjs-2 (+6 more)
 
 ### Community 98 - "tasteskill: Anti-Slop Frontend Skill"
 Cohesion: 0.13
@@ -1046,9 +1067,9 @@ Nodes (13): Audio planning, Bias the storyboard toward the user flow, Choosing w
 Cohesion: 0.15
 Nodes (13): /brag, Creative laws, Invocation dispatch (must happen first), Narration guidance, Output directory, Parsing the invocation, Skill directory, Step 1: Inspect the project (+5 more)
 
-### Community 123 - "trend"
-Cohesion: 0.20
-Nodes (10): Compute quality score trend over a time range. Parameters ---------- snapshots…, trend(), Improving scores should have positive slope., Degrading scores should have negative slope., Empty snapshots should return stable., Only snapshots within range should be included., test_trend_degrading(), test_trend_empty() (+2 more)
+### Community 123 - "test_language_validation.py"
+Cohesion: 0.15
+Nodes (13): get_popular_languages(), Get list of popular programming languages, Tests for language validation logic., Test that language validation is case-insensitive., Test that common misspellings/aliases are auto-corrected., Test that the supported languages list is comprehensive., Test that popular languages are identified., Test that standard languages pass validation. (+5 more)
 
 ### Community 124 - "Design"
 Cohesion: 0.05
@@ -1211,16 +1232,12 @@ Cohesion: 0.29
 Nodes (6): 1. Instant static analysis — `demo_1_inspect.ps1`, 2. Verified optimization — `demo_2_verify.ps1`, 3. Secret safety net — `demo_3_secrets.ps1`, 4. Review pipeline — `demo_4_review.ps1`, Flagship demos (4), Recording notes
 
 ### Community 165 - "gates/index.mjs"
-Cohesion: 0.15
-Nodes (14): gate(), metadata, unique(), DEFAULT_MAX_CODE_CANDIDATES, GATE_VERSION, gates, MAX_CODE_CANDIDATES, metadata (+6 more)
+Cohesion: 0.11
+Nodes (19): gate(), metadata, unique(), GATE_VERSION, gates, MAX_CODE_CANDIDATES, extractRows(), gate() (+11 more)
 
 ### Community 166 - "vercel.mjs"
-Cohesion: 0.12
-Nodes (31): isDailyQuotaExceeded(), aggregateServicesByName(), baselineStack(), categorizeError(), checkObservabilityPlusConfiguration(), classifyObservabilityPlusConfiguration(), detectNextCacheComponents(), detectStack() (+23 more)
-
-### Community 167 - "RulesEngine"
-Cohesion: 0.22
-Nodes (7): Clean Code Rules Pack, Modern JavaScript Rules Pack, Performance Rules Pack, Python Style Rules Pack, OWASP Security Rules Pack, Rule, RulesEngine
+Cohesion: 0.13
+Nodes (25): isDailyQuotaExceeded(), aggregateServicesByName(), baselineStack(), categorizeError(), classifyObservabilityPlusConfiguration(), detectNextCacheComponents(), detectStack(), exec (+17 more)
 
 ### Community 168 - "Security-test an API"
 Cohesion: 0.33
@@ -1274,17 +1291,17 @@ Nodes (5): Report honestly, Run it, Test against the OWASP Top 10, Then fix and 
 Cohesion: 0.33
 Nodes (5): 1. Confirm authorization and scope, 2. Run the scan, 3. Review results, 4. Fix and verify, Pentest a web application
 
-### Community 182 - "analyze_complexity"
-Cohesion: 0.11
-Nodes (31): analyze_complexity(), _analyze_non_python(), _build_call_graph(), _cognitive_complexity(), walk(), ComplexityReport, _cyclomatic_complexity(), DeadCodeItem (+23 more)
+### Community 182 - "root"
+Cohesion: 0.15
+Nodes (13): Backdrop-Blur Workaround, Floating Element Isolation (popovers, menus, tooltips, control clusters), Isolate Elements from Parent Animations, Persistent Element Isolation, Sliding Indicator (tab underline / segmented pill), Troubleshooting, Backdrop-Blur Workaround, Floating Element Isolation (popovers, menus, tooltips, control clusters) (+5 more)
 
 ### Community 183 - "Typography Specifications"
 Cohesion: 0.06
 Nodes (30): Accessibility, Base System, Best Practices, Clean & Modern, Common Font Pairings, Contrast Requirements, CSS Implementation, Editorial (+22 more)
 
-### Community 184 - "TailwindConfigGenerator"
-Cohesion: 0.02
-Nodes (71): main(), Any, Path, Add full color palette (50-950 shades) for a base color. Args: name: Color name…, Add custom font families. Args: fonts: Dict of font_type: [font_names] e.g.,…, Add custom spacing values. Args: spacing: Dict of name: value e.g., {'18':…, Add custom breakpoints. Args: breakpoints: Dict of name: width e.g., {'3xl':…, Add plugin requirements. Args: plugins: List of plugin names e.g.,… (+63 more)
+### Community 184 - "TestTailwindConfigGenerator"
+Cohesion: 0.06
+Nodes (16): Test adding colors multiple times., Test adding custom fonts., Test adding custom spacing., Test TailwindConfigGenerator class., Test plugin recommendations., Test generating TypeScript configuration., Test generating config with custom colors., Test initialization for JavaScript config. (+8 more)
 
 ### Community 185 - "12. THE BLOCK LIBRARY (Contract - Implementations Land Here Iteratively)"
 Cohesion: 0.40
@@ -1302,9 +1319,9 @@ Nodes (5): 8.A Token Strategy (pick one, stick to it), 8.B Do Not Prescribe Spec
 Cohesion: 0.40
 Nodes (5): 21. MOBILE ANTI-AI-TELLS RULE, Copy AI tells, Layout AI tells, UI clutter tells, Visual AI tells
 
-### Community 189 - "lib/budget-summary.mjs"
-Cohesion: 0.29
-Nodes (12): buildBudgetSummary(), buildChatPreview(), buildExactChatMessage(), buildOptions(), buildPrintCheck(), buildQuestionPayload(), buildQuestionText(), renderBudgetSummaryMarkdown() (+4 more)
+### Community 189 - ".generate_config_string"
+Cohesion: 0.20
+Nodes (6): Generate configuration file content. Returns: Configuration file as string, Generate TypeScript configuration., Generate JavaScript configuration., Format plugins array for config. Validates each plugin name against a strict…, Add indentation to JSON string., Write configuration to file. Returns: Tuple of (success, message)
 
 ### Community 190 - "ai-application.md"
 Cohesion: 0.06
@@ -1351,16 +1368,28 @@ Cohesion: 0.50
 Nodes (4): 20. EXAMPLE INTERPRETATIONS, Example 1, Example 2, Example 3
 
 ### Community 201 - "build_dependency_graph"
-Cohesion: 0.33
-Nodes (3): build_dependency_graph(), Build cross-file dependency graph from import/require statements. Returns: {…, TestDependencyGraph
+Cohesion: 0.21
+Nodes (7): build_dependency_graph(), _parse_imports(), Extract import targets from source code for a given language., Try to resolve an import string to an internal project file path., Build cross-file dependency graph from import/require statements. Returns: {…, _resolve_import(), TestDependencyGraph
 
 ### Community 202 - "Logo Usage Rules"
 Cohesion: 0.07
 Nodes (28): Absolute Don'ts, Approved Backgrounds, Before Using Logo, Clear Space, Co-branding, Color Rules, Color Usage, Color Variants (+20 more)
 
-### Community 211 - "BM25"
-Cohesion: 0.28
-Nodes (5): BM25, BM25 ranking algorithm for text search, Lowercase, split, remove punctuation, filter short words, Build BM25 index from documents, Score all documents against query
+### Community 211 - "email_service.py"
+Cohesion: 0.21
+Nodes (11): email_mime_multipart, email_mime_text, _get_resend(), Email delivery service using Resend (with SMTP fallback). Set RESEND_API_KEY…, Send welcome email after registration., Send email via Resend API, SMTP fallback, or dev console., Send password reset email with token link., send_email() (+3 more)
+
+### Community 212 - "get_client_ip"
+Cohesion: 0.29
+Nodes (11): get_client_ip(), Trusted-proxy-aware client IP. X-Forwarded-For is honored ONLY when the direct…, _trusted_proxies(), Trusted-proxy client IP resolution: X-Forwarded-For honored only via proxies., Fail closed on intelligence routes too (no token -> 401)., _req(), test_anonymous_intelligence_refused(), test_chain_walks_past_trusted_proxies() (+3 more)
+
+### Community 213 - "._base_config"
+Cohesion: 0.22
+Nodes (6): Any, Path, Initialize generator. Args: typescript: If True, generate .ts config, else .js…, Determine default output path., Create base configuration structure., Get default content paths for framework.
+
+### Community 214 - "_contrast_ratio"
+Cohesion: 0.22
+Nodes (8): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), format_master_md(), Format design system as MASTER.md with hierarchical override logic., WCAG contrast ratio for two hex colors, or None if either is invalid., Keep product brand tokens while deriving accessible dark surfaces., Primary for outline-button text when it is readable, else the foreground.
 
 ### Community 217 - "Component Specifications"
 Cohesion: 0.07
@@ -1375,16 +1404,16 @@ Cohesion: 0.07
 Nodes (28): A) `VERCEL_TOKEN` is already set in the environment, About `.vercel/` Directory, Authentication error, B) Token is in a `.env` file under `VERCEL_TOKEN`, Build failure, C) Token is in a `.env` file under a different name, Check project state first, CLI not installed (+20 more)
 
 ### Community 220 - "gate-investigations.mjs"
-Cohesion: 0.20
-Nodes (14): applyAuthDisqualifier(), AUTH_ROUTE_REGEX, isAuthRoute(), CandidateContractError, candidateLabel(), nonEmptyString(), VALID_SCOPES, validateCandidate() (+6 more)
+Cohesion: 0.18
+Nodes (15): applyAuthDisqualifier(), AUTH_ROUTE_REGEX, isAuthRoute(), CandidateContractError, candidateLabel(), nonEmptyString(), VALID_SCOPES, validateCandidate() (+7 more)
 
 ### Community 221 - "withRouteShapeWarnings"
 Cohesion: 0.11
 Nodes (23): byRoute(), gate(), metadata, ratioOverThreshold(), round2(), sumRows(), extractErrors(), extractFromStatusRows() (+15 more)
 
 ### Community 222 - "React View Transitions"
-Cohesion: 0.07
-Nodes (28): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Common Patterns, Composing Shared Elements with List Identity, Core Concepts, Critical Placement Rule (+20 more)
+Cohesion: 0.08
+Nodes (25): Accessibility, Animation Triggers, Availability, Choosing Animation Style, Core Concepts, Critical Placement Rule, CSS Pseudo-Elements, Full Compiled Document (+17 more)
 
 ### Community 223 - "icon/generate.py"
 Cohesion: 0.12
@@ -1411,8 +1440,8 @@ Cohesion: 0.35
 Nodes (20): arrayAt(), deploymentRegressionDecision(), dropWithObservation(), formatInteger(), formatMs(), formatPct(), isrOverrevalidationDecision(), numberAt() (+12 more)
 
 ### Community 229 - "support-topics.mjs"
-Cohesion: 0.14
-Nodes (25): citationApplies(), HERE, KNOWN_CANDIDATE_KINDS, loadSupportTopics(), matchesCandidateKind(), matchesCandidateMetrics(), matchesCandidateRoutePatterns(), matchesOptionalList() (+17 more)
+Cohesion: 0.13
+Nodes (26): citationApplies(), HERE, KNOWN_CANDIDATE_KINDS, loadSupportTopics(), matchesCandidateKind(), matchesCandidateMetrics(), matchesCandidateRoutePatterns(), matchesFrameworks() (+18 more)
 
 ### Community 230 - "throttle.mjs"
 Cohesion: 0.12
@@ -1450,17 +1479,17 @@ Nodes (23): absoluteBriefPath(), briefRoots(), buildBrief(), cachePolicyGuidance
 Cohesion: 0.09
 Nodes (22): @apply Directive, Best Practices, Color Customization, Complete Tailwind Config, Configuration Examples, Content Configuration, Custom Color Palette, Custom Font Sizes (+14 more)
 
-### Community 239 - "get_tech_debt"
-Cohesion: 0.22
-Nodes (9): get_history(), get_leaderboard(), get_tech_debt(), get_trends(), get, Get recent quality snapshots for the user., Get quality score trend over time., Get the latest tech-debt estimate. (+1 more)
+### Community 239 - "verifyNextCacheLifetimeFreshnessSupported"
+Cohesion: 0.24
+Nodes (10): cacheLifeNeedsContentFreshnessProof(), configContainsTag(), dedupeCacheTags(), escapeRegExp(), extractCacheTags(), extractCacheTagsFromFiles(), hasConfigDrivenInvalidation(), hasLiteralInvalidation() (+2 more)
 
 ### Community 240 - "display-labels.mjs"
-Cohesion: 0.18
-Nodes (15): formatNumberLike(), formatPublicText(), formatSignal(), formatSignalPart(), formatSignalValue(), humanizeKey(), KIND_LABELS, normalizeObservedWindowUnits() (+7 more)
+Cohesion: 0.12
+Nodes (26): buildBudgetSummary(), buildChatPreview(), buildExactChatMessage(), buildOptions(), buildPrintCheck(), buildQuestionPayload(), buildQuestionText(), renderBudgetSummaryMarkdown() (+18 more)
 
-### Community 241 - "ref_node_path"
-Cohesion: 0.21
-Nodes (12): reconcileInvestigation(), formatBytes(), metadata, scan(), shouldSkip(), SKIP_EXTENSIONS, SKIP_PATH_PREFIXES, walk() (+4 more)
+### Community 241 - "large-static-asset.mjs"
+Cohesion: 0.36
+Nodes (7): formatBytes(), metadata, scan(), shouldSkip(), SKIP_EXTENSIONS, SKIP_PATH_PREFIXES, walk()
 
 ### Community 242 - "generate-slide.py"
 Cohesion: 0.13
@@ -1470,17 +1499,17 @@ Nodes (21): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(),
 Cohesion: 0.09
 Nodes (22): $type, $value, $type, $value, $type, $value, $type, $value (+14 more)
 
-### Community 244 - "scripts/deep-dive.mjs"
-Cohesion: 0.16
-Nodes (18): escapeODataString(), mergeIntoEvidence(), odataEq(), SCANNER_KINDS, simplify(), SPEC_GENERATORS, specsForCandidate(), agents_skills_vercel_optimize_lib_deep_dive_time_window (+10 more)
+### Community 244 - "ref_node_fs"
+Cohesion: 0.14
+Nodes (21): escapeODataString(), mergeIntoEvidence(), odataEq(), SCANNER_KINDS, simplify(), SPEC_GENERATORS, specsForCandidate(), agents_skills_vercel_optimize_lib_deep_dive_time_window (+13 more)
 
 ### Community 245 - "route-normalize.mjs"
-Cohesion: 0.21
-Nodes (18): candidateKey(), canonicalizeBranchPrefix(), canonicalizeRoute(), decodeSegmentToken(), dedupeCandidates(), firstRouteSegment(), isBase64FlagState(), isDynamicPlaceholder() (+10 more)
+Cohesion: 0.19
+Nodes (20): canonicalRefOf(), enrichRecFromCandidates(), candidateKey(), canonicalizeBranchPrefix(), canonicalizeRoute(), decodeSegmentToken(), dedupeCandidates(), firstRouteSegment() (+12 more)
 
 ### Community 246 - "collect-signals.mjs"
-Cohesion: 0.19
-Nodes (21): checkAuth(), checkCliVersion(), getContract(), getMetricsSchema(), getProjectConfig(), getUsage(), hasObservabilityPlus(), queryMetric() (+13 more)
+Cohesion: 0.20
+Nodes (23): checkAuth(), checkCliVersion(), checkObservabilityPlusConfiguration(), getContract(), getMetricsSchema(), getProjectConfig(), getUsage(), hasObservabilityPlus() (+15 more)
 
 ### Community 247 - "scripts/render-report.mjs"
 Cohesion: 0.19
@@ -1494,9 +1523,9 @@ Nodes (19): Agent-Specific Notes, Claude Code / terminal-based agents, CLI Auth 
 Cohesion: 0.10
 Nodes (19): Banner Design Tasks, Brand Identity Tasks, Component Creation, Corporate Identity Program Tasks, Design Routing Guide, Design System Migration, Icon Design Tasks, Implementation Tasks (+11 more)
 
-### Community 250 - "re"
-Cohesion: 0.14
-Nodes (19): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+11 more)
+### Community 250 - "fetch-background.py"
+Cohesion: 0.15
+Nodes (18): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+10 more)
 
 ### Community 251 - "shadcn/ui Theming & Customization"
 Cohesion: 0.10
@@ -1523,8 +1552,8 @@ Cohesion: 0.11
 Nodes (19): $type, $value, background, foreground, muted-foreground, primary, primary-hover, secondary (+11 more)
 
 ### Community 257 - "sanitizers/index.mjs"
-Cohesion: 0.11
-Nodes (14): applyDollarStrip(), stripDollarLiterals(), metadata, STRING_FIELDS, metadata, STRING_FIELDS, metadata, STRING_FIELDS (+6 more)
+Cohesion: 0.07
+Nodes (24): isKnownUrl(), sanitizeCitations(), applyDollarStrip(), stripDollarLiterals(), metadata, STRING_FIELDS, metadata, STRING_FIELDS (+16 more)
 
 ### Community 258 - "Brand Consistency Checklist"
 Cohesion: 0.11
@@ -1555,12 +1584,12 @@ Cohesion: 0.11
 Nodes (17): `cache-components-suspense-dedupe` — 'use cache' with multiple Suspense boundaries on the same data, `edge-heavy-import` — Heavy / node-only import inside edge-runtime file, `force-dynamic` — export const dynamic = 'force-dynamic', `headers-in-page` — Dynamic API call forcing dynamic rendering, `large-static-asset` — Large file in public/, `max-age-without-s-maxage` — Cache-Control: max-age without s-maxage, `middleware-broad-matcher` — Middleware matcher missing or too broad, `missing-cache-headers` — Cacheable route or fetch with no caching (Cache-Control absent or no-store) (+9 more)
 
 ### Community 265 - "CSS Animation Recipes"
-Cohesion: 0.11
-Nodes (18): Backdrop-Blur Workaround, CSS Animation Recipes, Directional Navigation, Fade, Floating Element Isolation (popovers, menus, tooltips, control clusters), Interactivity During Transitions, No Root Cross-Fade (Live Root), Persistent Element Isolation (+10 more)
+Cohesion: 0.14
+Nodes (14): CSS Animation Recipes, Directional Navigation, Fade, Interactivity During Transitions, No Root Cross-Fade (Live Root), Reduced Motion, Scale, Separate Enter/Exit Classes (+6 more)
 
 ### Community 266 - "CSS Animation Recipes"
-Cohesion: 0.11
-Nodes (18): Backdrop-Blur Workaround, CSS Animation Recipes, Directional Navigation, Fade, Floating Element Isolation (popovers, menus, tooltips, control clusters), Interactivity During Transitions, No Root Cross-Fade (Live Root), Persistent Element Isolation (+10 more)
+Cohesion: 0.14
+Nodes (14): CSS Animation Recipes, Directional Navigation, Fade, Interactivity During Transitions, No Root Cross-Fade (Live Root), Reduced Motion, Scale, Separate Enter/Exit Classes (+6 more)
 
 ### Community 267 - "full-featured.tsx"
 Cohesion: 0.17
@@ -1627,16 +1656,16 @@ Cohesion: 0.13
 Nodes (14): AIDA (Attention-Interest-Desire-Action), Before-After-Bridge, Contrast Patterns, Copywriting Formulas, Core Formulas, Cost of Inaction, FAB (Features-Advantages-Benefits), Formula-to-Slide Mapping (+6 more)
 
 ### Community 284 - "TestShadcnInstaller"
-Cohesion: 0.12
-Nodes (9): Test ShadcnInstaller class., Test adding all components without config., Test listing installed components when none exist., Test initialization with custom project root., Test initialization with dry run mode., Test checking for non-existent shadcn config., Test getting installed components when none exist., Test getting installed components without config. (+1 more)
+Cohesion: 0.13
+Nodes (9): fixture, Test ShadcnInstaller class., Create temporary project structure., Test listing installed components when they exist., Test initialization with default project root., Test initialization with custom project root., Test checking for non-existent shadcn config., Test getting installed components when files exist. (+1 more)
 
 ### Community 286 - "vercel-optimize"
 Cohesion: 0.13
 Nodes (13): Common changes, Contributing to `vercel-optimize`, Output contracts, Rules, Contributing, Install, License, Requirements (+5 more)
 
-### Community 287 - "diff_snapshots"
-Cohesion: 0.25
-Nodes (8): compare_snapshots(), Compare two quality snapshots., diff_snapshots(), Compare two quality snapshots and return per-metric deltas. Parameters…, Deltas should correctly compute differences., Missing metrics in one snapshot should still work., test_diff_snapshots(), test_diff_snapshots_missing_keys()
+### Community 287 - "dotenv"
+Cohesion: 0.24
+Nodes (6): dotenv, motor_motor_asyncio, fix_phone_index(), Fix the phone index to allow multiple null values, fix_phone_null_issue(), Remove phone field from all users who have null phone values
 
 ### Community 288 - "grade-recommendation.mjs"
 Cohesion: 0.39
@@ -1707,8 +1736,8 @@ Cohesion: 0.29
 Nodes (7): Common Patterns, Composing Shared Elements with List Identity, Enter/Exit, Force Re-Enter with `key`, Layout Displacement Morph, List Reorder, Suspense Fallback to Content
 
 ### Community 306 - "Patterns and Guidelines"
-Cohesion: 0.14
-Nodes (14): Animation Timing, Card Expand/Collapse with `startTransition`, Composing with Activity, Cross-Fade Without Remount, Exclude Elements with `useOptimistic`, Isolate Elements from Parent Animations, Layout Displacement Morph, Patterns and Guidelines (+6 more)
+Cohesion: 0.15
+Nodes (13): Animation Timing, Card Expand/Collapse with `startTransition`, Composing with Activity, Cross-Fade Without Remount, Exclude Elements with `useOptimistic`, Layout Displacement Morph, Patterns and Guidelines, Reusable Animated Collapse (+5 more)
 
 ### Community 307 - "View Transitions in Next.js"
 Cohesion: 0.14
@@ -1719,8 +1748,8 @@ Cohesion: 0.14
 Nodes (14): Layout-Level ViewTransition, `loading.tsx` as Suspense Boundary, Next.js Implementation Additions, Programmatic Navigation, Routing-Driven Tabs, Same-Route Dynamic Segment Transitions, Server Components, Server-Side Filtering with `router.replace` (+6 more)
 
 ### Community 309 - "Patterns and Guidelines"
-Cohesion: 0.14
-Nodes (14): Animation Timing, Card Expand/Collapse with `startTransition`, Composing with Activity, Cross-Fade Without Remount, Exclude Elements with `useOptimistic`, Isolate Elements from Parent Animations, Layout Displacement Morph, Patterns and Guidelines (+6 more)
+Cohesion: 0.15
+Nodes (13): Animation Timing, Card Expand/Collapse with `startTransition`, Composing with Activity, Cross-Fade Without Remount, Exclude Elements with `useOptimistic`, Layout Displacement Morph, Patterns and Guidelines, Reusable Animated Collapse (+5 more)
 
 ### Community 310 - "update.md"
 Cohesion: 0.15
@@ -1743,8 +1772,8 @@ Cohesion: 0.15
 Nodes (13): Carets, GFM Features, Interactive Controls, Memoization & Performance, Remend, Shiki external package warning (Next.js), Streamdown Features Reference, Streaming Mode vs Static Mode (+5 more)
 
 ### Community 315 - "ShadcnInstaller"
-Cohesion: 0.20
-Nodes (7): main(), Handle shadcn/ui component installation., shadcn/ui Component Installer Add shadcn/ui components to project with…, ShadcnInstaller, Test adding components with overwrite flag., Test adding all components in dry run mode., Test getting installed components when files exist.
+Cohesion: 0.15
+Nodes (8): main(), Handle shadcn/ui component installation., ShadcnInstaller, Test adding components without shadcn config., Test adding components in dry run mode., Test initialization with dry run mode., Test checking for existing shadcn config., Test getting installed components when none exist.
 
 ### Community 316 - "Pre-Delivery Checklist (canonical — the only one)"
 Cohesion: 0.15
@@ -1754,13 +1783,9 @@ Nodes (12): Accessibility, Common Rules for Professional UI + Pre-Delivery Check
 Cohesion: 0.15
 Nodes (12): 10. Charts & Data (LOW), 1. Accessibility (CRITICAL), 2. Touch & Interaction (CRITICAL), 3. Performance (HIGH), 4. Style Selection (HIGH), 5. Layout & Responsive (HIGH), 6. Typography & Color (MEDIUM), 7. Animation (MEDIUM) (+4 more)
 
-### Community 318 - "test_core.py"
-Cohesion: 0.04
-Nodes (9): Stdlib-only regression tests for core.py / design_system.py (unittest, not…, TestBm25CoreBehavior, TestDiagnosticsContracts, TestDomainDetection, TestSearchDomains, TestTokenizer, ambiguous_python_import_72cf5ca5b382, ambiguous_python_import_a1d63499edac (+1 more)
-
-### Community 319 - "run_code"
-Cohesion: 0.10
-Nodes (23): Generic code runner that dispatches to language-specific runners. raw=True…, run_code(), execute_via_worker(), profile_via_worker(), Client for the isolated execution worker (server/worker.py). When EXECUTOR_URL…, POST code to the worker; None when unconfigured. Raises on transport errors so…, POST code to the worker /profile endpoint. None when unconfigured., worker_configured() (+15 more)
+### Community 319 - "BM25"
+Cohesion: 0.28
+Nodes (5): BM25, BM25 ranking algorithm for text search, Lowercase, split, remove punctuation, filter short words, Build BM25 index from documents, Score all documents against query
 
 ### Community 320 - "cip/generate.py"
 Cohesion: 0.19
@@ -1794,21 +1819,21 @@ Nodes (12): 1. Install, 2. Configure Tailwind CSS (Required), 3. Basic Usage, 4.
 Cohesion: 0.21
 Nodes (6): Add all available shadcn/ui components. Args: overwrite: If True, overwrite…, List installed components. Returns: Tuple of (success, message with component…, Check if shadcn is initialized in project. Returns: True if components.json…, Get list of already installed components. Returns: List of installed component…, Read shadcn version from project package.json; fall back to a pinned default., Add shadcn/ui components. Args: components: List of component names to add…
 
-### Community 328 - "test_project_analyzer.py"
-Cohesion: 0.36
-Nodes (4): impact_of(), Which files are impacted if this file changes (reverse dependencies)., Tests for project_analyzer â€” file indexing, dependency graph, metrics., TestImpactOf
+### Community 328 - "impact_of"
+Cohesion: 0.47
+Nodes (3): impact_of(), Which files are impacted if this file changes (reverse dependencies)., TestImpactOf
 
-### Community 329 - "pytest"
-Cohesion: 0.24
-Nodes (9): CompletedProcess, Path, Regression tests for validate-tokens.cjs. The validator used to skip any line…, A hardcoded hex on the same line as a var() token is still a violation., A line that references only tokens produces no false positives., _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation() (+1 more)
+### Community 329 - "TestGeneratedConfigIsValidJs"
+Cohesion: 0.25
+Nodes (7): parametrize, Reduce a generated TS/JS config to a bare assignable object so it can be handed…, Regression guard for the missing-comma bug between the ``theme`` block and…, The property preceding ``plugins`` must end with a comma (pure-Python check, so…, The emitted config parses as valid JS via ``node --check``., _strip_to_object(), TestGeneratedConfigIsValidJs
 
 ### Community 330 - "hard-gates.mjs"
 Cohesion: 0.33
 Nodes (9): applyHardGates(), FLAGS_ENDPOINT, flagsEndpointReason(), isFlagsEndpointCandidate(), isWorkflowRuntimeEndpointCandidate(), normalizeRoute(), VERCEL_FLAGS_PACKAGES, WORKFLOW_ENDPOINT_PREFIXES (+1 more)
 
 ### Community 331 - "Data collection"
-Cohesion: 0.17
-Nodes (12): Data collection, Error states and fallbacks, Per-signal source matrix, Real JSON shapes, Table of contents, The `signals.json` shape, `vercel api /v9/projects/<id>` / `?teamId=<orgId>`, `vercel contract --format json` (+4 more)
+Cohesion: 0.15
+Nodes (14): inferPlan(), Data collection, Error states and fallbacks, Per-signal source matrix, Real JSON shapes, Table of contents, The `signals.json` shape, `vercel api /v9/projects/<id>` / `?teamId=<orgId>` (+6 more)
 
 ### Community 332 - "Doctrine"
 Cohesion: 0.17
@@ -1887,8 +1912,8 @@ Cohesion: 0.20
 Nodes (10): Built-in Rehype Plugins, Built-in Remark Plugins, Customizing Built-in Plugins, Plugin Overview, @streamdown/cjk, @streamdown/code, @streamdown/math, @streamdown/mermaid (+2 more)
 
 ### Community 352 - "aggregate_metrics"
-Cohesion: 0.43
-Nodes (3): aggregate_metrics(), Run analysis on each file and aggregate project-level metrics. Returns per-file…, TestAggregateMetrics
+Cohesion: 0.33
+Nodes (4): aggregate_metrics(), Run analysis on each file and aggregate project-level metrics. Returns per-file…, Tests for project_analyzer â€” file indexing, dependency graph, metrics., TestAggregateMetrics
 
 ### Community 354 - "React Composition Patterns"
 Cohesion: 0.20
@@ -1906,9 +1931,13 @@ Nodes (4): aggregateSkuStats(), dayTotal(), gate(), metadata
 Cohesion: 0.27
 Nodes (8): apply(), COUNT_CLAIM_TYPES, metadata, rewriteCount(), apply(), metadata, STRIP_DIRECTIVES, escapeRegex()
 
-### Community 358 - "undeclared-dep.mjs"
-Cohesion: 0.47
-Nodes (5): apply(), extractCodeBlocks(), metadata, NODE_BUILTINS, pkgRoot()
+### Community 358 - "_select_palette_for_mode"
+Cohesion: 0.39
+Nodes (3): Pick the highest-ranked palette matching the resolved mode. Only the dark case…, _select_palette_for_mode(), TestPaletteSelection
+
+### Community 359 - "Common Patterns"
+Cohesion: 0.29
+Nodes (7): Common Patterns, Composing Shared Elements with List Identity, Enter/Exit, Force Re-Enter with `key`, Layout Displacement Morph, List Reorder, Suspense Fallback to Content
 
 ### Community 360 - "scoring.md"
 Cohesion: 0.20
@@ -1930,33 +1959,29 @@ Nodes (9): 1. Eliminating Waterfalls (async), 2. Bundle Size Optimization (bundl
 Cohesion: 0.20
 Nodes (10): 9.1 Measuring View Dimensions, 9.2 Modern React Native Styling Patterns, 9.3 Use contentInset for Dynamic ScrollView Spacing, 9.4 Use contentInsetAdjustmentBehavior for Safe Areas, 9.5 Use expo-image for Optimized Images, 9.6 Use Galeria for Image Galleries and Lightbox, 9.7 Use Native Menus for Dropdowns and Context Menus, 9.8 Use Native Modals Over JS-Based Bottom Sheets (+2 more)
 
-### Community 366 - "datetime"
-Cohesion: 0.12
-Nodes (16): datetime, fastapi_middleware_cors, reportlab_lib, reportlab_lib_enums, reportlab_lib_pagesizes, reportlab_lib_styles, reportlab_lib_units, reportlab_platypus (+8 more)
-
 ### Community 367 - "patch"
 Cohesion: 0.22
 Nodes (5): patch, Test successful component addition., Test component addition with subprocess error., Test component addition when npx is not found., Test successful addition of all components.
 
-### Community 368 - "test_relevance_evaluator.py"
+### Community 368 - "TestThresholdGate"
 Cohesion: 0.12
-Nodes (5): Unit tests for metric math and relevance fixture validation., TestFixtureValidation, TestMetricMath, TestThresholdGate, importlib_util
+Nodes (3): TestFixtureValidation, TestMetricMath, TestThresholdGate
 
 ### Community 369 - "scanner-driven.mjs"
 Cohesion: 0.36
 Nodes (8): candidateForGroup(), gate(), groupFindings(), metadata, observedCacheHitRate(), questionFor(), SCANNER_GATES, uniqueStrings()
 
-### Community 370 - "_stack_row_filter"
-Cohesion: 0.40
-Nodes (4): Whether a stack query explicitly targets an older framework generation., Choose one coherent applicability generation for stack retrieval., _stack_query_requests_legacy(), _stack_row_filter()
+### Community 370 - "split_values"
+Cohesion: 0.47
+Nodes (3): split_values(), style_identities(), TestStyleIdentityContract
 
 ### Community 371 - "2. List Performance"
 Cohesion: 0.22
 Nodes (9): 2.1 Avoid Inline Objects in renderItem, 2.2 Hoist callbacks to the root of lists, 2.3 Keep List Items Lightweight, 2.4 Optimize List Performance with Stable Object References, 2.5 Pass Primitives to List Items for Memoization, 2.6 Use a List Virtualizer for Any List, 2.7 Use Compressed Images in Lists, 2.8 Use Item Types for Heterogeneous Lists (+1 more)
 
-### Community 373 - "logo/core.py"
-Cohesion: 0.12
-Nodes (17): BM25, detect_domain(), _load_csv(), Load CSV and return list of dicts, Core search function using BM25, Auto-detect the most relevant domain from query, Main search function with auto-domain detection, Search across all domains and combine results (+9 more)
+### Community 373 - "BM25"
+Cohesion: 0.28
+Nodes (5): BM25, BM25 ranking algorithm for text search, Lowercase, split, remove punctuation, filter short words, Build BM25 index from documents, Score all documents against query
 
 ### Community 374 - "input"
 Cohesion: 0.29
@@ -1967,8 +1992,8 @@ Cohesion: 0.25
 Nodes (8): CSS Variables, Custom Components, Data Attribute Selectors, Scoped Styling, Streamdown Styling Reference, Styling Priority, Table of Contents, Theme Examples
 
 ### Community 376 - "queries.mjs"
-Cohesion: 0.36
-Nodes (7): defaultNormalize(), normalizeColdStart(), normalizerFor(), QUERIES, TIME_WINDOW, normalizeSummary(), `vercel metrics <id> --format json`
+Cohesion: 0.53
+Nodes (5): defaultNormalize(), normalizeColdStart(), normalizerFor(), QUERIES, normalizeSummary()
 
 ### Community 377 - "rate-limit.mjs"
 Cohesion: 0.36
@@ -1998,13 +2023,9 @@ Nodes (6): Key Features, Knowledge Base, Slides Reference, Usage, When to Use, W
 Cohesion: 0.29
 Nodes (6): Animation Classes, Background Images, Base Structure, Chart.js Integration, CSS Variables Reference, HTML Slide Template
 
-### Community 385 - "get_compliance_score"
-Cohesion: 0.28
-Nodes (8): get_compliance_score(), Violation, No violations â†’ score 100., Violations should decrease the score., Score should never go below 0., test_compliance_score_decreases(), test_compliance_score_floor_at_zero(), test_compliance_score_perfect()
-
-### Community 386 - "run_pipeline"
-Cohesion: 0.40
-Nodes (5): PipelineReq, BaseModel, post, Run the multi-stage review pipeline., run_pipeline()
+### Community 386 - "ref_node_path"
+Cohesion: 0.53
+Nodes (5): reconcileInvestigation(), log(), main(), parseArgs(), ref_node_path
 
 ### Community 387 - "HTML Slide Template"
 Cohesion: 0.29
@@ -2015,8 +2036,8 @@ Cohesion: 0.29
 Nodes (6): References (Knowledge Base), Routing, Script Paths, Slides, Subcommands, When to Use
 
 ### Community 389 - "sys"
-Cohesion: 0.05
-Nodes (34): GeminiModelIdTests, _load_module(), main(), Slide Token Validator (Legacy Wrapper) Now delegates to html-token-validator.py…, Delegate to unified html-token-validator.py with --type slides., Tests for shadcn_add.py, Offline contract tests for deterministic upstream catalog refreshes., Regression tests for the dropped --stack flag in --design-system mode (issue… (+26 more)
+Cohesion: 0.04
+Nodes (50): GeminiModelIdTests, _load_module(), main(), Slide Token Validator (Legacy Wrapper) Now delegates to html-token-validator.py…, Delegate to unified html-token-validator.py with --type slides., shadcn/ui Component Installer Add shadcn/ui components to project with…, Tailwind CSS Configuration Generator Generate tailwind.config.js/ts with custom…, Tests for shadcn_add.py (+42 more)
 
 ### Community 391 - "framework-support.mjs"
 Cohesion: 0.43
@@ -2058,17 +2079,25 @@ Nodes (7): 2.1 Avoid Barrel File Imports, 2.2 Conditional Module Loading, 2.3 De
 Cohesion: 0.60
 Nodes (4): computeBotShare(), gate(), metadata, totalRequestsFromSignals()
 
-### Community 404 - "isr-overrevalidation.mjs"
-Cohesion: 0.67
-Nodes (3): extractRows(), gate(), metadata
+### Community 405 - "ref_node_url"
+Cohesion: 0.50
+Nodes (3): ref_node_url, vite, @vitejs/plugin-react
 
 ### Community 406 - "Sections"
 Cohesion: 0.33
 Nodes (5): 1. Component Architecture (architecture), 2. State Management (state), 3. Implementation Patterns (patterns), 4. React 19 APIs (react19), Sections
 
+### Community 407 - "_SafeStaticFiles"
+Cohesion: 0.50
+Nodes (3): StaticFiles subclass that adds defensive security headers., _SafeStaticFiles, StaticFiles
+
 ### Community 408 - "unoptimized-image.mjs"
 Cohesion: 0.53
 Nodes (5): isJsxLike(), isNextConfig(), metadata, scan(), snippet()
+
+### Community 409 - "create_project"
+Cohesion: 0.67
+Nodes (3): create_project(), post, Create a new project, run initial analysis, and store in MongoDB.
 
 ### Community 410 - "API service"
 Cohesion: 0.33
@@ -2342,10 +2371,6 @@ Nodes (4): 3.1 Animate Transform and Opacity Instead of Layout Properties, 3.2 P
 Cohesion: 0.50
 Nodes (4): 6.1 Minimize State Variables and Derive Values, 6.2 Use fallback state instead of initialState, 6.3 useState Dispatch updaters for State That Depends on Current Value, 6. React State
 
-### Community 487 - "Transition Types"
-Cohesion: 0.50
-Nodes (4): `router.back()` and Browser Back Button, Shared Element Readiness, Transition Types, Types and Suspense
-
 ### Community 489 - "16"
 Cohesion: 0.67
 Nodes (3): $type, $value, 16
@@ -2398,29 +2423,25 @@ Nodes (3): 1.1 Never Use && with Potentially Falsy Values, 1.2 Wrap Strings in T
 Cohesion: 0.67
 Nodes (3): 8.1 Destructure Functions Early in Render (React Compiler), 8.2 Use .get() and .set() for Reanimated Shared Values (not .value), 8. React Compiler
 
-### Community 523 - "observability-events-attribution.mjs"
-Cohesion: 0.67
-Nodes (3): gate(), metadata, sumBilled()
-
 ## Knowledge Gaps
-- **2733 isolated node(s):** `brag`, `fs`, `path`, `fs`, `path` (+2728 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4119 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **181 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2725 isolated node(s):** `brag`, `fs`, `path`, `fs`, `path` (+2720 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4107 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **197 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `CollaborationManager` connect `CollaborationManager` to `main.py`, `APPFLOW.md — complete application flow (start to end)`?**
-  _High betweenness centrality (0.158) - this node is a cross-community bridge._
-- **Why does `F7 — Team loop — MISSING UI (G5, backend DONE)` connect `APPFLOW.md — complete application flow (start to end)` to `CodeOptimizerPro.jsx`, `CollaborationManager`?**
-  _High betweenness centrality (0.154) - this node is a cross-community bridge._
-- **Why does `vitest` connect `client/package.json` to `react`, `useOptimizer.js`, `APPFLOW.md — complete application flow (start to end)`, `AuthPage.jsx`, `analytics.js`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
+- **Why does `CollaborationManager` connect `CollaborationManager` to `typing`, `APPFLOW.md — complete application flow (start to end)`?**
+  _High betweenness centrality (0.166) - this node is a cross-community bridge._
+- **Why does `F7 — Team loop — MISSING UI (G5, backend DONE)` connect `APPFLOW.md — complete application flow (start to end)` to `CodeOptimizerPro.jsx`, `CollaborationManager`, `TeamDashboard.jsx`, `useOptimizer.js`?**
+  _High betweenness centrality (0.161) - this node is a cross-community bridge._
+- **Why does `vitest` connect `client/package.json` to `CodeOptimizerPro.jsx`, `TeamDashboard.jsx`, `AuthPage.jsx`, `analytics.js`, `ref_node_url`, `App.jsx`?**
+  _High betweenness centrality (0.127) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `brag`, `fs`, `path` to the rest of the system?**
-  _2733 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `main.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.0367283950617284 - nodes in this community are weakly interconnected._
-- **Should `test_code_utils.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.13968253968253969 - nodes in this community are weakly interconnected._
+  _2725 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `language_runners.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.058567833447723636 - nodes in this community are weakly interconnected._
+- **Should `typing` be split into smaller, more focused modules?**
+  _Cohesion score 0.09306122448979592 - nodes in this community are weakly interconnected._
