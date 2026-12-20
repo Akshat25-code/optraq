@@ -1,5 +1,4 @@
 """Tests for the /analyze-code endpoint with fake AI mode."""
-import pytest
 
 
 def test_analyze_code_optimization(authed_client, sample_python_code):

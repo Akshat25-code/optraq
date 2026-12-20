@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import hashlib
 import os
-import re
 from collections import Counter
 from typing import Any
 
@@ -103,7 +102,7 @@ def scan_repository(files: list[dict[str, str]]) -> dict[str, Any]:
             if not has_test and "test" not in base.lower():
                 files_without_tests.append(path)
 
-    duplicates = [
+    duplicates: list[dict[str, Any]] = [
         {"hash": h, "files": paths, "count": len(paths)}
         for h, paths in chunk_map.items()
         if len(paths) > 1

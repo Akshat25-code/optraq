@@ -1,5 +1,4 @@
 ﻿"""Tests for Docker sandbox, output comparator, and performance profiler."""
-import pytest
 from services.execution.output_comparator import compare
 from services.execution.docker_runner import should_use_docker, LANGUAGE_IMAGES
 

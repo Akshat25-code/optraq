@@ -404,7 +404,7 @@ def aggregate_metrics(
         )
         if analyzable and content.strip():
             try:
-                inspection = inspect_code_quality(content, lang)
+                inspection = inspect_code_quality(content, lang or "python")
                 file_data["score"] = inspection.get("score", 0)
                 file_data["health"] = inspection.get("summary", {}).get("health", "unknown")
                 file_data["findings_count"] = inspection.get("severity_counts", {}).get("total", 0)

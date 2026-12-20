@@ -87,7 +87,7 @@ class SessionManager:
         return hashlib.sha256(token.encode()).hexdigest()
 
     @staticmethod
-    def create_token_pair(user_data: Dict[str, Any]) -> Dict[str, str]:
+    def create_token_pair(user_data: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "access_token": JWTManager.create_access_token(user_data),
             "refresh_token": JWTManager.create_refresh_token(user_data),
@@ -96,7 +96,7 @@ class SessionManager:
         }
 
 
-def create_tokens_for_user(user_id: str, email: str | None, name: str) -> Dict[str, str]:
+def create_tokens_for_user(user_id: str, email: str | None, name: str) -> Dict[str, Any]:
     return SessionManager.create_token_pair(
         {"sub": str(user_id), "email": email or "", "name": name, "iat": datetime.now(timezone.utc)}
     )

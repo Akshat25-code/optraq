@@ -4,7 +4,6 @@ Replaces SQLAlchemy models with MongoDB document models
 """
 from datetime import datetime, timezone, timedelta
 from typing import Optional, Dict, Any, List
-from bson import ObjectId
 from core.database import get_database, serialize_doc, get_object_id
 from security.crypto import encrypt_str, decrypt_str
 
@@ -344,7 +343,8 @@ class MongoPhoneOTP:
         }
         result = await db.phone_login_otps.insert_one(doc)
         doc["id"] = str(result.inserted_id)
-        if "_id" in doc: del doc["_id"]
+        if "_id" in doc:
+            del doc["_id"]
         return doc
 
     @staticmethod

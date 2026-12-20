@@ -19,7 +19,7 @@ from typing import Any
 
 from services.analysis.code_intelligence import inspect_code_quality
 from services.execution.docker_runner import should_use_docker
-from services.execution.sandbox_runner import run_code, to_dict as run_result_to_dict
+from services.execution.sandbox_runner import run_code
 from services.analysis.secret_scanner import scan_secrets
 from utils.code_utils import extract_code_block
 

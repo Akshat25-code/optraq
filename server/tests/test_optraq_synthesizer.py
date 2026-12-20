@@ -1,6 +1,6 @@
 """Unit tests for OPTRAQ deterministic AST synthesizer and hybrid verdicts."""
 import json
-from services.analysis.optraq_synthesizer import synthesize_local_response, compute_optraq_verdict
+from services.analysis.optraq_synthesizer import synthesize_local_response
 from core.ai_helpers import format_analyze_response
 
 

@@ -1,0 +1,78 @@
+name: Bug Report
+description: Report a bug in OPTRAQ's static analysis engines, AI router, execution sandbox, or web studio.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with **OPTRAQ**! Please fill out the fields below so maintainers can reproduce and fix the bug quickly.
+        **Note:** If you are reporting a security vulnerability (such as sandbox escape or secret leakage), please do **not** open a public issue — see [SECURITY.md](https://github.com/Akshat25-code/optraq/blob/main/SECURITY.md).
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      description: Which part of OPTRAQ is affected?
+      options:
+        - Static Analysis / Complexity / Rules Engine (`server/services/analysis/`)
+        - Sandbox Execution / Differential Proof (`server/services/execution/`, `worker.py`)
+        - AI Router / Streaming / Cache (`server/services/ai/`)
+        - Backend API / Auth / BYOK Vault (`server/api/`, `server/core/`)
+        - Frontend Studio & Feature Labs (`client/`)
+        - Docker / CI / Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear and concise summary of what went wrong.
+      placeholder: e.g., POST /inspect-code raises 500 when given Python code containing...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Exact commands, API payload, or code snippet needed to reproduce the issue.
+      placeholder: |
+        1. Start backend with `APP_ENV=development ALLOW_FAKE_AI=1`
+        2. Send POST `/inspect-code` with `{ "code": "...", "language": "python" }`
+        3. Observe error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen instead?
+      placeholder: e.g., Should return 200 with structured complexity findings and a compliance score.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: System and runtime versions where the bug occurred.
+      placeholder: |
+        - OS: Windows 11 / Ubuntu 24.04 / macOS
+        - Python: 3.12.x
+        - Node.js: 20.x
+        - Docker Sandbox (`USE_DOCKER_SANDBOX`): 0 or 1
+        - Provider mode (`ALLOW_FAKE_AI` / BYOK): e.g. ALLOW_FAKE_AI=1
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs or Stack Trace
+      description: Paste any server tracebacks, pytest output, or browser console errors (redact all API keys and secrets!).
+      render: text
+    validations:
+      required: false

@@ -1,12 +1,11 @@
 ﻿"""Custom Rules and Linting API Routes."""
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 
 from api.auth_routes import get_current_user
 from core.database import get_database
-from services.analysis.rules_engine import RulesEngine, Rule, Violation, get_compliance_score
-import json
+from services.analysis.rules_engine import RulesEngine, get_compliance_score
 
 router = APIRouter(prefix="/rules", tags=["Rules & Linting"])
 rules_engine = RulesEngine()

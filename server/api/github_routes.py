@@ -1,6 +1,5 @@
 ﻿from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
-from typing import List, Optional
 from models.database import MongoOAuthProvider
 from api.auth_routes import get_current_user
 from services.github_service import GitHubService

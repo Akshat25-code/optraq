@@ -5,7 +5,6 @@ import json
 import os
 import subprocess
 import tempfile
-import time
 
 from services.execution.docker_runner import (
     should_use_docker,

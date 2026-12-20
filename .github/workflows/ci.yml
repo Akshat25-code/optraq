@@ -7,13 +7,9 @@ on:
     branches: [main, master]
 
 jobs:
-  # Backend tests
-  backend-test:
+  lint:
+    name: Lint (Ruff & ESLint)
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: server
-
     steps:
       - uses: actions/checkout@v5
 
@@ -21,75 +17,13 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-          cache: "pip"
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Lint (ruff)
-        run: pip install ruff && ruff check . || true
-
-      - name: Type check (mypy ratchet)
-        # mypy is pinned so CI counts match mypy_baseline.txt (a newer mypy
-        # could report a different error count and false-fail the ratchet).
-        # Full output is always shown so a red gate names its errors.
+      - name: Lint backend (ruff)
+        working-directory: server
         run: |
-          pip install "mypy==2.3.0"
-          # NOTE: GitHub bash runs with errexit (-e): mypy exits 1 whenever it
-          # reports findings, so scope set +e around it or the step dies here
-          # before the ratchet comparison below ever runs.
-          set +e
-          python -m mypy . --config-file mypy.ini --no-error-summary > mypy.log 2>&1
-          MYPY_EXIT=$?
-          set -e
-          cat mypy.log
-          if [ "$MYPY_EXIT" -eq 2 ]; then echo "mypy crashed (usage/config error)"; exit 1; fi
-          ACTUAL=$(grep -c ": error:" mypy.log || true)
-          BASELINE=$(cat mypy_baseline.txt)
-          echo "mypy errors: $ACTUAL (baseline $BASELINE)"
-          if [ "$ACTUAL" -gt "$BASELINE" ]; then echo "mypy error count increased above baseline"; exit 1; fi
-
-      - name: Security scan (bandit)
-        # NOTE: use --exclude (long form). The -x short form does not exclude
-        # here and lets tests/ findings fail the gate (see test_sandbox_escape).
-        # bandit is pinned so new checks can't false-fail the gate.
-        run: pip install "bandit==1.9.4" && bandit -r . -ll --exclude ./tests,./venv,./.venv
-
-      - name: Complexity check (radon)
-        run: pip install radon && radon cc . -s -n B -x venv,.venv || true
-
-      - name: Run tests with coverage gate
-        env:
-          SKIP_MONGO_INIT: "1"
-          ALLOW_FAKE_AI: "1"
-          APP_ENV: testing
-          JWT_SECRET_KEY: ci-test-secret
-        run: pytest tests/ -v --tb=short --cov=. --cov-report=term-missing --cov-fail-under=60
-
-      - name: Dependency audit (pip-audit)
-        # Scoped to requirements.txt: a bare `pip-audit` also audits the
-        # runner's own pip/setuptools and fails on those (not our code).
-        # Pinned: audit DB/behavior drifts otherwise.
-        run: pip install "pip-audit==2.10.1" && pip-audit -r requirements.txt
-
-  docker-smoke:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v5
-      - name: Build Docker image
-        run: docker build -t aco-test:ci .
-      - name: Smoke test boots
-        run: timeout 20 docker run --rm -e SKIP_MONGO_INIT=1 -e JWT_SECRET_KEY=ci-test-secret -e APP_ENV=testing aco-test:ci python -c "import main; print('boot ok')"
-
-  # Frontend build check
-  frontend-build:
-    runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: client
-
-    steps:
-      - uses: actions/checkout@v5
+          pip install "ruff==0.16.1"
+          ruff check .
+          ruff check --config pyproject.toml ../scripts/self_check.py
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
@@ -98,17 +32,159 @@ jobs:
           cache: "npm"
           cache-dependency-path: client/package-lock.json
 
-      - name: Install dependencies
+      - name: Install frontend dependencies
+        working-directory: client
         run: npm ci
 
-      - name: Lint frontend
+      - name: Lint frontend (eslint)
+        working-directory: client
         run: npm run lint
 
-      - name: Test frontend
+  typecheck:
+    name: Typecheck (mypy)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: server/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt "mypy==2.3.0"
+
+      - name: Run mypy type check
+        run: python -m mypy . --config-file mypy.ini --no-error-summary
+
+  test:
+    name: Test & Coverage (>=80% / >=90% Critical)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: server/requirements.txt
+
+      - name: Install backend dependencies
+        working-directory: server
+        run: pip install -r requirements.txt
+
+      - name: Run backend tests & enforce coverage thresholds
+        working-directory: server
+        env:
+          SKIP_MONGO_INIT: "1"
+          ALLOW_FAKE_AI: "1"
+          APP_ENV: testing
+          JWT_SECRET_KEY: ci-test-secret
+        run: |
+          pytest tests/ -v --tb=short --cov=. --cov-report=term-missing --cov-report=xml --cov-fail-under=80
+          coverage report --include="services/analysis/*,services/execution/*,security/*" --fail-under=90
+
+      - name: Upload backend coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: server/coverage.xml
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: client
+        run: npm ci
+
+      - name: Run frontend tests
+        working-directory: client
         run: npm test -- --run
 
-      - name: Audit frontend
-        run: npm audit --audit-level=high
-
-      - name: Build
+      - name: Build frontend production bundle
+        working-directory: client
         run: npm run build
+
+  self-check:
+    name: OPTRAQ Static Self-Check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: server/requirements.txt
+
+      - name: Install dependencies
+        working-directory: server
+        run: pip install -r requirements.txt
+
+      - name: Run OPTRAQ self-check on fixture & codebase
+        env:
+          SKIP_MONGO_INIT: "1"
+          ALLOW_FAKE_AI: "1"
+          APP_ENV: testing
+          JWT_SECRET_KEY: ci-test-secret
+        run: |
+          OUTPUT=$(python scripts/self_check.py)
+          echo "$OUTPUT"
+          test -n "$OUTPUT"
+
+  security:
+    name: Security & Dependency Audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: server/requirements.txt
+
+      - name: Bandit SAST & pip-audit
+        working-directory: server
+        run: |
+          pip install -r requirements.txt "pip-audit==2.10.1"
+          bandit -r . -ll --exclude ./tests,./venv,./.venv
+          pip-audit -r requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: client/package-lock.json
+
+      - name: Frontend npm audit
+        working-directory: client
+        run: |
+          npm ci
+          npm audit --audit-level=high
+
+  docker-smoke:
+    name: Docker Build & Boot Smoke
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build Docker image
+        run: docker build -t aco-test:ci .
+
+      - name: Smoke test boots
+        run: timeout 20 docker run --rm -e SKIP_MONGO_INIT=1 -e JWT_SECRET_KEY=ci-test-secret -e APP_ENV=testing aco-test:ci python -c "import main; print('boot ok')"

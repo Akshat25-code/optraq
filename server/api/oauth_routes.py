@@ -2,11 +2,10 @@
 OAuth routes for social login: Google and GitHub.
 Uses MongoDB user/session models and issues our JWT tokens on success.
 """
-from fastapi import APIRouter, Request, HTTPException, Depends
-from fastapi.responses import RedirectResponse, JSONResponse, HTMLResponse
+from fastapi import APIRouter, Request, HTTPException
+from fastapi.responses import RedirectResponse, JSONResponse, HTMLResponse, Response
 from pydantic import BaseModel
 from typing import Optional, Dict, Any
-from datetime import datetime, timezone
 import os
 import httpx
 import secrets
@@ -16,8 +15,8 @@ import json
 from dotenv import load_dotenv
 load_dotenv()
 
-from models.database import MongoUser, MongoUserSession, MongoOAuthProvider, create_user_session
-from core.security import PasswordManager, SessionManager, create_tokens_for_user
+from models.database import MongoUser, MongoOAuthProvider, create_user_session
+from core.security import PasswordManager, create_tokens_for_user
 from core.config import settings
 from api.auth_routes import _set_auth_cookies
 
@@ -160,9 +159,9 @@ async def _issue_tokens_for_user(user: dict) -> dict:
 def _finish_oauth_response(result: dict, mode: Optional[str], return_to: Optional[str]):
     """Standardized response handler that sets HTTPOnly auth cookies on all response types."""
     if mode == "popup":
-        response = HTMLResponse(_popup_html(result))
-        _set_auth_cookies(response, result["access_token"], result["refresh_token"])
-        return response
+        popup_resp: Response = HTMLResponse(_popup_html(result))
+        _set_auth_cookies(popup_resp, result["access_token"], result["refresh_token"])
+        return popup_resp
     if return_to:
         validated_return_to = _validate_redirect_uri(return_to)
         if validated_return_to:
@@ -171,12 +170,12 @@ def _finish_oauth_response(result: dict, mode: Optional[str], return_to: Optiona
                 f"{validated_return_to}#access_token={result['access_token']}&refresh_token={result['refresh_token']}"
                 f"&token_type={result.get('token_type','bearer')}&expires_in={result.get('expires_in',0)}&user={user_b64}"
             )
-            response = RedirectResponse(url)
-            _set_auth_cookies(response, result["access_token"], result["refresh_token"])
-            return response
-    response = JSONResponse(result)
-    _set_auth_cookies(response, result["access_token"], result["refresh_token"])
-    return response
+            redirect_resp: Response = RedirectResponse(url)
+            _set_auth_cookies(redirect_resp, result["access_token"], result["refresh_token"])
+            return redirect_resp
+    json_resp: Response = JSONResponse(result)
+    _set_auth_cookies(json_resp, result["access_token"], result["refresh_token"])
+    return json_resp
 
 
 # ------------------------ Google ------------------------

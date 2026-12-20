@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
@@ -53,10 +52,6 @@ async def analyze_code_stream(req: AnalyzeReq, current_user: dict = Depends(get_
     # Fetch user's BYO API keys (best-effort; falls back to env keys)
     user_api_keys = await try_fetch_user_api_keys(
         current_user["id"] if current_user else None)
-
-    # If user has their OWN key for this provider, don't count toward platform quota
-    # (they pay their own bill â€” we just route the request)
-    user_has_own_key = bool(user_api_keys and req.provider in user_api_keys)
 
     async def event_generator():
         # Cache hit: replay full text as single chunk â€” instant, zero API cost

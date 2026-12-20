@@ -14,7 +14,7 @@ from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from core.config import settings, check_required_secrets, is_production_env
+from core.config import allow_fake_ai, check_required_secrets, is_production_env, settings
 from core.database import connect_to_mongo, init_mongodb, close_mongo_connection, mongo_diagnostics
 from core.websocket import manager
 

@@ -1,7 +1,7 @@
 ﻿"""Pydantic request/response models for the Multi-File Project Workspace."""
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 from pydantic import BaseModel, Field
 
 

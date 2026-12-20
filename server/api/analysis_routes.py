@@ -75,7 +75,6 @@ async def analyze_code(req: AnalyzeReq, current_user: dict = Depends(get_current
         ai_timeout = int(os.getenv("AI_TIMEOUT", "20"))
         ai_retries = int(os.getenv("AI_RETRIES", "1"))
 
-        last_exc = None
         for attempt in range(ai_retries + 1):
             try:
                 provider_used, result, tokens_in, tokens_out = await asyncio.wait_for(
@@ -101,8 +100,7 @@ async def analyze_code(req: AnalyzeReq, current_user: dict = Depends(get_current
                 )
                 await store_cached_response(cache_key, response)
                 return response
-            except asyncio.TimeoutError as te:
-                last_exc = te
+            except asyncio.TimeoutError:
                 if attempt < ai_retries:
                     await asyncio.sleep(min(2 ** attempt, 2))
                     continue
@@ -167,7 +165,6 @@ async def compare_models(req: CompareReq, current_user: dict = Depends(get_curre
 
         async def run_provider(pname: str) -> tuple[str, CompareResItem]:
             start = time.perf_counter()
-            last_exc = None
             for attempt in range(ai_retries + 1):
                 try:
                     provider_used, result, tokens_in, tokens_out = await asyncio.wait_for(
@@ -209,8 +206,7 @@ async def compare_models(req: CompareReq, current_user: dict = Depends(get_curre
                             duration_ms=dur,
                         )
                     return pname, CompareResItem(status="config", error=str(ce), duration_ms=dur)
-                except asyncio.TimeoutError as te:
-                    last_exc = te
+                except asyncio.TimeoutError:
                     if attempt < ai_retries:
                         await asyncio.sleep(min(2 ** attempt, 2))
                         continue
@@ -234,6 +230,8 @@ async def compare_models(req: CompareReq, current_user: dict = Depends(get_curre
                 except Exception as e:
                     dur = int((time.perf_counter() - start) * 1000)
                     return pname, CompareResItem(status="error", error=str(e), duration_ms=dur)
+            dur = int((time.perf_counter() - start) * 1000)
+            return pname, CompareResItem(status="timeout", error="timeout", duration_ms=dur)
 
         tasks = [run_provider(p) for p in target_providers]
         started = time.perf_counter()

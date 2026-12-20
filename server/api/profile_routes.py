@@ -3,7 +3,7 @@ Profile management routes
 Endpoints for viewing/updating profile, preferences, password changes,
 connected accounts, avatar upload, export, and account deletion.
 """
-from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, File, Form
+from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, File
 from fastapi import status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, EmailStr
@@ -14,17 +14,13 @@ import io
 import os
 import json
 import secrets
-import shutil
 import time
 
 from core.database import get_database, redact_user, serialize_doc
-from api.auth_routes import get_current_user
-from models.database import MongoUser
-from api.auth_routes import normalize_phone
+from api.auth_routes import get_current_user, normalize_phone
 from models.database import MongoPhoneOTP
 from core.security import SessionManager, PasswordManager
 from services.sms_service import send_sms
-from core.config import settings
 
 router = APIRouter(prefix="/profile", tags=["Profile"])
 
@@ -156,7 +152,7 @@ async def update_me(payload: ProfileUpdate, current_user: dict = Depends(get_cur
 @router.put("/location")
 async def update_location(payload: LocationUpdate, current_user: dict = Depends(get_current_user)):
     db = get_database()
-    updates = {}
+    updates: Dict[str, Any] = {}
     if payload.city is not None:
         updates["location.city"] = payload.city.strip()
     if payload.country is not None:
@@ -175,7 +171,7 @@ async def update_location(payload: LocationUpdate, current_user: dict = Depends(
 @router.put("/professional")
 async def update_professional(payload: ProfessionalUpdate, current_user: dict = Depends(get_current_user)):
     db = get_database()
-    updates = {}
+    updates: Dict[str, Any] = {}
     if payload.job_title is not None:
         updates["professional.job_title"] = payload.job_title.strip()
     if payload.company is not None:
@@ -194,7 +190,7 @@ async def update_professional(payload: ProfessionalUpdate, current_user: dict = 
 @router.put("/social-links")
 async def update_social_links(payload: SocialLinksUpdate, current_user: dict = Depends(get_current_user)):
     db = get_database()
-    updates = {}
+    updates: Dict[str, Any] = {}
 
     # Validate URLs if provided
     import re
@@ -240,10 +236,11 @@ OTP_CODE_LENGTH = int(os.getenv("OTP_CODE_LENGTH", "6"))
 OTP_TTL_MINUTES = int(os.getenv("OTP_TTL_MINUTES", "5"))
 PHONE_OTP_RATE_WINDOW = int(os.getenv("PHONE_OTP_RATE_WINDOW", "300"))  # seconds
 PHONE_OTP_MAX_PER_WINDOW = int(os.getenv("PHONE_OTP_MAX_PER_WINDOW", "5"))
-_phone_profile_rate_cache = {}
+_phone_profile_rate_cache: Dict[str, list[float]] = {}
 
 def _rate_limit_phone(phone: str):
-    now = time.time(); window_start = now - PHONE_OTP_RATE_WINDOW
+    now = time.time()
+    window_start = now - PHONE_OTP_RATE_WINDOW
     hist = _phone_profile_rate_cache.get(phone, [])
     hist = [t for t in hist if t >= window_start]
     if len(hist) >= PHONE_OTP_MAX_PER_WINDOW:
@@ -377,7 +374,7 @@ async def upload_avatar(file: UploadFile = File(...), current_user: dict = Depen
     if PIL_available:
         try:
             from io import BytesIO
-            im = Image.open(BytesIO(contents))
+            im: Any = Image.open(BytesIO(contents))
             im = im.convert('RGB')
             im.thumbnail((256, 256))
             im.save(dest_path, format='PNG', optimize=True)

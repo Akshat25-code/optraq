@@ -386,8 +386,8 @@ def _javascript_static_findings(code: str) -> tuple[dict[str, Any], list[dict[st
 
     max_loop_depth = 0
     depth = 0
-    for line in code.splitlines():
-        stripped = line.strip()
+    for src_line in code.splitlines():
+        stripped = src_line.strip()
         if re.match(r"^(for|while)\b", stripped):
             depth += 1
             max_loop_depth = max(max_loop_depth, depth)
@@ -504,7 +504,7 @@ def _proof_badges(metrics: dict[str, Any], findings: list[dict[str, Any]]) -> li
 def _score(metrics: dict[str, Any], findings: list[dict[str, Any]]) -> int:
     score = 100
     for finding in findings:
-        score -= SEVERITY_WEIGHT.get(finding.get("severity"), 5)
+        score -= SEVERITY_WEIGHT.get(str(finding.get("severity") or ""), 5)
     if int(metrics.get("max_complexity", 0) or 0) > 10:
         score -= 10
     if metrics.get("function_count", 0) > 0 and metrics.get("docstring_coverage", 0) < 0.5:
@@ -523,7 +523,7 @@ def _recommendations(findings: list[dict[str, Any]], score: int) -> list[str]:
 
     ordered = sorted(
         findings,
-        key=lambda item: SEVERITY_WEIGHT.get(item.get("severity"), 0),
+        key=lambda item: SEVERITY_WEIGHT.get(str(item.get("severity") or ""), 0),
         reverse=True,
     )
     recs = []

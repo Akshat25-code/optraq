@@ -12,7 +12,6 @@ os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key-for-testing-only")
 from unittest.mock import patch
 
 from services.analysis.secret_scanner import (
-    SECRET_ONLY_KINDS,
     redact_for_storage,
     redact_secrets,
 )

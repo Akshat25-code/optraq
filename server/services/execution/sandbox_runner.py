@@ -1,4 +1,4 @@
-﻿"""Sandbox code runner â€” thin dispatcher to per-language runners.
+"""Sandbox code runner â€” thin dispatcher to per-language runners.
 
 All heavy logic lives in:
   - language_runners.py  (per-language run functions + RunResult)
@@ -7,10 +7,10 @@ All heavy logic lives in:
 """
 from __future__ import annotations
 
-# Re-export RunResult and to_dict so existing imports keep working
+# Re-export RunResult, to_dict, and trace_python so existing imports keep working
 from services.execution.language_runners import (
-    RunResult,
-    to_dict,
+    RunResult as RunResult,
+    to_dict as to_dict,
     run_python,
     run_javascript,
     run_typescript,
@@ -20,7 +20,7 @@ from services.execution.language_runners import (
     run_ruby,
     run_php,
 )
-from services.execution.trace_runner import trace_python
+from services.execution.trace_runner import trace_python as trace_python
 
 
 def run_code(code: str, language: str, stdin_text: str = "", timeout_ms: int = 5000,

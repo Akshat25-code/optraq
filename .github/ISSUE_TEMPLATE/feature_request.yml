@@ -1,0 +1,58 @@
+name: Feature Request
+description: Propose a new analyzer rule, language runtime, AI provider integration, or UX improvement for OPTRAQ.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make **OPTRAQ** stronger? Share the problem and proposed design below.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature Area
+      options:
+        - Static Analysis / AST / Complexity Metrics
+        - Custom YAML Rules Pack
+        - Sandboxed Language Runner / Differential Verification
+        - AI Provider / Streaming / Prompt Grounding
+        - Frontend Lab / Visualizer / Workbench
+        - CLI / CI / Developer Experience
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What limitation or friction does this feature address?
+      placeholder: e.g., Currently OPTRAQ computes AST cognitive complexity for Python, while TypeScript relies on regex heuristics...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution
+      description: Describe how the feature should work (API shape, CLI/UI flow, or static engine behavior).
+      placeholder: e.g., Add tree-sitter AST extraction for TypeScript in `complexity_engine.py`...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: What other approaches, workarounds, or existing tools did you consider?
+      placeholder: e.g., Delegating to ESLint complexity rules via subprocess, or keeping regex-only fallback.
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      description: Links to related issues, benchmarks, or design notes.
+    validations:
+      required: false

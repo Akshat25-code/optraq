@@ -5,7 +5,6 @@ from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from bson import ObjectId
 
 from api.auth_routes import get_current_user
 from core.database import get_database
@@ -140,7 +139,6 @@ async def test_api_key(
     except ValueError:
         raise HTTPException(status_code=400, detail="Key corrupted â€” please re-enter")
 
-    import httpx
 
     ok, detail = await _test_provider_key(provider, key)
     if ok:

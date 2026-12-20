@@ -5,7 +5,7 @@ import locale
 import os
 import shutil
 import subprocess
-from typing import Any, Optional
+from typing import Any
 
 
 def _safe_subprocess_run(

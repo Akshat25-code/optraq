@@ -1,4 +1,4 @@
-﻿"""
+"""
 Full AST-based code complexity analysis engine.
 
 Pure computer science â€” zero AI. YOUR algorithms analyze code structure.
@@ -527,7 +527,7 @@ def analyze_complexity(code: str, language: str = "python") -> dict[str, Any]:
     lang = (language or "").strip().lower()
     code = (code or "").lstrip("\ufeff")
     lines = code.splitlines()
-    non_empty = [l for l in lines if l.strip()]
+    non_empty = [ln for ln in lines if ln.strip()]
 
     if lang not in ("python", "py", "python3"):
         return _analyze_non_python(code, lang)
@@ -543,7 +543,7 @@ def analyze_complexity(code: str, language: str = "python") -> dict[str, Any]:
         }
 
     # Comment ratio for MI calculation
-    comment_lines = sum(1 for l in lines if l.strip().startswith("#"))
+    comment_lines = sum(1 for ln in lines if ln.strip().startswith("#"))
     comment_ratio = comment_lines / max(len(non_empty), 1)
 
     # Analyze each function
@@ -686,7 +686,7 @@ def analyze_complexity(code: str, language: str = "python") -> dict[str, Any]:
 def _analyze_non_python(code: str, lang: str) -> dict[str, Any]:
     """Basic analysis for non-Python languages using regex heuristics."""
     lines = code.splitlines()
-    non_empty = [l for l in lines if l.strip()]
+    non_empty = [ln for ln in lines if ln.strip()]
     tc_result = estimate_complexity(code, lang)
 
     # Count functions by regex

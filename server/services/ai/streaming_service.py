@@ -41,7 +41,7 @@ async def stream_openai(prompt: str, *, api_key_override: str | None = None) -> 
         ) as response:
             if response.status_code >= 400:
                 body = await response.aread()
-                raise ProviderConfigError(f"OpenAI stream error {response.status_code}: {body[:200]}")
+                raise ProviderConfigError(f"OpenAI stream error {response.status_code}: {body[:200].decode('utf-8', errors='replace')}")
             async for line in response.aiter_lines():
                 if not line.startswith("data: "):
                     continue
@@ -81,7 +81,7 @@ async def stream_claude(prompt: str, *, api_key_override: str | None = None) -> 
         ) as response:
             if response.status_code >= 400:
                 body = await response.aread()
-                raise ProviderConfigError(f"Anthropic stream error {response.status_code}: {body[:200]}")
+                raise ProviderConfigError(f"Anthropic stream error {response.status_code}: {body[:200].decode('utf-8', errors='replace')}")
             async for line in response.aiter_lines():
                 if not line.startswith("data: "):
                     continue
@@ -115,7 +115,7 @@ async def stream_gemini(prompt: str, *, api_key_override: str | None = None) -> 
         async with client.stream("POST", url, json=payload) as response:
             if response.status_code >= 400:
                 body = await response.aread()
-                raise ProviderConfigError(f"Gemini stream error {response.status_code}: {body[:200]}")
+                raise ProviderConfigError(f"Gemini stream error {response.status_code}: {body[:200].decode('utf-8', errors='replace')}")
             async for line in response.aiter_lines():
                 if not line.startswith("data: "):
                     continue

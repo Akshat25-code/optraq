@@ -4,8 +4,6 @@ FastAPI endpoints using MongoDB with cookie-based session + JWT.
 """
 from __future__ import annotations
 
-import hashlib
-import hmac
 import os
 import re
 import secrets
@@ -35,7 +33,7 @@ from models.database import (
     authenticate_user,
     create_user_session,
 )
-from security.csrf import CSRF_COOKIE, CSRF_HEADER, issue_csrf_token, verify_csrf
+from security.csrf import CSRF_COOKIE, issue_csrf_token, verify_csrf
 from services.sms_service import (
     USE_TWILIO_VERIFY,
     check_phone_verification,
@@ -284,15 +282,13 @@ async def register(user_data: UserRegistration, request: Request, response: Resp
 
 @router.post("/login", response_model=TokenResponse)
 async def login(user_data: UserLogin, request: Request, response: Response, db=Depends(get_database)):
-    login_identifier = None
     user = None
     auth_debug = os.getenv("DEV_AUTH_DEBUG") == "1"
     fail_reason = None
     REQUIRE_PW = os.getenv("PHONE_LOGIN_REQUIRE_PASSWORD", "1") == "1"
 
     if user_data.email:
-        user = await authenticate_user(user_data.email, user_data.password)
-        login_identifier = user_data.email
+        user = await authenticate_user(user_data.email, user_data.password or "")
     elif user_data.phone:
         if not PHONE_LOGIN_ENABLED:
             raise HTTPException(status_code=404, detail="Phone login is disabled")
@@ -300,7 +296,6 @@ async def login(user_data: UserLogin, request: Request, response: Response, db=D
         if not phone_norm:
             raise HTTPException(status_code=400, detail="Invalid phone format. Use E.164 like +15551234567")
         user = await MongoUser.find_user_by_phone(phone_norm)
-        login_identifier = phone_norm
         if not user_data.otp:
             raise HTTPException(status_code=400, detail="OTP required for phone login")
         otp_hash = SessionManager.hash_token(user_data.otp)
@@ -495,7 +490,7 @@ async def get_current_user_info(current_user: dict = Depends(get_current_user)):
         name=current_user["name"],
         email=current_user["email"],
         is_verified=current_user.get("is_verified", False),
-        created_at=current_user.get("created_at"),
+        created_at=current_user.get("created_at") or datetime.now(timezone.utc),
     )
 
 
@@ -562,7 +557,7 @@ async def reset_password(payload: ResetPasswordRequest, db=Depends(get_database)
 # ---------------------------------------------------------------------------
 # Phone OTP utilities
 # ---------------------------------------------------------------------------
-def normalize_phone(raw: str) -> Optional[str]:
+def normalize_phone(raw: Optional[str]) -> Optional[str]:
     if not raw:
         return None
     cleaned = re.sub(r"[\s\-()]+", "", raw)
@@ -624,7 +619,7 @@ async def verify_phone_otp(payload: dict):
     if local_exists:
         valid = await MongoPhoneOTP.verify_otp(phone_norm, otp_hash)
     elif USE_TWILIO_VERIFY:
-        valid = await check_phone_verification(phone_norm, otp_raw)
+        valid = await check_phone_verification(phone_norm, str(otp_raw or ""))
     else:
         valid = False
     if not valid:

@@ -8,7 +8,6 @@ import os
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 from bson import ObjectId
-from fastapi import HTTPException
 
 from core.database import get_database
 

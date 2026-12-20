@@ -19,7 +19,7 @@ Tech-Debt Hour Model:
 from __future__ import annotations
 
 from datetime import datetime, timezone, timedelta
-from typing import List, Dict, Any, Optional
+from typing import List
 
 
 def compute_quality_score(report: dict) -> float:
@@ -39,12 +39,9 @@ def compute_quality_score(report: dict) -> float:
     """
     # ---- Extract raw metrics ----
     summary = report.get("summary", {})
-    total_lines = summary.get("lines", 0) or 1
-    total_functions = summary.get("functions", 0) or 1
     max_complexity = summary.get("max_complexity", 0) or 0
     findings_count = summary.get("findings", 0) or 0
 
-    rule_violations = report.get("rule_violations", [])
     compliance_score = report.get("compliance_score", 100)
 
     # ---- Sub-scores (each 0-100) ----
@@ -103,8 +100,8 @@ def estimate_tech_debt(report: dict) -> dict:
     complexity_hours = high_complexity_fns * 2
 
     # Security debt: Critical/High violations cost 4h each
-    security_hours = 0
-    rules_hours = 0
+    security_hours: float = 0.0
+    rules_hours: float = 0.0
     for v in rule_violations:
         severity = v.get("severity", "Low") if isinstance(v, dict) else getattr(v, "severity", "Low")
         if severity in ("Critical", "High"):

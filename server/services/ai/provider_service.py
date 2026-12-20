@@ -1,6 +1,7 @@
 # ai_service.py
 from __future__ import annotations
-import httpx, json
+import httpx
+import json
 import os
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 from core.config import settings

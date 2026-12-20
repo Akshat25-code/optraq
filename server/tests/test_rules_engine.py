@@ -1,6 +1,6 @@
 ﻿"""Tests for the Custom Rules Engine."""
 import pytest
-from services.analysis.rules_engine import RulesEngine, Rule, RulePattern, Violation, get_compliance_score
+from services.analysis.rules_engine import RulesEngine, Violation, get_compliance_score
 
 
 @pytest.fixture

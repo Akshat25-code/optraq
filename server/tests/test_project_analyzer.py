@@ -1,7 +1,6 @@
 ﻿"""Tests for project_analyzer â€” file indexing, dependency graph, metrics."""
 from __future__ import annotations
 
-import pytest
 
 from services.analysis.project_analyzer import (
     detect_language,

@@ -1,4 +1,4 @@
-﻿"""Shared code extraction and parsing utilities."""
+"""Shared code extraction and parsing utilities."""
 from __future__ import annotations
 
 import ast
@@ -302,7 +302,6 @@ def _worse(a: str, b: str) -> str:
 def _estimate_complexity_regex(code: str, lang: str) -> dict[str, Any]:
     """Rough estimate for non-Python languages using regex heuristics."""
     lines = code.splitlines()
-    loop_keywords = re.findall(r"\b(for|while|do)\b", code)
     max_depth = 0
     depth = 0
     for line in lines:

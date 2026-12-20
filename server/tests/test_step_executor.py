@@ -1,5 +1,4 @@
-﻿import pytest
-from services.execution.step_executor import StepExecutor
+﻿from services.execution.step_executor import StepExecutor
 
 BUBBLE_SORT_CODE = """
 def bubble_sort(arr):

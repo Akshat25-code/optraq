@@ -5,7 +5,6 @@ Reads connection from environment (MONGODB_URL) and avoids hard-coded secrets.
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo import MongoClient
-from datetime import datetime, timezone
 from typing import Optional, Dict, Any
 import asyncio
 from bson import ObjectId
@@ -14,8 +13,8 @@ try:
     import certifi  # Use robust CA bundle for TLS handshakes (Atlas, etc.)
     _CERTIFI_CA = certifi.where()
 except Exception:
-    certifi = None
-    _CERTIFI_CA = None
+    certifi = None  # type: ignore[assignment]
+    _CERTIFI_CA = None  # type: ignore[assignment]
 
 load_dotenv()
 
@@ -404,11 +403,13 @@ async def mongo_diagnostics() -> Dict[str, Any]:
     try:
         if mongodb.client is None:
             await connect_to_mongo()
+        assert mongodb.client is not None
         hello = await mongodb.client.admin.command("hello")
         info["hello"] = hello
     except Exception as e:
         info["hello_error"] = str(e)
     try:
+        assert mongodb.client is not None
         await mongodb.client.admin.command('ping')
         info["ping"] = True
     except Exception as e:

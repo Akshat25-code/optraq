@@ -2,12 +2,10 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from typing import Optional
 
 from api.auth_routes import get_current_user
 from core.database import get_database
 from services.analysis.analytics_engine import (
-    compute_quality_score,
     estimate_tech_debt,
     trend,
     diff_snapshots,

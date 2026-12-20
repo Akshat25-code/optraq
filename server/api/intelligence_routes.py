@@ -1,10 +1,10 @@
 """Intelligence API routes: verify, repo scan, secrets, tests, reports."""
 from __future__ import annotations
 
-import zipfile
-import io
 import asyncio
+import io
 import os
+import zipfile
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request, Depends, UploadFile, File
@@ -112,7 +112,7 @@ async def scan_repo_endpoint(req: RepoScanReq):
 
 @router.post("/verify-optimization", dependencies=[Depends(rate_limit_ai), Authed])
 async def verify_optimization_endpoint(req: VerifyReq, request: Request):
-    from core.ai_helpers import build_fake_response, format_analyze_response
+    from core.ai_helpers import build_fake_response
     from api.execution_routes import _is_code_execution_allowed
 
     allowed, reason = _is_code_execution_allowed(request)
@@ -286,14 +286,14 @@ async def provider_status():
 
 @router.post("/import-repo/zip", dependencies=[Depends(rate_limit_ai), Authed])
 async def import_zip_repo(file: UploadFile = File(...), compress: bool = True):
-    if not file.filename.endswith('.zip'):
+    if not file.filename or not file.filename.endswith('.zip'):
         raise HTTPException(status_code=400, detail="Must be a .zip file")
 
     content = await file.read()
     if len(content) > 10 * 1024 * 1024:  # 10 MB limit
         raise HTTPException(status_code=400, detail="ZIP file exceeds 10MB upload limit")
 
-    files = []
+    files: list[dict[str, Any]] = []
     total_decompressed_size = 0
 
     try:

@@ -3,9 +3,8 @@ from __future__ import annotations
 
 import secrets
 from datetime import datetime, timezone, timedelta
-from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from bson import ObjectId
 

@@ -5,7 +5,6 @@ TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER
 If these are not set, service operates in mock mode and logs OTP to console only.
 """
 import os
-from typing import Optional
 
 _SID = os.getenv("TWILIO_ACCOUNT_SID")
 _TOKEN = os.getenv("TWILIO_AUTH_TOKEN")

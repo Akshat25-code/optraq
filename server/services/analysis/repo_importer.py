@@ -7,9 +7,8 @@ import ast
 import fnmatch
 import os
 import re
-import zipfile
 from pathlib import Path
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Any
 
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "env", "dist", "build", ".pytest_cache", ".next", "coverage"}
 SKIP_EXTS = {".pyc", ".pyo", ".pyd", ".so", ".dll", ".exe", ".bin", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".svg", ".mp4", ".mp3", ".wav", ".pdf", ".zip", ".tar", ".gz"}

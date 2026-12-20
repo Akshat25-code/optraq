@@ -4,10 +4,11 @@ import logging
 import re
 import os
 import yaml
-from typing import List, Dict, Any, Optional
-from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Optional
+from dataclasses import dataclass
 
 # Import the function-based API (not a class)
+_analyze_complexity: Optional[Callable[[str, str], dict[str, Any]]]
 try:
     from services.analysis.complexity_engine import analyze_complexity as _analyze_complexity
 except ImportError:
@@ -175,7 +176,7 @@ class RulesEngine:
 
         # 3. Metric rules (uses analyze_complexity function)
         metric_rules = [r for r in active_rules if r.pattern.type == 'metric']
-        if metric_rules and _analyze_complexity:
+        if metric_rules and _analyze_complexity is not None:
             try:
                 report = _analyze_complexity(code, language)
                 functions = report.get('functions', [])
