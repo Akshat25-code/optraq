@@ -26,7 +26,7 @@
     "three": "^0.186.1"
   },
   "devDependencies": {
-    "@reticlehq/core": "^2.0.0",
+    "@reticlehq/core": "^4.3.0",
     "@testing-library/jest-dom": "^6.4.5",
     "@testing-library/react": "^14.2.1",
     "@types/react": "^18.2.56",
